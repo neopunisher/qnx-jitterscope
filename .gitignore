@@ -5,3 +5,4 @@ __pycache__/
 video/work/
 work/
 video/out/build/
+*.egg-info/
