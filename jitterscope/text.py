@@ -31,7 +31,7 @@ def chain_lines(m, node, S: Style, indent="  ", depth=0):
     """Render a blame node as an indented causal chain."""
     out = []
     lab = node["label"]
-    pr = node["prio_min"] if node["prio_min"] == node["prio_max"] else f"{node['prio_min']}->{node['prio_max']}"
+    pr = node["prio_max"] if node["prio_max"] == node["base_prio"] else f"{node['base_prio']}->{node['prio_max']}"
     pad = indent + "   " * depth
     arrow = "" if depth == 0 else "└─ "
     facts = []

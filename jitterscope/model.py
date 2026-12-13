@@ -108,6 +108,16 @@ class Model:
             return f"{tname}" if pname in ("", tname) else f"{pname}/{tname}"
         return f"{pname or 'pid ' + str(key[0])} tid {key[1]}"
 
+    def base_prio(self, key) -> int:
+        """The thread's own priority: the one it most often had (boosts are temporary)."""
+        th = self.threads.get(key)
+        if not th or not th.prio:
+            return 0
+        if not hasattr(th, "_base"):
+            from collections import Counter
+            th._base = Counter(th.prio).most_common(1)[0][0]
+        return th._base
+
     def is_idle(self, key) -> bool:
         th = self.threads.get(key)
         return key[0] == 1 and th is not None and th.name.startswith("idle")

@@ -167,7 +167,8 @@ def explain_thread(m: Model, key, t0: int, t1: int, depth: int = 0, seen=None) -
     th = m.threads.get(key)
     node = {"thread": key, "label": m.label(key), "t0": t0, "t1": t1, "running_ns": 0.0,
             "ready_ns": 0.0, "ready_by": {}, "blocked": [], "other": {}, "cpus": [],
-            "prio_min": None, "prio_max": None, "irq_count": 0, "irq_ns": 0.0}
+            "prio_min": None, "prio_max": None, "irq_count": 0, "irq_ns": 0.0,
+            "base_prio": m.base_prio(key)}
     if th is None:
         return node
     ready_by = defaultdict(float)
@@ -314,7 +315,7 @@ def classify(m: Model, an: Analysis, cyc: Cycle, prev: Cycle | None = None) -> d
                     parts.append((b["ns"], INVERSION, s, hog[0]))
                     continue
                 if inherited:
-                    s += (f", boosted {op_min}->{op_max} by priority inheritance; it ran "
+                    s += (f", boosted {ch['base_prio']}->{op_max} by priority inheritance; it ran "
                           f"{fmt_ns(ch['running_ns'])} to release the lock")
                 else:
                     s += f" (ran {fmt_ns(ch['running_ns'])}, READY {fmt_ns(ch['ready_ns'])})"
@@ -481,7 +482,11 @@ def evidence(an: Analysis) -> dict:
           "msg_server": None, "msg_server_prio": None, "preempted_cycles": 0, "preempt_max_ns": 0.0}
     for c in an.cycles:
         node = explain_thread(m, an.rt, c.release, c.end, depth=3)  # depth 3: one level of chain
+        kinds = set()
         for b in node["blocked"]:
+            if b["kind"] in kinds or (b["kind"] == "msg" and not b.get("chain")):
+                continue
+            kinds.add(b["kind"])
             ch = b.get("chain")
             if b["kind"] == "mutex":
                 ev["mutex_waits"] += 1
@@ -490,7 +495,7 @@ def evidence(an: Analysis) -> dict:
                     ev["mutex_owner"] = ch["label"]
                     if ch["prio_max"] is not None and ch["prio_max"] >= b["waiter_prio"]:
                         ev["mutex_inherited"] += 1
-                        ev["mutex_boost"] = f"{ch['prio_min']}->{ch['prio_max']}"
+                        ev["mutex_boost"] = f"{ch['base_prio']}->{ch['prio_max']}"
             else:
                 ev["msg_waits"] += 1
                 ev["msg_wait_max_ns"] = max(ev["msg_wait_max_ns"], b["ns"])
