@@ -51,7 +51,7 @@ def chain_lines(m, node, S: Style, indent="  ", depth=0):
     for b in node["blocked"]:
         if b["kind"] == "mutex":
             who = m.label(b["owner"]) if b.get("owner") else "unknown owner"
-            out.append(f"{sub}{S.mag('MUTEX-blocked')} {fmt_ns(b['ns'])} on {b['sync']:#x} owned by {S.b(who)}")
+            out.append(f"{sub}{S.mag('MUTEX-blocked')} {fmt_ns(b['ns'])} on {b['sync'] or 0:#x} owned by {S.b(who)}")
         else:
             who = m.label(b["server"]) if b.get("server") else f"pid {b.get('server_pid')}"
             out.append(f"{sub}{S.mag(b['state'] + '-blocked')} {fmt_ns(b['ns'])} in MsgSend to {S.b(who)}")

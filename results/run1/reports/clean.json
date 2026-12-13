@@ -1,0 +1,35 @@
+{
+ "scenario": "clean",
+ "rt_thread": "jsc-demo/rt-control",
+ "rt_key": [
+  757783,
+  1
+ ],
+ "cycles": 2999,
+ "misses": 0,
+ "miss_pct": 0.0,
+ "worst_late_ns": 0.0,
+ "worst_resp_ns": 440601.0,
+ "p50_resp_ns": 143702.0,
+ "p99_resp_ns": 148561.0,
+ "period_ns": 1000000.0,
+ "deadline_ns": 500000.0,
+ "typical_run_ns": 102682.61096077063,
+ "groups": [],
+ "near_misses": 2,
+ "evidence": {
+  "mutex_waits": 0,
+  "mutex_inherited": 0,
+  "mutex_wait_max_ns": 0.0,
+  "mutex_owner": null,
+  "mutex_boost": null,
+  "msg_waits": 0,
+  "msg_inherited": 0,
+  "msg_wait_max_ns": 0.0,
+  "msg_server": null,
+  "msg_server_prio": null,
+  "preempted_cycles": 0,
+  "preempt_max_ns": 0.0
+ },
+ "misses_detail": []
+}

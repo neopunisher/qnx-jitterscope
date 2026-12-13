@@ -1,0 +1,52 @@
+JITTERSCOPE  msgfixed.kev.gz  ·  QNX 8.0.0 on jsc-qnx  ·  2 CPUs  ·  4000.54 ms traced  ·  100,184 events
+task  jsc-demo/rt-control (pid 1335319 tid 1, prio 50)  period 1.00 ms  deadline 500 us  scenario msgfixed
+cycles 2,283   287 misses (12.57%)   worst late 6.89 ms   response p50 304 us  p99 6.32 ms  max 7.39 ms
+
+WHY THE DEADLINES WERE MISSED
+   143x  Message-passing server ran without the client's priority  culprit jsc-demo/hog  worst +6.89 ms
+   141x  Previous cycle overran into this release  worst +555 us
+     3x  Clock interrupt arrived late (host / hardware)  worst +588 us
+
+MISS #1  cycle 962 at t=1261.457 ms  Message-passing server ran without the client's priority
+  cycle 962 finished 6.89 ms late (response 7.39 ms, deadline 500 us): jsc-demo/rt-control (tid 1,
+  prio 50) was REPLY-blocked for 7.24 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416
+  (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel
+  created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 7.09 ms while jsc-demo/hog (tid 2, prio
+  30) RAN for 7.07 ms.
+  blame chain:
+    jsc-demo/rt-control prio 50  RUNNING 105 us, READY 1 us
+       REPLY-blocked 7.24 ms in MsgSend to jsc-demo/server
+       └─ jsc-demo/server prio 10  RUNNING 152 us, READY 7.09 ms
+             preempted by jsc-demo/hog prio 30 ran 7.07 ms
+             preempted by io-sock/clock (0) prio 21 ran 17 us
+  fix: drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread
+  inherits the client's priority, or raise the server's priority
+
+MISS #2  cycle 202 at t=501.458 ms  Clock interrupt arrived late (host / hardware)
+  cycle 202 finished 588 us late (response 1.09 ms, deadline 500 us): its timer expired 822 us after
+  the ideal release (cpu0 was 100% idle until then), so the release pulse was late; no interrupt
+  reached cpu0 for 3.77 ms before it (the clock ticks every 1.00 ms): the clock interrupt itself
+  came late, which on a VM usually means the host delayed the vCPU.
+  blame chain:
+    jsc-demo/rt-control prio 50  RUNNING 104 us, READY 8 us
+       preempted by clock_cpu_0 prio 254 ran 5 us
+       REPLY-blocked 152 us in MsgSend to jsc-demo/server
+       └─ jsc-demo/server prio 10  RUNNING 152 us
+  fix: nothing in the guest: on a VM pin and isolate the vCPU on the host (cpu-pm, dedicated core);
+  on hardware look for SMIs or deep C-states
+
+MISS #3  cycle 779 at t=1078.458 ms  Previous cycle overran into this release
+  cycle 779 finished 555 us late (response 1.06 ms, deadline 500 us): the previous cycle 773 ran 794
+  us past this cycle's release (message-passing server ran without the client's priority).
+  blame chain:
+    jsc-demo/rt-control prio 50  RUNNING 153 us, READY 8 us
+       REPLY-blocked 742 us in MsgSend to pid None
+       SEND-blocked 152 us in MsgSend to jsc-demo/server
+       └─ jsc-demo/server prio 10  RUNNING 151 us
+  fix: fix the cause of the previous cycle's overrun
+
+WHAT THE TASK WAITED ON (all cycles)
+  • MsgSend to jsc-demo/server in 2283 cycles; server ran at its own prio 10 (no inheritance) in
+    2283; longest wait 7.24 ms
+
+HTML report: /home/carter/hackathons/qnx/jitterscope/results/run1/reports/msgfixed.html

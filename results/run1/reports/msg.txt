@@ -1,0 +1,47 @@
+JITTERSCOPE  msg.kev.gz  ·  QNX 8.0.0 on jsc-qnx  ·  2 CPUs  ·  4000.49 ms traced  ·  122,397 events
+task  jsc-demo/rt-control (pid 1187863 tid 1, prio 50)  period 1.00 ms  deadline 500 us  scenario msg
+cycles 2,991   4 misses (0.13%)   worst late 4.37 ms   response p50 304 us  p99 314 us  max 4.87 ms
+
+WHY THE DEADLINES WERE MISSED
+     2x  Clock interrupt arrived late (host / hardware)  worst +612 us
+     1x  CPU time lost below the OS (hypervisor or SMI)  worst +4.37 ms
+     1x  Previous cycle overran into this release  worst +638 us
+
+MISS #1  cycle 562 at t=861.406 ms  CPU time lost below the OS (hypervisor or SMI)
+  cycle 562 finished 4.37 ms late (response 4.87 ms, deadline 500 us): jsc-demo/rt-control (tid 1,
+  prio 50) was RUNNING for 4.66 ms (typical 104 us) with 1 interrupts recorded: the guest lost CPU
+  time it cannot see (vCPU preempted on the host?).
+  blame chain:
+    jsc-demo/rt-control prio 50  RUNNING 4.66 ms, READY 13 us
+       preempted by clock_cpu_0 prio 254 ran 8 us
+       REPLY-blocked 151 us in MsgSend to jsc-demo/server
+       └─ jsc-demo/server prio 50  RUNNING 151 us
+  fix: on a VM, pin and isolate the vCPU on the host; on hardware, check SMIs/power states
+
+MISS #2  cycle 566 at t=865.406 ms  Previous cycle overran into this release
+  cycle 566 finished 638 us late (response 1.14 ms, deadline 500 us): the previous cycle 562 ran 875
+  us past this cycle's release (cpu time lost below the os (hypervisor or smi)).
+  blame chain:
+    jsc-demo/rt-control prio 50  RUNNING 972 us, READY 12 us
+       preempted by clock_cpu_0 prio 254 ran 7 us
+       REPLY-blocked 154 us in MsgSend to jsc-demo/server
+       └─ jsc-demo/server prio 50  RUNNING 148 us, READY 6 us
+  fix: fix the cause of the previous cycle's overrun
+
+MISS #3  cycle 580 at t=879.407 ms  Clock interrupt arrived late (host / hardware)
+  cycle 580 finished 612 us late (response 1.11 ms, deadline 500 us): its timer expired 843 us after
+  the ideal release (cpu0 was 0% idle until then), so the release pulse was late; no interrupt
+  reached cpu0 for 5.79 ms before it (the clock ticks every 1000 us): the clock interrupt itself
+  came late, which on a VM usually means the host delayed the vCPU.
+  blame chain:
+    jsc-demo/rt-control prio 50  RUNNING 111 us, READY 2 us
+       REPLY-blocked 154 us in MsgSend to jsc-demo/server
+       └─ jsc-demo/server prio 50  RUNNING 148 us, READY 6 us
+  fix: nothing in the guest: on a VM pin and isolate the vCPU on the host (cpu-pm, dedicated core);
+  on hardware look for SMIs or deep C-states
+
+WHAT THE TASK WAITED ON (all cycles)
+  • MsgSend to jsc-demo/server in 2991 cycles; server ran at the client's priority in 2991; longest
+    wait 237 us
+
+HTML report: /home/carter/hackathons/qnx/jitterscope/results/run1/reports/msg.html

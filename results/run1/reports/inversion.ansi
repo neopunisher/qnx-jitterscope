@@ -1,0 +1,38 @@
+[1mJITTERSCOPE[0m[2m  inversion.kev.gz  ·  QNX 8.0.0 on jsc-qnx  ·  2 CPUs  ·  4000.60 ms traced  ·  79,406 events[0m
+task  [1mjsc-demo/rt-control[0m [2m(pid 901143 tid 1, prio 50)[0m  period 1.00 ms  deadline 500 us  scenario [36minversion[0m
+cycles 2,704   [1;31m61 misses (2.26%)[0m   worst late 6.54 ms   response p50 149 us  p99 6.30 ms  max 7.04 ms
+
+[1mWHY THE DEADLINES WERE MISSED[0m
+  [1;31m  59x[0m  Unbounded priority inversion (mutex)  culprit [1mjsc-demo/hog[0m  [2mworst +6.54 ms[0m
+  [1;31m   2x[0m  Clock interrupt arrived late (host / hardware)  [2mworst +760 us[0m
+
+[1mMISS #1[0m[2m  cycle 1004 at t=1303.533 ms[0m  [1;31mUnbounded priority inversion (mutex)[0m
+  cycle 1004 finished 6.54 ms late (response 7.04 ms, deadline 500 us): jsc-demo/rt-control (tid 1,
+  prio 50) was MUTEX-blocked for 6.82 ms on mutex 0x2f8b124280 owned by jsc-demo/logger (tid 2, prio
+  10), which stayed at prio 10 (no priority inheritance) and sat READY for 6.68 ms while
+  jsc-demo/hog (tid 3, prio 30) RAN for 6.53 ms on cpu0 -> unbounded priority inversion: a
+  medium-priority thread delayed a prio-50 thread through a prio-10 lock holder.
+[2m  blame chain:[0m
+    [1mjsc-demo/rt-control[0m [2mprio 50[0m  RUNNING 109 us, [1;33mREADY 3 us[0m
+       [35mMUTEX-blocked[0m 6.82 ms on 0x2f8b124280 owned by [1mjsc-demo/logger[0m
+       └─ [1mjsc-demo/logger[0m [2mprio 10[0m  RUNNING 149 us, [1;33mREADY 6.68 ms[0m
+             [1;31mpreempted by[0m jsc-demo/hog [2mprio 30[0m ran 6.53 ms
+             [2mpreempted by[0m clock_cpu_0 [2mprio 254[0m ran 145 us
+  [1;32mfix: [0mcreate the mutex with PTHREAD_PRIO_INHERIT (the QNX default) or PTHREAD_PRIO_PROTECT, or keep
+  the medium-priority thread off this CPU
+
+[1mMISS #2[0m[2m  cycle 1540 at t=1839.534 ms[0m  [1;31mClock interrupt arrived late (host / hardware)[0m
+  cycle 1540 finished 760 us late (response 1.26 ms, deadline 500 us): its timer expired 964 us
+  after the ideal release (cpu0 was 0% idle until then), so the release pulse was late; no interrupt
+  reached cpu0 for 2.92 ms before it (the clock ticks every 1000 us): the clock interrupt itself
+  came late, which on a VM usually means the host delayed the vCPU.
+[2m  blame chain:[0m
+    [1mjsc-demo/rt-control[0m [2mprio 50[0m  RUNNING 108 us, [1;33mREADY 2 us[0m
+       [35mMUTEX-blocked[0m 184 us on 0x2f8b124280 owned by [1mjsc-demo/logger[0m
+       └─ [1mjsc-demo/logger[0m [2mprio 10[0m  RUNNING 178 us, [1;33mREADY 6 us[0m
+  [1;32mfix: [0mnothing in the guest: on a VM pin and isolate the vCPU on the host (cpu-pm, dedicated core);
+  on hardware look for SMIs or deep C-states
+
+[1mWHAT THE TASK WAITED ON (all cycles)[0m
+  • blocked on a mutex in 1292 cycles (owner jsc-demo/logger); [1;31mthe owner was never boosted
+    (no priority inheritance)[0m; longest wait 6.82 ms

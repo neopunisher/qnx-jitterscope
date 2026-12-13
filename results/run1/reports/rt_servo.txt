@@ -1,0 +1,21 @@
+JITTERSCOPE  rt_servo.kev.gz  ·  QNX 8.0.0 on jsc-qnx  ·  2 CPUs  ·  4000.00 ms traced  ·  110,468 events
+task  rt_servo tid 1 (pid 1675289 tid 1, prio 50)  period 1.00 ms  deadline 500 us  scenario generic (rt_servo)
+cycles 2,942   58 misses (1.97%)   worst late 1.05 ms   response p50 4 us  p99 1.51 ms  max 1.55 ms
+
+WHY THE DEADLINES WERE MISSED
+    58x  Preempted by a higher-priority thread  culprit jsc-demo/watchdog  worst +1.05 ms
+
+MISS #1  cycle 1696 at t=2029.984 ms  Preempted by a higher-priority thread
+  cycle 1696 finished 1.05 ms late (response 1.55 ms, deadline 500 us): rt_servo tid 1 (tid 1, prio
+  50) was READY while jsc-demo/watchdog (tid 2, prio 60) RAN for 1.54 ms on cpu0.
+  blame chain:
+    rt_servo tid 1 prio 50  RUNNING 7 us, READY 1.54 ms
+       preempted by jsc-demo/watchdog prio 60 ran 1.54 ms
+  fix: lower that thread below the real-time task, or move it to another CPU (runmask / scheduling
+  cluster)
+
+WHAT THE TASK WAITED ON (all cycles)
+  • MsgSend to pipe tid 2 in 1 cycles; server ran at the client's priority in 1; longest wait 92 us
+  • preempted (>20 us READY) in 59 cycles, longest 1.54 ms
+
+HTML report: /home/carter/hackathons/qnx/jitterscope/results/run1/reports/rt_servo.html

@@ -1,0 +1,6 @@
+jsc-demo preempt: 2942 cycles run, 58 deadline misses (1.97%), worst response 677.8 us, 58 releases skipped (overruns)
+[rt_servo qnx SCHED_FIFO/50 cpu0] cycles 2942  deadline 500 us  misses 116 (skipped releases 58)
+  wake      min    47.0  mean    58.6  p50 <=   49  p99 <=  552  p99.9 <=  555  max    594.2 us
+  response  min    47.4  mean    59.0  p50 <=   49  p99 <=  552  p99.9 <=  555  max    595.2 us
+  arm max tracking error 1.127 mm
+-rw-r--r--  1 root root 4352678 2026-12-13 01:52 /data/rt_servo.kev

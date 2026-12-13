@@ -1,0 +1,7 @@
+scenario    cycles  misses  worst late  p99 resp   main cause
+clean         2999       0        0 us    149 us   -
+inversion     2704      61     6.54 ms   6.30 ms   Unbounded priority inversion (mutex) (jsc-demo/hog)
+inherit       2994       4      607 us    343 us   Clock interrupt arrived late (host / hardware)
+msg           2991       4     4.37 ms    314 us   Clock interrupt arrived late (host / hardware)
+msgfixed      2283     287     6.89 ms   6.32 ms   Message-passing server ran without the client's priority (jsc-demo/hog)
+preempt       2942      59      174 us    654 us   Preempted by a higher-priority thread (jsc-demo/watchdog)

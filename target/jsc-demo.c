@@ -354,12 +354,20 @@ int main(int argc, char **argv)
     }
     uint64_t ncycles = (uint64_t)(cfg.duration_s * 1e9 / (double)cfg.period_ns);
     uint64_t misses = 0, worst = 0, skipped_total = 0;
+    /* c is the release index (time = c periods after the first release), so the
+     * run lasts --duration-s even when overruns make whole releases be skipped,
+     * and cycle numbers in the trace map directly to time. */
+    uint64_t jobs = 0;
     for (uint64_t c = 0; c < ncycles; c++) {
         unsigned skipped;
         uint64_t rel = rtimer_wait(&t, &skipped);
         if (!rel)
             break;
         skipped_total += skipped;
+        c += skipped;
+        if (c >= ncycles)
+            break;
+        jobs++;
         uint64_t wake = now_ns() - rel;
         TraceEvent(_NTO_TRACE_INSERTSUSEREVENT, JSC_EV_START, (int)c, (int)(uint32_t)wake);
 
@@ -392,10 +400,10 @@ int main(int argc, char **argv)
         kill(server, SIGTERM);
         waitpid(server, NULL, 0);
     }
-    printf("jsc-demo %s: %llu cycles, %llu deadline misses (%.2f%%), worst response %.1f us, "
-           "%llu releases skipped\n",
-           s, (unsigned long long)ncycles, (unsigned long long)misses,
-           ncycles ? 100.0 * (double)misses / (double)ncycles : 0.0, (double)worst / 1000.0,
+    printf("jsc-demo %s: %llu cycles run, %llu deadline misses (%.2f%%), worst response %.1f us, "
+           "%llu releases skipped (overruns)\n",
+           s, (unsigned long long)jobs, (unsigned long long)misses,
+           jobs ? 100.0 * (double)misses / (double)jobs : 0.0, (double)worst / 1000.0,
            (unsigned long long)skipped_total);
     return 0;
 }

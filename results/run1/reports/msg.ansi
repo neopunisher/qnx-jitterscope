@@ -1,0 +1,45 @@
+[1mJITTERSCOPE[0m[2m  msg.kev.gz  ·  QNX 8.0.0 on jsc-qnx  ·  2 CPUs  ·  4000.49 ms traced  ·  122,397 events[0m
+task  [1mjsc-demo/rt-control[0m [2m(pid 1187863 tid 1, prio 50)[0m  period 1.00 ms  deadline 500 us  scenario [36mmsg[0m
+cycles 2,991   [1;31m4 misses (0.13%)[0m   worst late 4.37 ms   response p50 304 us  p99 314 us  max 4.87 ms
+
+[1mWHY THE DEADLINES WERE MISSED[0m
+  [1;31m   2x[0m  Clock interrupt arrived late (host / hardware)  [2mworst +612 us[0m
+  [1;31m   1x[0m  CPU time lost below the OS (hypervisor or SMI)  [2mworst +4.37 ms[0m
+  [1;31m   1x[0m  Previous cycle overran into this release  [2mworst +638 us[0m
+
+[1mMISS #1[0m[2m  cycle 562 at t=861.406 ms[0m  [1;31mCPU time lost below the OS (hypervisor or SMI)[0m
+  cycle 562 finished 4.37 ms late (response 4.87 ms, deadline 500 us): jsc-demo/rt-control (tid 1,
+  prio 50) was RUNNING for 4.66 ms (typical 104 us) with 1 interrupts recorded: the guest lost CPU
+  time it cannot see (vCPU preempted on the host?).
+[2m  blame chain:[0m
+    [1mjsc-demo/rt-control[0m [2mprio 50[0m  RUNNING 4.66 ms, [1;33mREADY 13 us[0m
+       [2mpreempted by[0m clock_cpu_0 [2mprio 254[0m ran 8 us
+       [35mREPLY-blocked[0m 151 us in MsgSend to [1mjsc-demo/server[0m
+       └─ [1mjsc-demo/server[0m [2mprio 50[0m  RUNNING 151 us
+  [1;32mfix: [0mon a VM, pin and isolate the vCPU on the host; on hardware, check SMIs/power states
+
+[1mMISS #2[0m[2m  cycle 566 at t=865.406 ms[0m  [1;31mPrevious cycle overran into this release[0m
+  cycle 566 finished 638 us late (response 1.14 ms, deadline 500 us): the previous cycle 562 ran 875
+  us past this cycle's release (cpu time lost below the os (hypervisor or smi)).
+[2m  blame chain:[0m
+    [1mjsc-demo/rt-control[0m [2mprio 50[0m  RUNNING 972 us, [1;33mREADY 12 us[0m
+       [2mpreempted by[0m clock_cpu_0 [2mprio 254[0m ran 7 us
+       [35mREPLY-blocked[0m 154 us in MsgSend to [1mjsc-demo/server[0m
+       └─ [1mjsc-demo/server[0m [2mprio 50[0m  RUNNING 148 us, [1;33mREADY 6 us[0m
+  [1;32mfix: [0mfix the cause of the previous cycle's overrun
+
+[1mMISS #3[0m[2m  cycle 580 at t=879.407 ms[0m  [1;31mClock interrupt arrived late (host / hardware)[0m
+  cycle 580 finished 612 us late (response 1.11 ms, deadline 500 us): its timer expired 843 us after
+  the ideal release (cpu0 was 0% idle until then), so the release pulse was late; no interrupt
+  reached cpu0 for 5.79 ms before it (the clock ticks every 1000 us): the clock interrupt itself
+  came late, which on a VM usually means the host delayed the vCPU.
+[2m  blame chain:[0m
+    [1mjsc-demo/rt-control[0m [2mprio 50[0m  RUNNING 111 us, [1;33mREADY 2 us[0m
+       [35mREPLY-blocked[0m 154 us in MsgSend to [1mjsc-demo/server[0m
+       └─ [1mjsc-demo/server[0m [2mprio 50[0m  RUNNING 148 us, [1;33mREADY 6 us[0m
+  [1;32mfix: [0mnothing in the guest: on a VM pin and isolate the vCPU on the host (cpu-pm, dedicated core);
+  on hardware look for SMIs or deep C-states
+
+[1mWHAT THE TASK WAITED ON (all cycles)[0m
+  • MsgSend to jsc-demo/server in 2991 cycles; [1;32mserver ran at the client's priority in
+    2991[0m; longest wait 237 us

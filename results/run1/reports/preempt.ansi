@@ -1,0 +1,26 @@
+[1mJITTERSCOPE[0m[2m  preempt.kev.gz  ·  QNX 8.0.0 on jsc-qnx  ·  2 CPUs  ·  4000.54 ms traced  ·  74,569 events[0m
+task  [1mjsc-demo/rt-control[0m [2m(pid 1482775 tid 1, prio 50)[0m  period 1.00 ms  deadline 500 us  scenario [36mpreempt[0m
+cycles 2,942   [1;31m59 misses (2.01%)[0m   worst late 174 us   response p50 150 us  p99 654 us  max 674 us
+
+[1mWHY THE DEADLINES WERE MISSED[0m
+  [1;31m  58x[0m  Preempted by a higher-priority thread  culprit [1mjsc-demo/watchdog[0m  [2mworst +160 us[0m
+  [1;31m   1x[0m  Release arrived late (timer / pulse delivery)  [2mworst +174 us[0m
+
+[1mMISS #1[0m[2m  cycle 324 at t=624.471 ms[0m  [1;31mRelease arrived late (timer / pulse delivery)[0m
+  cycle 324 finished 174 us late (response 674 us, deadline 500 us): its timer expired 560 us after
+  the ideal release (cpu0 was 98% idle until then), so the release pulse was late.
+[2m  blame chain:[0m
+    [1mjsc-demo/rt-control[0m [2mprio 50[0m  RUNNING 110 us, [1;33mREADY 2 us[0m
+  [1;32mfix: [0mcheck the timer: TIMER_PRECISE, tick alignment, or a higher pulse priority
+
+[1mMISS #2[0m[2m  cycle 148 at t=448.470 ms[0m  [1;31mPreempted by a higher-priority thread[0m
+  cycle 148 finished 160 us late (response 660 us, deadline 500 us): jsc-demo/rt-control (tid 1,
+  prio 50) was READY while jsc-demo/watchdog (tid 2, prio 60) RAN for 556 us on cpu0.
+[2m  blame chain:[0m
+    [1mjsc-demo/rt-control[0m [2mprio 50[0m  RUNNING 104 us, [1;33mREADY 556 us[0m
+       [1;31mpreempted by[0m jsc-demo/watchdog [2mprio 60[0m ran 556 us
+  [1;32mfix: [0mlower that thread below the real-time task, or move it to another CPU (runmask / scheduling
+  cluster)
+
+[1mWHAT THE TASK WAITED ON (all cycles)[0m
+  • preempted (>20 us READY) in 59 cycles, longest 556 us

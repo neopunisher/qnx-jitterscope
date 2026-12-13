@@ -1,0 +1,5 @@
+[1mJITTERSCOPE[0m[2m  clean.kev.gz  ·  QNX 8.0.0 on jsc-qnx  ·  2 CPUs  ·  4000.06 ms traced  ·  71,635 events[0m
+task  [1mjsc-demo/rt-control[0m [2m(pid 757783 tid 1, prio 50)[0m  period 1.00 ms  deadline 500 us  scenario [36mclean[0m
+cycles 2,999   [1;32m0 misses (0.00%)[0m   worst late 0 us   response p50 144 us  p99 149 us  max 441 us
+
+[1;32mNo deadline misses.[0m

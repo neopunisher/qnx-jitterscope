@@ -1,0 +1,647 @@
+{
+ "scenario": "preempt",
+ "rt_thread": "jsc-demo/rt-control",
+ "rt_key": [
+  1482775,
+  1
+ ],
+ "cycles": 2942,
+ "misses": 59,
+ "miss_pct": 2.0054384772263765,
+ "worst_late_ns": 173798.0,
+ "worst_resp_ns": 673798.0,
+ "p50_resp_ns": 149934.0,
+ "p99_resp_ns": 653794.0,
+ "period_ns": 1000000.0,
+ "deadline_ns": 500000.0,
+ "typical_run_ns": 102702.64854706408,
+ "groups": [
+  {
+   "category": "preempted-higher-prio",
+   "title": "Preempted by a higher-priority thread",
+   "culprit": "jsc-demo/watchdog",
+   "count": 58,
+   "worst_late_ns": 160424.0,
+   "worst_cycle": 148,
+   "fix": "lower that thread below the real-time task, or move it to another CPU (runmask / scheduling cluster)",
+   "example": "cycle 148 finished 160 us late (response 660 us, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was READY while jsc-demo/watchdog (tid 2, prio 60) RAN for 556 us on cpu0."
+  },
+  {
+   "category": "late-release",
+   "title": "Release arrived late (timer / pulse delivery)",
+   "culprit": null,
+   "count": 1,
+   "worst_late_ns": 173798.0,
+   "worst_cycle": 324,
+   "fix": "check the timer: TIMER_PRECISE, tick alignment, or a higher pulse priority",
+   "example": "cycle 324 finished 174 us late (response 674 us, deadline 500 us): its timer expired 560 us after the ideal release (cpu0 was 98% idle until then), so the release pulse was late."
+  }
+ ],
+ "near_misses": 0,
+ "evidence": {
+  "mutex_waits": 0,
+  "mutex_inherited": 0,
+  "mutex_wait_max_ns": 0.0,
+  "mutex_owner": null,
+  "mutex_boost": null,
+  "msg_waits": 0,
+  "msg_inherited": 0,
+  "msg_wait_max_ns": 0.0,
+  "msg_server": null,
+  "msg_server_prio": null,
+  "preempted_cycles": 59,
+  "preempt_max_ns": 555837.3707312031
+ },
+ "misses_detail": [
+  {
+   "cycle": 46,
+   "release_ms": 346.46998026825054,
+   "response_ns": 653350.0,
+   "late_ns": 153350.0,
+   "category": "preempted-higher-prio",
+   "culprit": "jsc-demo/watchdog",
+   "text": "cycle 46 finished 153 us late (response 653 us, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was READY while jsc-demo/watchdog (tid 2, prio 60) RAN for 551 us on cpu0.",
+   "fix": "lower that thread below the real-time task, or move it to another CPU (runmask / scheduling cluster)"
+  },
+  {
+   "cycle": 97,
+   "release_ms": 397.470040117357,
+   "response_ns": 655219.0,
+   "late_ns": 155219.0,
+   "category": "preempted-higher-prio",
+   "culprit": "jsc-demo/watchdog",
+   "text": "cycle 97 finished 155 us late (response 655 us, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was READY while jsc-demo/watchdog (tid 2, prio 60) RAN for 552 us on cpu0.",
+   "fix": "lower that thread below the real-time task, or move it to another CPU (runmask / scheduling cluster)"
+  },
+  {
+   "cycle": 148,
+   "release_ms": 448.4702410205248,
+   "response_ns": 660424.0,
+   "late_ns": 160424.0,
+   "category": "preempted-higher-prio",
+   "culprit": "jsc-demo/watchdog",
+   "text": "cycle 148 finished 160 us late (response 660 us, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was READY while jsc-demo/watchdog (tid 2, prio 60) RAN for 556 us on cpu0.",
+   "fix": "lower that thread below the real-time task, or move it to another CPU (runmask / scheduling cluster)"
+  },
+  {
+   "cycle": 199,
+   "release_ms": 499.470050663455,
+   "response_ns": 652564.0,
+   "late_ns": 152564.0,
+   "category": "preempted-higher-prio",
+   "culprit": "jsc-demo/watchdog",
+   "text": "cycle 199 finished 153 us late (response 653 us, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was READY while jsc-demo/watchdog (tid 2, prio 60) RAN for 551 us on cpu0.",
+   "fix": "lower that thread below the real-time task, or move it to another CPU (runmask / scheduling cluster)"
+  },
+  {
+   "cycle": 250,
+   "release_ms": 550.469980531903,
+   "response_ns": 654493.0,
+   "late_ns": 154493.0,
+   "category": "preempted-higher-prio",
+   "culprit": "jsc-demo/watchdog",
+   "text": "cycle 250 finished 154 us late (response 654 us, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was READY while jsc-demo/watchdog (tid 2, prio 60) RAN for 552 us on cpu0.",
+   "fix": "lower that thread below the real-time task, or move it to another CPU (runmask / scheduling cluster)"
+  },
+  {
+   "cycle": 301,
+   "release_ms": 601.4699802682505,
+   "response_ns": 655901.0,
+   "late_ns": 155901.0,
+   "category": "preempted-higher-prio",
+   "culprit": "jsc-demo/watchdog",
+   "text": "cycle 301 finished 156 us late (response 656 us, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was READY while jsc-demo/watchdog (tid 2, prio 60) RAN for 554 us on cpu0.",
+   "fix": "lower that thread below the real-time task, or move it to another CPU (runmask / scheduling cluster)"
+  },
+  {
+   "cycle": 324,
+   "release_ms": 624.4705110006349,
+   "response_ns": 673798.0,
+   "late_ns": 173798.0,
+   "category": "late-release",
+   "culprit": null,
+   "text": "cycle 324 finished 174 us late (response 674 us, deadline 500 us): its timer expired 560 us after the ideal release (cpu0 was 98% idle until then), so the release pulse was late.",
+   "fix": "check the timer: TIMER_PRECISE, tick alignment, or a higher pulse priority"
+  },
+  {
+   "cycle": 352,
+   "release_ms": 652.4699900233912,
+   "response_ns": 655656.0,
+   "late_ns": 155656.0,
+   "category": "preempted-higher-prio",
+   "culprit": "jsc-demo/watchdog",
+   "text": "cycle 352 finished 156 us late (response 656 us, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was READY while jsc-demo/watchdog (tid 2, prio 60) RAN for 553 us on cpu0.",
+   "fix": "lower that thread below the real-time task, or move it to another CPU (runmask / scheduling cluster)"
+  },
+  {
+   "cycle": 403,
+   "release_ms": 703.4700807198344,
+   "response_ns": 655851.0,
+   "late_ns": 155851.0,
+   "category": "preempted-higher-prio",
+   "culprit": "jsc-demo/watchdog",
+   "text": "cycle 403 finished 156 us late (response 656 us, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was READY while jsc-demo/watchdog (tid 2, prio 60) RAN for 553 us on cpu0.",
+   "fix": "lower that thread below the real-time task, or move it to another CPU (runmask / scheduling cluster)"
+  },
+  {
+   "cycle": 454,
+   "release_ms": 754.4699707767622,
+   "response_ns": 654654.0,
+   "late_ns": 154654.0,
+   "category": "preempted-higher-prio",
+   "culprit": "jsc-demo/watchdog",
+   "text": "cycle 454 finished 155 us late (response 655 us, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was READY while jsc-demo/watchdog (tid 2, prio 60) RAN for 553 us on cpu0.",
+   "fix": "lower that thread below the real-time task, or move it to another CPU (runmask / scheduling cluster)"
+  },
+  {
+   "cycle": 505,
+   "release_ms": 805.4700003058368,
+   "response_ns": 655261.0,
+   "late_ns": 155261.0,
+   "category": "preempted-higher-prio",
+   "culprit": "jsc-demo/watchdog",
+   "text": "cycle 505 finished 155 us late (response 655 us, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was READY while jsc-demo/watchdog (tid 2, prio 60) RAN for 553 us on cpu0.",
+   "fix": "lower that thread below the real-time task, or move it to another CPU (runmask / scheduling cluster)"
+  },
+  {
+   "cycle": 556,
+   "release_ms": 856.4699900233912,
+   "response_ns": 655096.0,
+   "late_ns": 155096.0,
+   "category": "preempted-higher-prio",
+   "culprit": "jsc-demo/watchdog",
+   "text": "cycle 556 finished 155 us late (response 655 us, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was READY while jsc-demo/watchdog (tid 2, prio 60) RAN for 553 us on cpu0.",
+   "fix": "lower that thread below the real-time task, or move it to another CPU (runmask / scheduling cluster)"
+  },
+  {
+   "cycle": 607,
+   "release_ms": 907.4699705131098,
+   "response_ns": 655201.0,
+   "late_ns": 155201.0,
+   "category": "preempted-higher-prio",
+   "culprit": "jsc-demo/watchdog",
+   "text": "cycle 607 finished 155 us late (response 655 us, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was READY while jsc-demo/watchdog (tid 2, prio 60) RAN for 553 us on cpu0.",
+   "fix": "lower that thread below the real-time task, or move it to another CPU (runmask / scheduling cluster)"
+  },
+  {
+   "cycle": 658,
+   "release_ms": 958.4699900233912,
+   "response_ns": 653734.0,
+   "late_ns": 153734.0,
+   "category": "preempted-higher-prio",
+   "culprit": "jsc-demo/watchdog",
+   "text": "cycle 658 finished 154 us late (response 654 us, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was READY while jsc-demo/watchdog (tid 2, prio 60) RAN for 552 us on cpu0.",
+   "fix": "lower that thread below the real-time task, or move it to another CPU (runmask / scheduling cluster)"
+  },
+  {
+   "cycle": 709,
+   "release_ms": 1009.4699800045981,
+   "response_ns": 652998.0,
+   "late_ns": 152998.0,
+   "category": "preempted-higher-prio",
+   "culprit": "jsc-demo/watchdog",
+   "text": "cycle 709 finished 153 us late (response 653 us, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was READY while jsc-demo/watchdog (tid 2, prio 60) RAN for 551 us on cpu0.",
+   "fix": "lower that thread below the real-time task, or move it to another CPU (runmask / scheduling cluster)"
+  },
+  {
+   "cycle": 760,
+   "release_ms": 1060.469980004598,
+   "response_ns": 652843.0,
+   "late_ns": 152843.0,
+   "category": "preempted-higher-prio",
+   "culprit": "jsc-demo/watchdog",
+   "text": "cycle 760 finished 153 us late (response 653 us, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was READY while jsc-demo/watchdog (tid 2, prio 60) RAN for 551 us on cpu0.",
+   "fix": "lower that thread below the real-time task, or move it to another CPU (runmask / scheduling cluster)"
+  },
+  {
+   "cycle": 811,
+   "release_ms": 1111.4700609459007,
+   "response_ns": 653780.0,
+   "late_ns": 153780.0,
+   "category": "preempted-higher-prio",
+   "culprit": "jsc-demo/watchdog",
+   "text": "cycle 811 finished 154 us late (response 654 us, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was READY while jsc-demo/watchdog (tid 2, prio 60) RAN for 552 us on cpu0.",
+   "fix": "lower that thread below the real-time task, or move it to another CPU (runmask / scheduling cluster)"
+  },
+  {
+   "cycle": 862,
+   "release_ms": 1162.4700601549432,
+   "response_ns": 654947.0,
+   "late_ns": 154947.0,
+   "category": "preempted-higher-prio",
+   "culprit": "jsc-demo/watchdog",
+   "text": "cycle 862 finished 155 us late (response 655 us, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was READY while jsc-demo/watchdog (tid 2, prio 60) RAN for 552 us on cpu0.",
+   "fix": "lower that thread below the real-time task, or move it to another CPU (runmask / scheduling cluster)"
+  },
+  {
+   "cycle": 913,
+   "release_ms": 1213.4699702494574,
+   "response_ns": 654652.0,
+   "late_ns": 154652.0,
+   "category": "preempted-higher-prio",
+   "culprit": "jsc-demo/watchdog",
+   "text": "cycle 913 finished 155 us late (response 655 us, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was READY while jsc-demo/watchdog (tid 2, prio 60) RAN for 552 us on cpu0.",
+   "fix": "lower that thread below the real-time task, or move it to another CPU (runmask / scheduling cluster)"
+  },
+  {
+   "cycle": 964,
+   "release_ms": 1264.4699707767625,
+   "response_ns": 652142.0,
+   "late_ns": 152142.0,
+   "category": "preempted-higher-prio",
+   "culprit": "jsc-demo/watchdog",
+   "text": "cycle 964 finished 152 us late (response 652 us, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was READY while jsc-demo/watchdog (tid 2, prio 60) RAN for 550 us on cpu0.",
+   "fix": "lower that thread below the real-time task, or move it to another CPU (runmask / scheduling cluster)"
+  },
+  {
+   "cycle": 1015,
+   "release_ms": 1315.469969985805,
+   "response_ns": 652659.0,
+   "late_ns": 152659.0,
+   "category": "preempted-higher-prio",
+   "culprit": "jsc-demo/watchdog",
+   "text": "cycle 1015 finished 153 us late (response 653 us, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was READY while jsc-demo/watchdog (tid 2, prio 60) RAN for 551 us on cpu0.",
+   "fix": "lower that thread below the real-time task, or move it to another CPU (runmask / scheduling cluster)"
+  },
+  {
+   "cycle": 1066,
+   "release_ms": 1366.4700105882823,
+   "response_ns": 653966.0,
+   "late_ns": 153966.0,
+   "category": "preempted-higher-prio",
+   "culprit": "jsc-demo/watchdog",
+   "text": "cycle 1066 finished 154 us late (response 654 us, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was READY while jsc-demo/watchdog (tid 2, prio 60) RAN for 552 us on cpu0.",
+   "fix": "lower that thread below the real-time task, or move it to another CPU (runmask / scheduling cluster)"
+  },
+  {
+   "cycle": 1117,
+   "release_ms": 1417.4700000421844,
+   "response_ns": 653992.0,
+   "late_ns": 153992.0,
+   "category": "preempted-higher-prio",
+   "culprit": "jsc-demo/watchdog",
+   "text": "cycle 1117 finished 154 us late (response 654 us, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was READY while jsc-demo/watchdog (tid 2, prio 60) RAN for 551 us on cpu0.",
+   "fix": "lower that thread below the real-time task, or move it to another CPU (runmask / scheduling cluster)"
+  },
+  {
+   "cycle": 1168,
+   "release_ms": 1468.469980531903,
+   "response_ns": 653566.0,
+   "late_ns": 153566.0,
+   "category": "preempted-higher-prio",
+   "culprit": "jsc-demo/watchdog",
+   "text": "cycle 1168 finished 154 us late (response 654 us, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was READY while jsc-demo/watchdog (tid 2, prio 60) RAN for 551 us on cpu0.",
+   "fix": "lower that thread below the real-time task, or move it to another CPU (runmask / scheduling cluster)"
+  },
+  {
+   "cycle": 1219,
+   "release_ms": 1519.469980004598,
+   "response_ns": 653732.0,
+   "late_ns": 153732.0,
+   "category": "preempted-higher-prio",
+   "culprit": "jsc-demo/watchdog",
+   "text": "cycle 1219 finished 154 us late (response 654 us, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was READY while jsc-demo/watchdog (tid 2, prio 60) RAN for 552 us on cpu0.",
+   "fix": "lower that thread below the real-time task, or move it to another CPU (runmask / scheduling cluster)"
+  },
+  {
+   "cycle": 1270,
+   "release_ms": 1570.4699807955553,
+   "response_ns": 654028.0,
+   "late_ns": 154028.0,
+   "category": "preempted-higher-prio",
+   "culprit": "jsc-demo/watchdog",
+   "text": "cycle 1270 finished 154 us late (response 654 us, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was READY while jsc-demo/watchdog (tid 2, prio 60) RAN for 552 us on cpu0.",
+   "fix": "lower that thread below the real-time task, or move it to another CPU (runmask / scheduling cluster)"
+  },
+  {
+   "cycle": 1321,
+   "release_ms": 1621.4699707767625,
+   "response_ns": 653321.0,
+   "late_ns": 153321.0,
+   "category": "preempted-higher-prio",
+   "culprit": "jsc-demo/watchdog",
+   "text": "cycle 1321 finished 153 us late (response 653 us, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was READY while jsc-demo/watchdog (tid 2, prio 60) RAN for 551 us on cpu0.",
+   "fix": "lower that thread below the real-time task, or move it to another CPU (runmask / scheduling cluster)"
+  },
+  {
+   "cycle": 1372,
+   "release_ms": 1672.4699802682508,
+   "response_ns": 654980.0,
+   "late_ns": 154980.0,
+   "category": "preempted-higher-prio",
+   "culprit": "jsc-demo/watchdog",
+   "text": "cycle 1372 finished 155 us late (response 655 us, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was READY while jsc-demo/watchdog (tid 2, prio 60) RAN for 553 us on cpu0.",
+   "fix": "lower that thread below the real-time task, or move it to another CPU (runmask / scheduling cluster)"
+  },
+  {
+   "cycle": 1423,
+   "release_ms": 1723.470421095149,
+   "response_ns": 655837.0,
+   "late_ns": 155837.0,
+   "category": "preempted-higher-prio",
+   "culprit": "jsc-demo/watchdog",
+   "text": "cycle 1423 finished 156 us late (response 656 us, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was READY while jsc-demo/watchdog (tid 2, prio 60) RAN for 553 us on cpu0.",
+   "fix": "lower that thread below the real-time task, or move it to another CPU (runmask / scheduling cluster)"
+  },
+  {
+   "cycle": 1474,
+   "release_ms": 1774.469980004598,
+   "response_ns": 655672.0,
+   "late_ns": 155672.0,
+   "category": "preempted-higher-prio",
+   "culprit": "jsc-demo/watchdog",
+   "text": "cycle 1474 finished 156 us late (response 656 us, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was READY while jsc-demo/watchdog (tid 2, prio 60) RAN for 553 us on cpu0.",
+   "fix": "lower that thread below the real-time task, or move it to another CPU (runmask / scheduling cluster)"
+  },
+  {
+   "cycle": 1525,
+   "release_ms": 1825.4700804561821,
+   "response_ns": 655777.0,
+   "late_ns": 155777.0,
+   "category": "preempted-higher-prio",
+   "culprit": "jsc-demo/watchdog",
+   "text": "cycle 1525 finished 156 us late (response 656 us, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was READY while jsc-demo/watchdog (tid 2, prio 60) RAN for 553 us on cpu0.",
+   "fix": "lower that thread below the real-time task, or move it to another CPU (runmask / scheduling cluster)"
+  },
+  {
+   "cycle": 1576,
+   "release_ms": 1876.4700403810095,
+   "response_ns": 653007.0,
+   "late_ns": 153007.0,
+   "category": "preempted-higher-prio",
+   "culprit": "jsc-demo/watchdog",
+   "text": "cycle 1576 finished 153 us late (response 653 us, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was READY while jsc-demo/watchdog (tid 2, prio 60) RAN for 551 us on cpu0.",
+   "fix": "lower that thread below the real-time task, or move it to another CPU (runmask / scheduling cluster)"
+  },
+  {
+   "cycle": 1627,
+   "release_ms": 1927.4699702494574,
+   "response_ns": 653794.0,
+   "late_ns": 153794.0,
+   "category": "preempted-higher-prio",
+   "culprit": "jsc-demo/watchdog",
+   "text": "cycle 1627 finished 154 us late (response 654 us, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was READY while jsc-demo/watchdog (tid 2, prio 60) RAN for 552 us on cpu0.",
+   "fix": "lower that thread below the real-time task, or move it to another CPU (runmask / scheduling cluster)"
+  },
+  {
+   "cycle": 1678,
+   "release_ms": 1978.4702911144905,
+   "response_ns": 657877.0,
+   "late_ns": 157877.0,
+   "category": "preempted-higher-prio",
+   "culprit": "jsc-demo/watchdog",
+   "text": "cycle 1678 finished 158 us late (response 658 us, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was READY while jsc-demo/watchdog (tid 2, prio 60) RAN for 553 us on cpu0.",
+   "fix": "lower that thread below the real-time task, or move it to another CPU (runmask / scheduling cluster)"
+  },
+  {
+   "cycle": 1729,
+   "release_ms": 2029.469980531903,
+   "response_ns": 653173.0,
+   "late_ns": 153173.0,
+   "category": "preempted-higher-prio",
+   "culprit": "jsc-demo/watchdog",
+   "text": "cycle 1729 finished 153 us late (response 653 us, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was READY while jsc-demo/watchdog (tid 2, prio 60) RAN for 551 us on cpu0.",
+   "fix": "lower that thread below the real-time task, or move it to another CPU (runmask / scheduling cluster)"
+  },
+  {
+   "cycle": 1780,
+   "release_ms": 2080.4699800045983,
+   "response_ns": 652147.0,
+   "late_ns": 152147.0,
+   "category": "preempted-higher-prio",
+   "culprit": "jsc-demo/watchdog",
+   "text": "cycle 1780 finished 152 us late (response 652 us, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was READY while jsc-demo/watchdog (tid 2, prio 60) RAN for 550 us on cpu0.",
+   "fix": "lower that thread below the real-time task, or move it to another CPU (runmask / scheduling cluster)"
+  },
+  {
+   "cycle": 1831,
+   "release_ms": 2131.4700403810098,
+   "response_ns": 652272.0,
+   "late_ns": 152272.0,
+   "category": "preempted-higher-prio",
+   "culprit": "jsc-demo/watchdog",
+   "text": "cycle 1831 finished 152 us late (response 652 us, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was READY while jsc-demo/watchdog (tid 2, prio 60) RAN for 550 us on cpu0.",
+   "fix": "lower that thread below the real-time task, or move it to another CPU (runmask / scheduling cluster)"
+  },
+  {
+   "cycle": 1882,
+   "release_ms": 2182.4700100609775,
+   "response_ns": 654552.0,
+   "late_ns": 154552.0,
+   "category": "preempted-higher-prio",
+   "culprit": "jsc-demo/watchdog",
+   "text": "cycle 1882 finished 155 us late (response 655 us, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was READY while jsc-demo/watchdog (tid 2, prio 60) RAN for 552 us on cpu0.",
+   "fix": "lower that thread below the real-time task, or move it to another CPU (runmask / scheduling cluster)"
+  },
+  {
+   "cycle": 1933,
+   "release_ms": 2233.4699900233913,
+   "response_ns": 655489.0,
+   "late_ns": 155489.0,
+   "category": "preempted-higher-prio",
+   "culprit": "jsc-demo/watchdog",
+   "text": "cycle 1933 finished 155 us late (response 655 us, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was READY while jsc-demo/watchdog (tid 2, prio 60) RAN for 553 us on cpu0.",
+   "fix": "lower that thread below the real-time task, or move it to another CPU (runmask / scheduling cluster)"
+  },
+  {
+   "cycle": 1984,
+   "release_ms": 2284.4699900233913,
+   "response_ns": 653831.0,
+   "late_ns": 153831.0,
+   "category": "preempted-higher-prio",
+   "culprit": "jsc-demo/watchdog",
+   "text": "cycle 1984 finished 154 us late (response 654 us, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was READY while jsc-demo/watchdog (tid 2, prio 60) RAN for 552 us on cpu0.",
+   "fix": "lower that thread below the real-time task, or move it to another CPU (runmask / scheduling cluster)"
+  },
+  {
+   "cycle": 2035,
+   "release_ms": 2335.4699802682503,
+   "response_ns": 651692.0,
+   "late_ns": 151692.0,
+   "category": "preempted-higher-prio",
+   "culprit": "jsc-demo/watchdog",
+   "text": "cycle 2035 finished 152 us late (response 652 us, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was READY while jsc-demo/watchdog (tid 2, prio 60) RAN for 549 us on cpu0.",
+   "fix": "lower that thread below the real-time task, or move it to another CPU (runmask / scheduling cluster)"
+  },
+  {
+   "cycle": 2086,
+   "release_ms": 2386.4699905506964,
+   "response_ns": 653230.0,
+   "late_ns": 153230.0,
+   "category": "preempted-higher-prio",
+   "culprit": "jsc-demo/watchdog",
+   "text": "cycle 2086 finished 153 us late (response 653 us, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was READY while jsc-demo/watchdog (tid 2, prio 60) RAN for 551 us on cpu0.",
+   "fix": "lower that thread below the real-time task, or move it to another CPU (runmask / scheduling cluster)"
+  },
+  {
+   "cycle": 2137,
+   "release_ms": 2437.4700103246296,
+   "response_ns": 654548.0,
+   "late_ns": 154548.0,
+   "category": "preempted-higher-prio",
+   "culprit": "jsc-demo/watchdog",
+   "text": "cycle 2137 finished 155 us late (response 655 us, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was READY while jsc-demo/watchdog (tid 2, prio 60) RAN for 552 us on cpu0.",
+   "fix": "lower that thread below the real-time task, or move it to another CPU (runmask / scheduling cluster)"
+  },
+  {
+   "cycle": 2188,
+   "release_ms": 2488.4699800045983,
+   "response_ns": 653702.0,
+   "late_ns": 153702.0,
+   "category": "preempted-higher-prio",
+   "culprit": "jsc-demo/watchdog",
+   "text": "cycle 2188 finished 154 us late (response 654 us, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was READY while jsc-demo/watchdog (tid 2, prio 60) RAN for 552 us on cpu0.",
+   "fix": "lower that thread below the real-time task, or move it to another CPU (runmask / scheduling cluster)"
+  },
+  {
+   "cycle": 2239,
+   "release_ms": 2539.4699802682503,
+   "response_ns": 652615.0,
+   "late_ns": 152615.0,
+   "category": "preempted-higher-prio",
+   "culprit": "jsc-demo/watchdog",
+   "text": "cycle 2239 finished 153 us late (response 653 us, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was READY while jsc-demo/watchdog (tid 2, prio 60) RAN for 551 us on cpu0.",
+   "fix": "lower that thread below the real-time task, or move it to another CPU (runmask / scheduling cluster)"
+  },
+  {
+   "cycle": 2290,
+   "release_ms": 2590.469969985805,
+   "response_ns": 651839.0,
+   "late_ns": 151839.0,
+   "category": "preempted-higher-prio",
+   "culprit": "jsc-demo/watchdog",
+   "text": "cycle 2290 finished 152 us late (response 652 us, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was READY while jsc-demo/watchdog (tid 2, prio 60) RAN for 550 us on cpu0.",
+   "fix": "lower that thread below the real-time task, or move it to another CPU (runmask / scheduling cluster)"
+  },
+  {
+   "cycle": 2341,
+   "release_ms": 2641.469990814349,
+   "response_ns": 654830.0,
+   "late_ns": 154830.0,
+   "category": "preempted-higher-prio",
+   "culprit": "jsc-demo/watchdog",
+   "text": "cycle 2341 finished 155 us late (response 655 us, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was READY while jsc-demo/watchdog (tid 2, prio 60) RAN for 553 us on cpu0.",
+   "fix": "lower that thread below the real-time task, or move it to another CPU (runmask / scheduling cluster)"
+  },
+  {
+   "cycle": 2392,
+   "release_ms": 2692.4699802682503,
+   "response_ns": 652821.0,
+   "late_ns": 152821.0,
+   "category": "preempted-higher-prio",
+   "culprit": "jsc-demo/watchdog",
+   "text": "cycle 2392 finished 153 us late (response 653 us, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was READY while jsc-demo/watchdog (tid 2, prio 60) RAN for 551 us on cpu0.",
+   "fix": "lower that thread below the real-time task, or move it to another CPU (runmask / scheduling cluster)"
+  },
+  {
+   "cycle": 2443,
+   "release_ms": 2743.4699807955553,
+   "response_ns": 652906.0,
+   "late_ns": 152906.0,
+   "category": "preempted-higher-prio",
+   "culprit": "jsc-demo/watchdog",
+   "text": "cycle 2443 finished 153 us late (response 653 us, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was READY while jsc-demo/watchdog (tid 2, prio 60) RAN for 551 us on cpu0.",
+   "fix": "lower that thread below the real-time task, or move it to another CPU (runmask / scheduling cluster)"
+  },
+  {
+   "cycle": 2494,
+   "release_ms": 2794.4700300985637,
+   "response_ns": 652882.0,
+   "late_ns": 152882.0,
+   "category": "preempted-higher-prio",
+   "culprit": "jsc-demo/watchdog",
+   "text": "cycle 2494 finished 153 us late (response 653 us, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was READY while jsc-demo/watchdog (tid 2, prio 60) RAN for 551 us on cpu0.",
+   "fix": "lower that thread below the real-time task, or move it to another CPU (runmask / scheduling cluster)"
+  },
+  {
+   "cycle": 2545,
+   "release_ms": 2845.469980531903,
+   "response_ns": 653087.0,
+   "late_ns": 153087.0,
+   "category": "preempted-higher-prio",
+   "culprit": "jsc-demo/watchdog",
+   "text": "cycle 2545 finished 153 us late (response 653 us, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was READY while jsc-demo/watchdog (tid 2, prio 60) RAN for 551 us on cpu0.",
+   "fix": "lower that thread below the real-time task, or move it to another CPU (runmask / scheduling cluster)"
+  },
+  {
+   "cycle": 2596,
+   "release_ms": 2896.4699707767627,
+   "response_ns": 653002.0,
+   "late_ns": 153002.0,
+   "category": "preempted-higher-prio",
+   "culprit": "jsc-demo/watchdog",
+   "text": "cycle 2596 finished 153 us late (response 653 us, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was READY while jsc-demo/watchdog (tid 2, prio 60) RAN for 551 us on cpu0.",
+   "fix": "lower that thread below the real-time task, or move it to another CPU (runmask / scheduling cluster)"
+  },
+  {
+   "cycle": 2647,
+   "release_ms": 2947.4699802682503,
+   "response_ns": 654250.0,
+   "late_ns": 154250.0,
+   "category": "preempted-higher-prio",
+   "culprit": "jsc-demo/watchdog",
+   "text": "cycle 2647 finished 154 us late (response 654 us, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was READY while jsc-demo/watchdog (tid 2, prio 60) RAN for 552 us on cpu0.",
+   "fix": "lower that thread below the real-time task, or move it to another CPU (runmask / scheduling cluster)"
+  },
+  {
+   "cycle": 2698,
+   "release_ms": 2998.469980531903,
+   "response_ns": 653133.0,
+   "late_ns": 153133.0,
+   "category": "preempted-higher-prio",
+   "culprit": "jsc-demo/watchdog",
+   "text": "cycle 2698 finished 153 us late (response 653 us, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was READY while jsc-demo/watchdog (tid 2, prio 60) RAN for 551 us on cpu0.",
+   "fix": "lower that thread below the real-time task, or move it to another CPU (runmask / scheduling cluster)"
+  },
+  {
+   "cycle": 2749,
+   "release_ms": 3049.4699705131097,
+   "response_ns": 653539.0,
+   "late_ns": 153539.0,
+   "category": "preempted-higher-prio",
+   "culprit": "jsc-demo/watchdog",
+   "text": "cycle 2749 finished 154 us late (response 654 us, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was READY while jsc-demo/watchdog (tid 2, prio 60) RAN for 551 us on cpu0.",
+   "fix": "lower that thread below the real-time task, or move it to another CPU (runmask / scheduling cluster)"
+  },
+  {
+   "cycle": 2800,
+   "release_ms": 3100.470000305837,
+   "response_ns": 654356.0,
+   "late_ns": 154356.0,
+   "category": "preempted-higher-prio",
+   "culprit": "jsc-demo/watchdog",
+   "text": "cycle 2800 finished 154 us late (response 654 us, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was READY while jsc-demo/watchdog (tid 2, prio 60) RAN for 551 us on cpu0.",
+   "fix": "lower that thread below the real-time task, or move it to another CPU (runmask / scheduling cluster)"
+  },
+  {
+   "cycle": 2851,
+   "release_ms": 3151.4699800045983,
+   "response_ns": 652428.0,
+   "late_ns": 152428.0,
+   "category": "preempted-higher-prio",
+   "culprit": "jsc-demo/watchdog",
+   "text": "cycle 2851 finished 152 us late (response 652 us, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was READY while jsc-demo/watchdog (tid 2, prio 60) RAN for 550 us on cpu0.",
+   "fix": "lower that thread below the real-time task, or move it to another CPU (runmask / scheduling cluster)"
+  },
+  {
+   "cycle": 2902,
+   "release_ms": 3202.4700609459005,
+   "response_ns": 653795.0,
+   "late_ns": 153795.0,
+   "category": "preempted-higher-prio",
+   "culprit": "jsc-demo/watchdog",
+   "text": "cycle 2902 finished 154 us late (response 654 us, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was READY while jsc-demo/watchdog (tid 2, prio 60) RAN for 552 us on cpu0.",
+   "fix": "lower that thread below the real-time task, or move it to another CPU (runmask / scheduling cluster)"
+  },
+  {
+   "cycle": 2953,
+   "release_ms": 3253.470040117357,
+   "response_ns": 653821.0,
+   "late_ns": 153821.0,
+   "category": "preempted-higher-prio",
+   "culprit": "jsc-demo/watchdog",
+   "text": "cycle 2953 finished 154 us late (response 654 us, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was READY while jsc-demo/watchdog (tid 2, prio 60) RAN for 552 us on cpu0.",
+   "fix": "lower that thread below the real-time task, or move it to another CPU (runmask / scheduling cluster)"
+  }
+ ]
+}

@@ -213,6 +213,30 @@ class Model:
         i = bisect.bisect_left(ts, t0)
         return ts[i] if i < len(ts) and ts[i] <= t1 else None
 
+    def timer_fire_before(self, pid: int, t0: int, t1: int):
+        """Last timer expiry for process `pid` in [t0, t1], or None."""
+        ts = self.timer_fires.get(pid, [])
+        i = bisect.bisect_right(ts, t1) - 1
+        return ts[i] if i >= 0 and ts[i] >= t0 else None
+
+    def int_gap(self, cpu: int, t: int):
+        """Cycles between the last interrupt at/before t on cpu and the one before it."""
+        ts = self.ints.get(cpu, [])
+        i = bisect.bisect_right(ts, t) - 1
+        return ts[i] - ts[i - 1] if i >= 1 else None
+
+    def int_period(self, cpu: int):
+        """Median interval between interrupts on cpu (the clock tick on an idle CPU)."""
+        ts = self.ints.get(cpu, [])
+        if len(ts) < 3:
+            return None
+        if not hasattr(self, "_intp"):
+            self._intp = {}
+        if cpu not in self._intp:
+            d = sorted(b - a for a, b in zip(ts, ts[1:]))
+            self._intp[cpu] = d[len(d) // 2]
+        return self._intp[cpu]
+
     def interrupts(self, cpu: int, t0: int, t1: int) -> int:
         ts = self.ints.get(cpu, [])
         return bisect.bisect_left(ts, t1) - bisect.bisect_left(ts, t0)

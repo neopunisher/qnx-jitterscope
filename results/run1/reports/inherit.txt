@@ -1,0 +1,34 @@
+JITTERSCOPE  inherit.kev.gz  ·  QNX 8.0.0 on jsc-qnx  ·  2 CPUs  ·  4000.27 ms traced  ·  86,108 events
+task  jsc-demo/rt-control (pid 1044503 tid 1, prio 50)  period 1.00 ms  deadline 500 us  scenario inherit
+cycles 2,994   4 misses (0.13%)   worst late 607 us   response p50 152 us  p99 343 us  max 1.11 ms
+
+WHY THE DEADLINES WERE MISSED
+     3x  Clock interrupt arrived late (host / hardware)  worst +607 us
+     1x  Release arrived late (timer / pulse delivery)  worst +77 us
+
+MISS #1  cycle 2626 at t=2925.196 ms  Clock interrupt arrived late (host / hardware)
+  cycle 2626 finished 607 us late (response 1.11 ms, deadline 500 us): its timer expired 858 us
+  after the ideal release (cpu0 was 0% idle until then), so the release pulse was late; no interrupt
+  reached cpu0 for 2.81 ms before it (the clock ticks every 1000 us): the clock interrupt itself
+  came late, which on a VM usually means the host delayed the vCPU.
+  blame chain:
+    jsc-demo/rt-control prio 50  RUNNING 107 us, READY 2 us
+       MUTEX-blocked 139 us on 0x3d3724c280 owned by jsc-demo/logger
+       └─ jsc-demo/logger prio 10->50  RUNNING 133 us, READY 6 us
+  fix: nothing in the guest: on a VM pin and isolate the vCPU on the host (cpu-pm, dedicated core);
+  on hardware look for SMIs or deep C-states
+
+MISS #2  cycle 2521 at t=2820.196 ms  Release arrived late (timer / pulse delivery)
+  cycle 2521 finished 77 us late (response 577 us, deadline 500 us): its timer expired 274 us after
+  the ideal release (cpu0 was 0% idle until then), so the release pulse was late.
+  blame chain:
+    jsc-demo/rt-control prio 50  RUNNING 106 us, READY 2 us
+       MUTEX-blocked 194 us on 0x3d3724c280 owned by jsc-demo/logger
+       └─ jsc-demo/logger prio 10->50  RUNNING 193 us
+  fix: check the timer: TIMER_PRECISE, tick alignment, or a higher pulse priority
+
+WHAT THE TASK WAITED ON (all cycles)
+  • blocked on a mutex in 1218 cycles (owner jsc-demo/logger); priority inheritance boosted the
+    owner 10->50 in 1218; longest wait 200 us
+
+HTML report: /home/carter/hackathons/qnx/jitterscope/results/run1/reports/inherit.html

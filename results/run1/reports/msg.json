@@ -1,0 +1,107 @@
+{
+ "scenario": "msg",
+ "rt_thread": "jsc-demo/rt-control",
+ "rt_key": [
+  1187863,
+  1
+ ],
+ "cycles": 2991,
+ "misses": 4,
+ "miss_pct": 0.13373453694416584,
+ "worst_late_ns": 4372601.0,
+ "worst_resp_ns": 4872601.0,
+ "p50_resp_ns": 303651.0,
+ "p99_resp_ns": 313600.0,
+ "period_ns": 1000000.0,
+ "deadline_ns": 500000.0,
+ "typical_run_ns": 103764.50879439115,
+ "groups": [
+  {
+   "category": "late-clock-interrupt",
+   "title": "Clock interrupt arrived late (host / hardware)",
+   "culprit": null,
+   "count": 2,
+   "worst_late_ns": 611781.0,
+   "worst_cycle": 580,
+   "fix": "nothing in the guest: on a VM pin and isolate the vCPU on the host (cpu-pm, dedicated core); on hardware look for SMIs or deep C-states",
+   "example": "cycle 580 finished 612 us late (response 1.11 ms, deadline 500 us): its timer expired 843 us after the ideal release (cpu0 was 0% idle until then), so the release pulse was late; no interrupt reached cpu0 for 5.79 ms before it (the clock ticks every 1000 us): the clock interrupt itself came late, which on a VM usually means the host delayed the vCPU."
+  },
+  {
+   "category": "hidden-stall",
+   "title": "CPU time lost below the OS (hypervisor or SMI)",
+   "culprit": null,
+   "count": 1,
+   "worst_late_ns": 4372601.0,
+   "worst_cycle": 562,
+   "fix": "on a VM, pin and isolate the vCPU on the host; on hardware, check SMIs/power states",
+   "example": "cycle 562 finished 4.37 ms late (response 4.87 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was RUNNING for 4.66 ms (typical 104 us) with 1 interrupts recorded: the guest lost CPU time it cannot see (vCPU preempted on the host?)."
+  },
+  {
+   "category": "previous-overrun",
+   "title": "Previous cycle overran into this release",
+   "culprit": null,
+   "count": 1,
+   "worst_late_ns": 638280.0,
+   "worst_cycle": 566,
+   "fix": "fix the cause of the previous cycle's overrun",
+   "example": "cycle 566 finished 638 us late (response 1.14 ms, deadline 500 us): the previous cycle 562 ran 875 us past this cycle's release (cpu time lost below the os (hypervisor or smi))."
+  }
+ ],
+ "near_misses": 2987,
+ "evidence": {
+  "mutex_waits": 0,
+  "mutex_inherited": 0,
+  "mutex_wait_max_ns": 0.0,
+  "mutex_owner": null,
+  "mutex_boost": null,
+  "msg_waits": 2991,
+  "msg_inherited": 2991,
+  "msg_wait_max_ns": 237054.66464462812,
+  "msg_server": "jsc-demo/server",
+  "msg_server_prio": 50,
+  "preempted_cycles": 0,
+  "preempt_max_ns": 0.0
+ },
+ "misses_detail": [
+  {
+   "cycle": 562,
+   "release_ms": 861.4063250750354,
+   "response_ns": 4872601.0,
+   "late_ns": 4372601.0,
+   "category": "hidden-stall",
+   "culprit": null,
+   "text": "cycle 562 finished 4.37 ms late (response 4.87 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was RUNNING for 4.66 ms (typical 104 us) with 1 interrupts recorded: the guest lost CPU time it cannot see (vCPU preempted on the host?).",
+   "fix": "on a VM, pin and isolate the vCPU on the host; on hardware, check SMIs/power states"
+  },
+  {
+   "cycle": 566,
+   "release_ms": 865.4063451126218,
+   "response_ns": 1138280.0,
+   "late_ns": 638280.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 566 finished 638 us late (response 1.14 ms, deadline 500 us): the previous cycle 562 ran 875 us past this cycle's release (cpu time lost below the os (hypervisor or smi)).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 572,
+   "release_ms": 871.4068059771066,
+   "response_ns": 1103770.0,
+   "late_ns": 603770.0,
+   "category": "late-clock-interrupt",
+   "culprit": null,
+   "text": "cycle 572 finished 604 us late (response 1.10 ms, deadline 500 us): its timer expired 839 us after the ideal release (cpu0 was 100% idle until then), so the release pulse was late; no interrupt reached cpu0 for 3.79 ms before it (the clock ticks every 1000 us): the clock interrupt itself came late, which on a VM usually means the host delayed the vCPU.",
+   "fix": "nothing in the guest: on a VM pin and isolate the vCPU on the host (cpu-pm, dedicated core); on hardware look for SMIs or deep C-states"
+  },
+  {
+   "cycle": 580,
+   "release_ms": 879.4074371610748,
+   "response_ns": 1111781.0,
+   "late_ns": 611781.0,
+   "category": "late-clock-interrupt",
+   "culprit": null,
+   "text": "cycle 580 finished 612 us late (response 1.11 ms, deadline 500 us): its timer expired 843 us after the ideal release (cpu0 was 0% idle until then), so the release pulse was late; no interrupt reached cpu0 for 5.79 ms before it (the clock ticks every 1000 us): the clock interrupt itself came late, which on a VM usually means the host delayed the vCPU.",
+   "fix": "nothing in the guest: on a VM pin and isolate the vCPU on the host (cpu-pm, dedicated core); on hardware look for SMIs or deep C-states"
+  }
+ ]
+}

@@ -1,0 +1,2937 @@
+{
+ "scenario": "msgfixed",
+ "rt_thread": "jsc-demo/rt-control",
+ "rt_key": [
+  1335319,
+  1
+ ],
+ "cycles": 2283,
+ "misses": 287,
+ "miss_pct": 12.571178274200614,
+ "worst_late_ns": 6894368.0,
+ "worst_resp_ns": 7394368.0,
+ "p50_resp_ns": 303638.0,
+ "p99_resp_ns": 6317692.0,
+ "period_ns": 1000000.0,
+ "deadline_ns": 500000.0,
+ "typical_run_ns": 103934.96010411109,
+ "groups": [
+  {
+   "category": "server-no-inheritance",
+   "title": "Message-passing server ran without the client's priority",
+   "culprit": "jsc-demo/hog",
+   "count": 143,
+   "worst_late_ns": 6894368.0,
+   "worst_cycle": 962,
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority",
+   "example": "cycle 962 finished 6.89 ms late (response 7.39 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 7.24 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 7.09 ms while jsc-demo/hog (tid 2, prio 30) RAN for 7.07 ms."
+  },
+  {
+   "category": "previous-overrun",
+   "title": "Previous cycle overran into this release",
+   "culprit": null,
+   "count": 141,
+   "worst_late_ns": 555428.0,
+   "worst_cycle": 779,
+   "fix": "fix the cause of the previous cycle's overrun",
+   "example": "cycle 779 finished 555 us late (response 1.06 ms, deadline 500 us): the previous cycle 773 ran 794 us past this cycle's release (message-passing server ran without the client's priority)."
+  },
+  {
+   "category": "late-clock-interrupt",
+   "title": "Clock interrupt arrived late (host / hardware)",
+   "culprit": null,
+   "count": 3,
+   "worst_late_ns": 587888.0,
+   "worst_cycle": 202,
+   "fix": "nothing in the guest: on a VM pin and isolate the vCPU on the host (cpu-pm, dedicated core); on hardware look for SMIs or deep C-states",
+   "example": "cycle 202 finished 588 us late (response 1.09 ms, deadline 500 us): its timer expired 822 us after the ideal release (cpu0 was 100% idle until then), so the release pulse was late; no interrupt reached cpu0 for 3.77 ms before it (the clock ticks every 1.00 ms): the clock interrupt itself came late, which on a VM usually means the host delayed the vCPU."
+  }
+ ],
+ "near_misses": 1996,
+ "evidence": {
+  "mutex_waits": 0,
+  "mutex_inherited": 0,
+  "mutex_wait_max_ns": 0.0,
+  "mutex_owner": null,
+  "mutex_boost": null,
+  "msg_waits": 2283,
+  "msg_inherited": 0,
+  "msg_wait_max_ns": 7240241.168170189,
+  "msg_server": "jsc-demo/server",
+  "msg_server_prio": 10,
+  "preempted_cycles": 0,
+  "preempt_max_ns": 0.0
+ },
+ "misses_detail": [
+  {
+   "cycle": 0,
+   "release_ms": 299.4575211080152,
+   "response_ns": 3210961.0,
+   "late_ns": 2710961.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 0 finished 2.71 ms late (response 3.21 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 3.05 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 2.90 ms while jsc-demo/hog (tid 2, prio 30) RAN for 2.90 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 17,
+   "release_ms": 316.457300694566,
+   "response_ns": 6369825.0,
+   "late_ns": 5869825.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 17 finished 5.87 ms late (response 6.37 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.22 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.06 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.06 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 23,
+   "release_ms": 322.457270901839,
+   "response_ns": 626647.0,
+   "late_ns": 126647.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 23 finished 127 us late (response 627 us, deadline 500 us): the previous cycle 17 ran 370 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 38,
+   "release_ms": 337.4573012218709,
+   "response_ns": 6383131.0,
+   "late_ns": 5883131.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 38 finished 5.88 ms late (response 6.38 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.23 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.08 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.07 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 44,
+   "release_ms": 343.4572806569797,
+   "response_ns": 640464.0,
+   "late_ns": 140464.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 44 finished 140 us late (response 640 us, deadline 500 us): the previous cycle 38 ran 384 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 48,
+   "release_ms": 347.4575609195354,
+   "response_ns": 1083138.0,
+   "late_ns": 583138.0,
+   "category": "late-clock-interrupt",
+   "culprit": null,
+   "text": "cycle 48 finished 583 us late (response 1.08 ms, deadline 500 us): its timer expired 821 us after the ideal release (cpu0 was 100% idle until then), so the release pulse was late; no interrupt reached cpu0 for 1.77 ms before it (the clock ticks every 1.00 ms): the clock interrupt itself came late, which on a VM usually means the host delayed the vCPU.",
+   "fix": "nothing in the guest: on a VM pin and isolate the vCPU on the host (cpu-pm, dedicated core); on hardware look for SMIs or deep C-states"
+  },
+  {
+   "cycle": 59,
+   "release_ms": 358.4573808449112,
+   "response_ns": 6325916.0,
+   "late_ns": 5825916.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 59 finished 5.83 ms late (response 6.33 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.17 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.02 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 65,
+   "release_ms": 364.45726035574097,
+   "response_ns": 581195.0,
+   "late_ns": 81195.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 65 finished 81 us late (response 581 us, deadline 500 us): the previous cycle 59 ran 326 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 80,
+   "release_ms": 379.4572806569797,
+   "response_ns": 6307072.0,
+   "late_ns": 5807072.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 80 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 86,
+   "release_ms": 385.4572608830459,
+   "response_ns": 561880.0,
+   "late_ns": 61880.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 86 finished 62 us late (response 562 us, deadline 500 us): the previous cycle 80 ran 307 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 101,
+   "release_ms": 400.45738110856365,
+   "response_ns": 6308496.0,
+   "late_ns": 5808496.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 101 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.16 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 107,
+   "release_ms": 406.45726114669833,
+   "response_ns": 563474.0,
+   "late_ns": 63474.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 107 finished 63 us late (response 563 us, deadline 500 us): the previous cycle 101 ran 309 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 122,
+   "release_ms": 421.4573710897705,
+   "response_ns": 6324247.0,
+   "late_ns": 5824247.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 122 finished 5.82 ms late (response 6.32 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.17 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.02 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 128,
+   "release_ms": 427.4572606193934,
+   "response_ns": 579376.0,
+   "late_ns": 79376.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 128 finished 79 us late (response 579 us, deadline 500 us): the previous cycle 122 ran 324 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 143,
+   "release_ms": 442.4573710897705,
+   "response_ns": 6306826.0,
+   "late_ns": 5806826.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 143 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 149,
+   "release_ms": 448.45726035574097,
+   "response_ns": 562967.0,
+   "late_ns": 62967.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 149 finished 63 us late (response 563 us, deadline 500 us): the previous cycle 143 ran 307 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 164,
+   "release_ms": 463.4572909394254,
+   "response_ns": 6307990.0,
+   "late_ns": 5807990.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 164 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 170,
+   "release_ms": 469.45726114669833,
+   "response_ns": 562988.0,
+   "late_ns": 62988.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 170 finished 63 us late (response 563 us, deadline 500 us): the previous cycle 164 ran 308 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 185,
+   "release_ms": 484.4572803933273,
+   "response_ns": 6306298.0,
+   "late_ns": 5806298.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 185 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 191,
+   "release_ms": 490.45727063818657,
+   "response_ns": 561357.0,
+   "late_ns": 61357.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 191 finished 61 us late (response 561 us, deadline 500 us): the previous cycle 185 ran 306 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 202,
+   "release_ms": 501.4577420487694,
+   "response_ns": 1087888.0,
+   "late_ns": 587888.0,
+   "category": "late-clock-interrupt",
+   "culprit": null,
+   "text": "cycle 202 finished 588 us late (response 1.09 ms, deadline 500 us): its timer expired 822 us after the ideal release (cpu0 was 100% idle until then), so the release pulse was late; no interrupt reached cpu0 for 3.77 ms before it (the clock ticks every 1.00 ms): the clock interrupt itself came late, which on a VM usually means the host delayed the vCPU.",
+   "fix": "nothing in the guest: on a VM pin and isolate the vCPU on the host (cpu-pm, dedicated core); on hardware look for SMIs or deep C-states"
+  },
+  {
+   "cycle": 206,
+   "release_ms": 505.45741142859555,
+   "response_ns": 6308234.0,
+   "late_ns": 5808234.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 206 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 212,
+   "release_ms": 511.457270901839,
+   "response_ns": 563072.0,
+   "late_ns": 63072.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 212 finished 63 us late (response 563 us, deadline 500 us): the previous cycle 206 ran 308 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 227,
+   "release_ms": 526.4572803933273,
+   "response_ns": 6307113.0,
+   "late_ns": 5807113.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 227 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 233,
+   "release_ms": 532.4572603557409,
+   "response_ns": 562171.0,
+   "late_ns": 62171.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 233 finished 62 us late (response 562 us, deadline 500 us): the previous cycle 227 ran 307 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 248,
+   "release_ms": 547.4573107133591,
+   "response_ns": 6306463.0,
+   "late_ns": 5806463.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 248 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 254,
+   "release_ms": 553.4572606193934,
+   "response_ns": 562183.0,
+   "late_ns": 62183.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 254 finished 62 us late (response 562 us, deadline 500 us): the previous cycle 248 ran 307 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 269,
+   "release_ms": 568.4572909394253,
+   "response_ns": 6307447.0,
+   "late_ns": 5807447.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 269 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 275,
+   "release_ms": 574.4572912030778,
+   "response_ns": 563036.0,
+   "late_ns": 63036.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 275 finished 63 us late (response 563 us, deadline 500 us): the previous cycle 269 ran 308 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 290,
+   "release_ms": 589.4573207321523,
+   "response_ns": 6306717.0,
+   "late_ns": 5806717.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 290 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 296,
+   "release_ms": 595.4572703745341,
+   "response_ns": 561745.0,
+   "late_ns": 61745.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 296 finished 62 us late (response 562 us, deadline 500 us): the previous cycle 290 ran 307 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 311,
+   "release_ms": 610.4573009582184,
+   "response_ns": 6305857.0,
+   "late_ns": 5805857.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 311 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 317,
+   "release_ms": 616.4572508642527,
+   "response_ns": 560775.0,
+   "late_ns": 60775.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 317 finished 61 us late (response 561 us, deadline 500 us): the previous cycle 311 ran 306 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 332,
+   "release_ms": 631.457300694566,
+   "response_ns": 6306860.0,
+   "late_ns": 5806860.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 332 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 338,
+   "release_ms": 637.457260355741,
+   "response_ns": 562350.0,
+   "late_ns": 62350.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 338 finished 62 us late (response 562 us, deadline 500 us): the previous cycle 332 ran 307 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 353,
+   "release_ms": 652.4573107133591,
+   "response_ns": 6306582.0,
+   "late_ns": 5806582.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 353 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 359,
+   "release_ms": 658.4572608830459,
+   "response_ns": 561720.0,
+   "late_ns": 61720.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 359 finished 62 us late (response 562 us, deadline 500 us): the previous cycle 353 ran 307 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 374,
+   "release_ms": 673.4572906757729,
+   "response_ns": 6305411.0,
+   "late_ns": 5805411.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 374 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 380,
+   "release_ms": 679.4572611466983,
+   "response_ns": 560279.0,
+   "late_ns": 60279.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 380 finished 60 us late (response 560 us, deadline 500 us): the previous cycle 374 ran 305 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 395,
+   "release_ms": 694.4573012218709,
+   "response_ns": 6305372.0,
+   "late_ns": 5805372.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 395 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 401,
+   "release_ms": 700.4572806569797,
+   "response_ns": 560601.0,
+   "late_ns": 60601.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 401 finished 61 us late (response 561 us, deadline 500 us): the previous cycle 395 ran 305 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 416,
+   "release_ms": 715.4572906757729,
+   "response_ns": 6306737.0,
+   "late_ns": 5806737.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 416 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 422,
+   "release_ms": 721.457260355741,
+   "response_ns": 561775.0,
+   "late_ns": 61775.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 422 finished 62 us late (response 562 us, deadline 500 us): the previous cycle 416 ran 307 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 437,
+   "release_ms": 736.4573310145979,
+   "response_ns": 6306979.0,
+   "late_ns": 5806979.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 437 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 443,
+   "release_ms": 742.4572608830459,
+   "response_ns": 562097.0,
+   "late_ns": 62097.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 443 finished 62 us late (response 562 us, deadline 500 us): the previous cycle 437 ran 307 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 458,
+   "release_ms": 757.4572809206321,
+   "response_ns": 6305778.0,
+   "late_ns": 5805778.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 458 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 464,
+   "release_ms": 763.4572611466983,
+   "response_ns": 560686.0,
+   "late_ns": 60686.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 464 finished 61 us late (response 561 us, deadline 500 us): the previous cycle 458 ran 306 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 479,
+   "release_ms": 778.457400618845,
+   "response_ns": 6308495.0,
+   "late_ns": 5808495.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 479 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 485,
+   "release_ms": 784.4572611466983,
+   "response_ns": 564234.0,
+   "late_ns": 64234.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 485 finished 64 us late (response 564 us, deadline 500 us): the previous cycle 479 ran 309 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 500,
+   "release_ms": 799.4573808449112,
+   "response_ns": 6320980.0,
+   "late_ns": 5820980.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 500 finished 5.82 ms late (response 6.32 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.17 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.02 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 506,
+   "release_ms": 805.4572606193934,
+   "response_ns": 575747.0,
+   "late_ns": 75747.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 506 finished 76 us late (response 576 us, deadline 500 us): the previous cycle 500 ran 321 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 521,
+   "release_ms": 820.4573112406641,
+   "response_ns": 6306594.0,
+   "late_ns": 5806594.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 521 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 527,
+   "release_ms": 826.4572503369478,
+   "response_ns": 561603.0,
+   "late_ns": 61603.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 527 finished 62 us late (response 562 us, deadline 500 us): the previous cycle 521 ran 307 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 536,
+   "release_ms": 835.457671653565,
+   "response_ns": 917111.0,
+   "late_ns": 417111.0,
+   "category": "late-clock-interrupt",
+   "culprit": null,
+   "text": "cycle 536 finished 417 us late (response 917 us, deadline 500 us): its timer expired 653 us after the ideal release (cpu0 was 100% idle until then), so the release pulse was late; no interrupt reached cpu0 for 2.60 ms before it (the clock ticks every 1.00 ms): the clock interrupt itself came late, which on a VM usually means the host delayed the vCPU.",
+   "fix": "nothing in the guest: on a VM pin and isolate the vCPU on the host (cpu-pm, dedicated core); on hardware look for SMIs or deep C-states"
+  },
+  {
+   "cycle": 542,
+   "release_ms": 841.4572806569797,
+   "response_ns": 6322536.0,
+   "late_ns": 5822536.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 542 finished 5.82 ms late (response 6.32 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.17 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.02 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 548,
+   "release_ms": 847.4572606193934,
+   "response_ns": 577003.0,
+   "late_ns": 77003.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 548 finished 77 us late (response 577 us, deadline 500 us): the previous cycle 542 ran 323 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 563,
+   "release_ms": 862.4572912030778,
+   "response_ns": 6306257.0,
+   "late_ns": 5806257.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 563 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 569,
+   "release_ms": 868.4572611466983,
+   "response_ns": 561405.0,
+   "late_ns": 61405.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 569 finished 61 us late (response 561 us, deadline 500 us): the previous cycle 563 ran 306 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 584,
+   "release_ms": 883.4572909394253,
+   "response_ns": 6306889.0,
+   "late_ns": 5806889.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 584 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 590,
+   "release_ms": 889.4572703745341,
+   "response_ns": 562409.0,
+   "late_ns": 62409.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 590 finished 62 us late (response 562 us, deadline 500 us): the previous cycle 584 ran 307 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 605,
+   "release_ms": 904.4573209958048,
+   "response_ns": 6307071.0,
+   "late_ns": 5807071.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 605 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 611,
+   "release_ms": 910.457260355741,
+   "response_ns": 562050.0,
+   "late_ns": 62050.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 611 finished 62 us late (response 562 us, deadline 500 us): the previous cycle 605 ran 307 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 626,
+   "release_ms": 925.4572912030778,
+   "response_ns": 6305831.0,
+   "late_ns": 5805831.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 626 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 632,
+   "release_ms": 931.4572608830459,
+   "response_ns": 561430.0,
+   "late_ns": 61430.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 632 finished 61 us late (response 561 us, deadline 500 us): the previous cycle 626 ran 306 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 647,
+   "release_ms": 946.4574409576701,
+   "response_ns": 6307686.0,
+   "late_ns": 5807686.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 647 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 653,
+   "release_ms": 952.4572703745341,
+   "response_ns": 563095.0,
+   "late_ns": 63095.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 653 finished 63 us late (response 563 us, deadline 500 us): the previous cycle 647 ran 308 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 668,
+   "release_ms": 967.4573811085637,
+   "response_ns": 6307226.0,
+   "late_ns": 5807226.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 668 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 674,
+   "release_ms": 973.4572706381866,
+   "response_ns": 562245.0,
+   "late_ns": 62245.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 674 finished 62 us late (response 562 us, deadline 500 us): the previous cycle 668 ran 307 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 689,
+   "release_ms": 988.4573004309136,
+   "response_ns": 6308060.0,
+   "late_ns": 5808060.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 689 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.16 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 695,
+   "release_ms": 994.4572611466983,
+   "response_ns": 563429.0,
+   "late_ns": 63429.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 695 finished 63 us late (response 563 us, deadline 500 us): the previous cycle 689 ran 308 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 710,
+   "release_ms": 1009.4573009582184,
+   "response_ns": 6307460.0,
+   "late_ns": 5807460.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 710 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 716,
+   "release_ms": 1015.4575609195354,
+   "response_ns": 563009.0,
+   "late_ns": 63009.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 716 finished 63 us late (response 563 us, deadline 500 us): the previous cycle 710 ran 307 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 731,
+   "release_ms": 1030.4572904121205,
+   "response_ns": 6306750.0,
+   "late_ns": 5806750.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 731 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 737,
+   "release_ms": 1036.457270901839,
+   "response_ns": 562199.0,
+   "late_ns": 62199.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 737 finished 62 us late (response 562 us, deadline 500 us): the previous cycle 731 ran 307 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 752,
+   "release_ms": 1051.4573212594573,
+   "response_ns": 6308355.0,
+   "late_ns": 5808355.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 752 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 758,
+   "release_ms": 1057.4572608830458,
+   "response_ns": 563113.0,
+   "late_ns": 63113.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 758 finished 63 us late (response 563 us, deadline 500 us): the previous cycle 752 ran 308 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 773,
+   "release_ms": 1072.457370826118,
+   "response_ns": 6794448.0,
+   "late_ns": 6294448.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 773 finished 6.29 ms late (response 6.79 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.64 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.49 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.49 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 779,
+   "release_ms": 1078.4580921792244,
+   "response_ns": 1055428.0,
+   "late_ns": 555428.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 779 finished 555 us late (response 1.06 ms, deadline 500 us): the previous cycle 773 ran 794 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 794,
+   "release_ms": 1093.4572809206322,
+   "response_ns": 6310091.0,
+   "late_ns": 5810091.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 794 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.16 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 800,
+   "release_ms": 1099.4572606193933,
+   "response_ns": 565230.0,
+   "late_ns": 65230.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 800 finished 65 us late (response 565 us, deadline 500 us): the previous cycle 794 ran 310 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 815,
+   "release_ms": 1114.4572904121203,
+   "response_ns": 6307127.0,
+   "late_ns": 5807127.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 815 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 821,
+   "release_ms": 1120.4572608830458,
+   "response_ns": 562647.0,
+   "late_ns": 62647.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 821 finished 63 us late (response 563 us, deadline 500 us): the previous cycle 815 ran 307 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 836,
+   "release_ms": 1135.457300694566,
+   "response_ns": 6306808.0,
+   "late_ns": 5806808.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 836 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 842,
+   "release_ms": 1141.457260355741,
+   "response_ns": 561746.0,
+   "late_ns": 61746.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 842 finished 62 us late (response 562 us, deadline 500 us): the previous cycle 836 ran 307 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 857,
+   "release_ms": 1156.4573805812588,
+   "response_ns": 6309004.0,
+   "late_ns": 5809004.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 857 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 863,
+   "release_ms": 1162.4572606193933,
+   "response_ns": 564623.0,
+   "late_ns": 64623.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 863 finished 65 us late (response 565 us, deadline 500 us): the previous cycle 857 ran 309 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 878,
+   "release_ms": 1177.4573705624657,
+   "response_ns": 6306982.0,
+   "late_ns": 5806982.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 878 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 884,
+   "release_ms": 1183.4572608830458,
+   "response_ns": 562020.0,
+   "late_ns": 62020.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 884 finished 62 us late (response 562 us, deadline 500 us): the previous cycle 878 ran 307 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 899,
+   "release_ms": 1198.457370826118,
+   "response_ns": 6308035.0,
+   "late_ns": 5808035.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 899 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 905,
+   "release_ms": 1204.4572606193933,
+   "response_ns": 564406.0,
+   "late_ns": 64406.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 905 finished 64 us late (response 564 us, deadline 500 us): the previous cycle 899 ran 308 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 920,
+   "release_ms": 1219.4576012583607,
+   "response_ns": 6364443.0,
+   "late_ns": 5864443.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 920 finished 5.86 ms late (response 6.36 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.16 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 926,
+   "release_ms": 1225.4572611466983,
+   "response_ns": 619691.0,
+   "late_ns": 119691.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 926 finished 120 us late (response 620 us, deadline 500 us): the previous cycle 920 ran 365 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 941,
+   "release_ms": 1240.4573613346297,
+   "response_ns": 6307638.0,
+   "late_ns": 5807638.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 941 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 947,
+   "release_ms": 1246.457260355741,
+   "response_ns": 563648.0,
+   "late_ns": 63648.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 947 finished 64 us late (response 564 us, deadline 500 us): the previous cycle 941 ran 308 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 962,
+   "release_ms": 1261.457341033391,
+   "response_ns": 7394368.0,
+   "late_ns": 6894368.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 962 finished 6.89 ms late (response 7.39 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 7.24 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 7.09 ms while jsc-demo/hog (tid 2, prio 30) RAN for 7.07 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 969,
+   "release_ms": 1268.4572706381864,
+   "response_ns": 650548.0,
+   "late_ns": 150548.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 969 finished 151 us late (response 651 us, deadline 500 us): the previous cycle 962 ran 395 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 984,
+   "release_ms": 1283.4574812964952,
+   "response_ns": 7239364.0,
+   "late_ns": 6739364.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 984 finished 6.74 ms late (response 7.24 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 7.02 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.50 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.50 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 1005,
+   "release_ms": 1304.4573004309134,
+   "response_ns": 6307107.0,
+   "late_ns": 5807107.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 1005 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 1011,
+   "release_ms": 1310.4572703745341,
+   "response_ns": 562697.0,
+   "late_ns": 62697.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 1011 finished 63 us late (response 563 us, deadline 500 us): the previous cycle 1005 ran 307 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 1026,
+   "release_ms": 1325.4574008824975,
+   "response_ns": 6310595.0,
+   "late_ns": 5810595.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 1026 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 1032,
+   "release_ms": 1331.457260355741,
+   "response_ns": 565694.0,
+   "late_ns": 65694.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 1032 finished 66 us late (response 566 us, deadline 500 us): the previous cycle 1026 ran 311 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 1047,
+   "release_ms": 1346.4572912030778,
+   "response_ns": 6306539.0,
+   "late_ns": 5806539.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 1047 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 1053,
+   "release_ms": 1352.4572703745341,
+   "response_ns": 561738.0,
+   "late_ns": 61738.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 1053 finished 62 us late (response 562 us, deadline 500 us): the previous cycle 1047 ran 307 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 1068,
+   "release_ms": 1367.4573112406642,
+   "response_ns": 6306421.0,
+   "late_ns": 5806421.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 1068 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 1074,
+   "release_ms": 1373.4572606193935,
+   "response_ns": 561219.0,
+   "late_ns": 61219.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 1074 finished 61 us late (response 561 us, deadline 500 us): the previous cycle 1068 ran 306 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 1089,
+   "release_ms": 1388.4572803933272,
+   "response_ns": 6306012.0,
+   "late_ns": 5806012.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 1089 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 1095,
+   "release_ms": 1394.457260355741,
+   "response_ns": 560930.0,
+   "late_ns": 60930.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 1095 finished 61 us late (response 561 us, deadline 500 us): the previous cycle 1089 ran 306 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 1110,
+   "release_ms": 1409.4572909394253,
+   "response_ns": 6306234.0,
+   "late_ns": 5806234.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 1110 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 1116,
+   "release_ms": 1415.457260355741,
+   "response_ns": 561703.0,
+   "late_ns": 61703.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 1116 finished 62 us late (response 562 us, deadline 500 us): the previous cycle 1110 ran 306 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 1131,
+   "release_ms": 1430.4573009582186,
+   "response_ns": 6307858.0,
+   "late_ns": 5807858.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 1131 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 1137,
+   "release_ms": 1436.457260355741,
+   "response_ns": 563107.0,
+   "late_ns": 63107.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 1137 finished 63 us late (response 563 us, deadline 500 us): the previous cycle 1131 ran 308 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 1152,
+   "release_ms": 1451.4573811085636,
+   "response_ns": 6307669.0,
+   "late_ns": 5807669.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 1152 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 1158,
+   "release_ms": 1457.4572606193935,
+   "response_ns": 563439.0,
+   "late_ns": 63439.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 1158 finished 63 us late (response 563 us, deadline 500 us): the previous cycle 1152 ran 308 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 1173,
+   "release_ms": 1472.4572706381864,
+   "response_ns": 6309114.0,
+   "late_ns": 5809114.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 1173 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.16 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 1179,
+   "release_ms": 1478.4572606193935,
+   "response_ns": 564072.0,
+   "late_ns": 64072.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 1179 finished 64 us late (response 564 us, deadline 500 us): the previous cycle 1173 ran 309 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 1194,
+   "release_ms": 1493.4573608073251,
+   "response_ns": 6308013.0,
+   "late_ns": 5808013.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 1194 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 1200,
+   "release_ms": 1499.4572611466983,
+   "response_ns": 563733.0,
+   "late_ns": 63733.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 1200 finished 64 us late (response 564 us, deadline 500 us): the previous cycle 1194 ran 308 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 1215,
+   "release_ms": 1514.4572909394253,
+   "response_ns": 6309287.0,
+   "late_ns": 5809287.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 1215 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 1221,
+   "release_ms": 1520.4572608830458,
+   "response_ns": 565878.0,
+   "late_ns": 65878.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 1221 finished 66 us late (response 566 us, deadline 500 us): the previous cycle 1215 ran 310 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 1236,
+   "release_ms": 1535.4573911273567,
+   "response_ns": 6307986.0,
+   "late_ns": 5807986.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 1236 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 1242,
+   "release_ms": 1541.457260355741,
+   "response_ns": 564117.0,
+   "late_ns": 64117.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 1242 finished 64 us late (response 564 us, deadline 500 us): the previous cycle 1236 ran 308 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 1257,
+   "release_ms": 1556.457370826118,
+   "response_ns": 6306675.0,
+   "late_ns": 5806675.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 1257 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 1263,
+   "release_ms": 1562.4572606193935,
+   "response_ns": 561794.0,
+   "late_ns": 61794.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 1263 finished 62 us late (response 562 us, deadline 500 us): the previous cycle 1257 ran 307 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 1278,
+   "release_ms": 1577.4573507885316,
+   "response_ns": 6307989.0,
+   "late_ns": 5807989.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 1278 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.16 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 1284,
+   "release_ms": 1583.4572611466983,
+   "response_ns": 563409.0,
+   "late_ns": 63409.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 1284 finished 63 us late (response 563 us, deadline 500 us): the previous cycle 1278 ran 308 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 1299,
+   "release_ms": 1598.4573407697387,
+   "response_ns": 6308402.0,
+   "late_ns": 5808402.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 1299 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 1305,
+   "release_ms": 1604.4572606193935,
+   "response_ns": 564162.0,
+   "late_ns": 64162.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 1305 finished 64 us late (response 564 us, deadline 500 us): the previous cycle 1299 ran 308 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 1320,
+   "release_ms": 1619.4573613346297,
+   "response_ns": 6307522.0,
+   "late_ns": 5807522.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 1320 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 1326,
+   "release_ms": 1625.4572611466983,
+   "response_ns": 562740.0,
+   "late_ns": 62740.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 1326 finished 63 us late (response 563 us, deadline 500 us): the previous cycle 1320 ran 308 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 1341,
+   "release_ms": 1640.4572811842845,
+   "response_ns": 6317692.0,
+   "late_ns": 5817692.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 1341 finished 5.82 ms late (response 6.32 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.16 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.01 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 1347,
+   "release_ms": 1646.4572506006002,
+   "response_ns": 572400.0,
+   "late_ns": 72400.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 1347 finished 72 us late (response 572 us, deadline 500 us): the previous cycle 1341 ran 318 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 1362,
+   "release_ms": 1661.4573813722159,
+   "response_ns": 6306834.0,
+   "late_ns": 5806834.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 1362 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 1368,
+   "release_ms": 1667.457260355741,
+   "response_ns": 562433.0,
+   "late_ns": 62433.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 1368 finished 62 us late (response 562 us, deadline 500 us): the previous cycle 1362 ran 307 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 1383,
+   "release_ms": 1682.4573608073251,
+   "response_ns": 6324689.0,
+   "late_ns": 5824689.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 1383 finished 5.82 ms late (response 6.32 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.17 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.02 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 1389,
+   "release_ms": 1688.4572611466983,
+   "response_ns": 579637.0,
+   "late_ns": 79637.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 1389 finished 80 us late (response 580 us, deadline 500 us): the previous cycle 1383 ran 325 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 1404,
+   "release_ms": 1703.4573613346297,
+   "response_ns": 6359756.0,
+   "late_ns": 5859756.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 1404 finished 5.86 ms late (response 6.36 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.21 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.05 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.05 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 1410,
+   "release_ms": 1709.4572811842845,
+   "response_ns": 617720.0,
+   "late_ns": 117720.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 1410 finished 118 us late (response 618 us, deadline 500 us): the previous cycle 1404 ran 360 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 1425,
+   "release_ms": 1724.4573613346297,
+   "response_ns": 6325143.0,
+   "late_ns": 5825143.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 1425 finished 5.83 ms late (response 6.33 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.17 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.02 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 1431,
+   "release_ms": 1730.4572511279055,
+   "response_ns": 579981.0,
+   "late_ns": 79981.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 1431 finished 80 us late (response 580 us, deadline 500 us): the previous cycle 1425 ran 326 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 1446,
+   "release_ms": 1745.4573608073251,
+   "response_ns": 6308052.0,
+   "late_ns": 5808052.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 1446 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.16 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 1452,
+   "release_ms": 1751.457270901839,
+   "response_ns": 564463.0,
+   "late_ns": 64463.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 1452 finished 64 us late (response 564 us, deadline 500 us): the previous cycle 1446 ran 308 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 1467,
+   "release_ms": 1766.4573605436726,
+   "response_ns": 6308845.0,
+   "late_ns": 5808845.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 1467 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 1473,
+   "release_ms": 1772.4572511279055,
+   "response_ns": 564986.0,
+   "late_ns": 64986.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 1473 finished 65 us late (response 565 us, deadline 500 us): the previous cycle 1467 ran 309 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 1488,
+   "release_ms": 1787.4573608073251,
+   "response_ns": 6307003.0,
+   "late_ns": 5807003.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 1488 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 1494,
+   "release_ms": 1793.457270901839,
+   "response_ns": 563174.0,
+   "late_ns": 63174.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 1494 finished 63 us late (response 563 us, deadline 500 us): the previous cycle 1488 ran 307 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 1509,
+   "release_ms": 1808.457390600052,
+   "response_ns": 6308077.0,
+   "late_ns": 5808077.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 1509 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 1515,
+   "release_ms": 1814.4572608830458,
+   "response_ns": 563787.0,
+   "late_ns": 63787.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 1515 finished 64 us late (response 564 us, deadline 500 us): the previous cycle 1509 ran 308 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 1530,
+   "release_ms": 1829.4573009582186,
+   "response_ns": 6308159.0,
+   "late_ns": 5808159.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 1530 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 1536,
+   "release_ms": 1835.4572706381864,
+   "response_ns": 563688.0,
+   "late_ns": 63688.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 1536 finished 64 us late (response 564 us, deadline 500 us): the previous cycle 1530 ran 308 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 1551,
+   "release_ms": 1850.4573109770117,
+   "response_ns": 6308321.0,
+   "late_ns": 5808321.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 1551 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.16 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 1557,
+   "release_ms": 1856.4572711654916,
+   "response_ns": 563670.0,
+   "late_ns": 63670.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 1557 finished 64 us late (response 564 us, deadline 500 us): the previous cycle 1551 ran 308 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 1572,
+   "release_ms": 1871.4573610709774,
+   "response_ns": 6306278.0,
+   "late_ns": 5806278.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 1572 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 1578,
+   "release_ms": 1877.4572703745341,
+   "response_ns": 561667.0,
+   "late_ns": 61667.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 1578 finished 62 us late (response 562 us, deadline 500 us): the previous cycle 1572 ran 306 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 1593,
+   "release_ms": 1892.4574712777019,
+   "response_ns": 6311951.0,
+   "late_ns": 5811951.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 1593 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 1599,
+   "release_ms": 1898.4572606193935,
+   "response_ns": 567079.0,
+   "late_ns": 67079.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 1599 finished 67 us late (response 567 us, deadline 500 us): the previous cycle 1593 ran 312 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 1614,
+   "release_ms": 1913.4573805812588,
+   "response_ns": 6307223.0,
+   "late_ns": 5807223.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 1614 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 1620,
+   "release_ms": 1919.457270901839,
+   "response_ns": 562061.0,
+   "late_ns": 62061.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 1620 finished 62 us late (response 562 us, deadline 500 us): the previous cycle 1614 ran 307 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 1635,
+   "release_ms": 1934.4573505248793,
+   "response_ns": 6306884.0,
+   "late_ns": 5806884.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 1635 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 5.99 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 1641,
+   "release_ms": 1940.4572711654916,
+   "response_ns": 562624.0,
+   "late_ns": 62624.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 1641 finished 63 us late (response 563 us, deadline 500 us): the previous cycle 1635 ran 307 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 1656,
+   "release_ms": 1955.4573312782504,
+   "response_ns": 6319409.0,
+   "late_ns": 5819409.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 1656 finished 5.82 ms late (response 6.32 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.17 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.01 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 1662,
+   "release_ms": 1961.4572606193935,
+   "response_ns": 574788.0,
+   "late_ns": 74788.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 1662 finished 75 us late (response 575 us, deadline 500 us): the previous cycle 1656 ran 320 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 1677,
+   "release_ms": 1976.457400618845,
+   "response_ns": 6307879.0,
+   "late_ns": 5807879.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 1677 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 1683,
+   "release_ms": 1982.4572711654916,
+   "response_ns": 562928.0,
+   "late_ns": 62928.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 1683 finished 63 us late (response 563 us, deadline 500 us): the previous cycle 1677 ran 308 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 1698,
+   "release_ms": 1997.4573507885316,
+   "response_ns": 6306027.0,
+   "late_ns": 5806027.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 1698 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 1704,
+   "release_ms": 2003.4572508642527,
+   "response_ns": 560835.0,
+   "late_ns": 60835.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 1704 finished 61 us late (response 561 us, deadline 500 us): the previous cycle 1698 ran 306 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 1719,
+   "release_ms": 2018.4573605436726,
+   "response_ns": 6307822.0,
+   "late_ns": 5807822.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 1719 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 1725,
+   "release_ms": 2024.457260355741,
+   "response_ns": 563101.0,
+   "late_ns": 63101.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 1725 finished 63 us late (response 563 us, deadline 500 us): the previous cycle 1719 ran 308 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 1740,
+   "release_ms": 2039.4572912030778,
+   "response_ns": 6306171.0,
+   "late_ns": 5806171.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 1740 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 1746,
+   "release_ms": 2045.4572506006002,
+   "response_ns": 561079.0,
+   "late_ns": 61079.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 1746 finished 61 us late (response 561 us, deadline 500 us): the previous cycle 1740 ran 306 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 1761,
+   "release_ms": 2060.457330487293,
+   "response_ns": 6309479.0,
+   "late_ns": 5809479.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 1761 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 1767,
+   "release_ms": 2066.457260355741,
+   "response_ns": 564256.0,
+   "late_ns": 64256.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 1767 finished 64 us late (response 564 us, deadline 500 us): the previous cycle 1761 ran 310 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 1782,
+   "release_ms": 2081.4572703745343,
+   "response_ns": 6307116.0,
+   "late_ns": 5807116.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 1782 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 1788,
+   "release_ms": 2087.4572606193938,
+   "response_ns": 562815.0,
+   "late_ns": 62815.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 1788 finished 63 us late (response 563 us, deadline 500 us): the previous cycle 1782 ran 307 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 1803,
+   "release_ms": 2102.4572906757726,
+   "response_ns": 6306727.0,
+   "late_ns": 5806727.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 1803 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 1809,
+   "release_ms": 2108.4572506006,
+   "response_ns": 562466.0,
+   "late_ns": 62466.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 1809 finished 62 us late (response 562 us, deadline 500 us): the previous cycle 1803 ran 307 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 1824,
+   "release_ms": 2123.457300694566,
+   "response_ns": 6306347.0,
+   "late_ns": 5806347.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 1824 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 1830,
+   "release_ms": 2129.457260355741,
+   "response_ns": 561396.0,
+   "late_ns": 61396.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 1830 finished 61 us late (response 561 us, deadline 500 us): the previous cycle 1824 ran 306 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 1845,
+   "release_ms": 2144.4572904121205,
+   "response_ns": 6306349.0,
+   "late_ns": 5806349.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 1845 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 5.99 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 1851,
+   "release_ms": 2150.457261146698,
+   "response_ns": 561277.0,
+   "late_ns": 61277.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 1851 finished 61 us late (response 561 us, deadline 500 us): the previous cycle 1845 ran 306 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 1866,
+   "release_ms": 2165.4572909394255,
+   "response_ns": 6334193.0,
+   "late_ns": 5834193.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 1866 finished 5.83 ms late (response 6.33 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.18 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.03 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.03 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 1872,
+   "release_ms": 2171.4572811842845,
+   "response_ns": 591455.0,
+   "late_ns": 91455.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 1872 finished 91 us late (response 591 us, deadline 500 us): the previous cycle 1866 ran 335 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 1887,
+   "release_ms": 2186.4574214473887,
+   "response_ns": 6308376.0,
+   "late_ns": 5808376.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 1887 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 1893,
+   "release_ms": 2192.457261146698,
+   "response_ns": 563545.0,
+   "late_ns": 63545.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 1893 finished 64 us late (response 564 us, deadline 500 us): the previous cycle 1887 ran 308 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 1908,
+   "release_ms": 2207.4573507885316,
+   "response_ns": 6393918.0,
+   "late_ns": 5893918.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 1908 finished 5.89 ms late (response 6.39 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.24 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.09 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.09 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 1914,
+   "release_ms": 2213.457411164943,
+   "response_ns": 651181.0,
+   "late_ns": 151181.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 1914 finished 151 us late (response 651 us, deadline 500 us): the previous cycle 1908 ran 394 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 1929,
+   "release_ms": 2228.4573009582186,
+   "response_ns": 6306816.0,
+   "late_ns": 5806816.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 1929 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 1935,
+   "release_ms": 2234.457261146698,
+   "response_ns": 562335.0,
+   "late_ns": 62335.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 1935 finished 62 us late (response 562 us, deadline 500 us): the previous cycle 1929 ran 307 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 1950,
+   "release_ms": 2249.4572909394255,
+   "response_ns": 6307229.0,
+   "late_ns": 5807229.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 1950 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 1956,
+   "release_ms": 2255.4572606193933,
+   "response_ns": 562668.0,
+   "late_ns": 62668.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 1956 finished 63 us late (response 563 us, deadline 500 us): the previous cycle 1950 ran 307 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 1971,
+   "release_ms": 2270.4573104497067,
+   "response_ns": 6306178.0,
+   "late_ns": 5806178.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 1971 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 1977,
+   "release_ms": 2276.457261146698,
+   "response_ns": 561978.0,
+   "late_ns": 61978.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 1977 finished 62 us late (response 562 us, deadline 500 us): the previous cycle 1971 ran 306 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 1992,
+   "release_ms": 2291.4573708261178,
+   "response_ns": 6308123.0,
+   "late_ns": 5808123.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 1992 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 1998,
+   "release_ms": 2297.457261146698,
+   "response_ns": 563102.0,
+   "late_ns": 63102.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 1998 finished 63 us late (response 563 us, deadline 500 us): the previous cycle 1992 ran 308 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 2013,
+   "release_ms": 2312.4573505248795,
+   "response_ns": 6307143.0,
+   "late_ns": 5807143.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 2013 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 2019,
+   "release_ms": 2318.457260883046,
+   "response_ns": 562532.0,
+   "late_ns": 62532.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 2019 finished 63 us late (response 563 us, deadline 500 us): the previous cycle 2013 ran 307 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 2034,
+   "release_ms": 2333.457300694566,
+   "response_ns": 6309509.0,
+   "late_ns": 5809509.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 2034 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 2040,
+   "release_ms": 2339.4572703745343,
+   "response_ns": 565549.0,
+   "late_ns": 65549.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 2040 finished 66 us late (response 566 us, deadline 500 us): the previous cycle 2034 ran 310 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 2055,
+   "release_ms": 2354.4573713534232,
+   "response_ns": 6307487.0,
+   "late_ns": 5807487.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 2055 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 2061,
+   "release_ms": 2360.457261146698,
+   "response_ns": 562786.0,
+   "late_ns": 62786.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 2061 finished 63 us late (response 563 us, deadline 500 us): the previous cycle 2055 ran 308 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 2076,
+   "release_ms": 2375.4573811085634,
+   "response_ns": 6308460.0,
+   "late_ns": 5808460.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 2076 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.16 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 2082,
+   "release_ms": 2381.457320995805,
+   "response_ns": 564741.0,
+   "late_ns": 64741.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 2082 finished 65 us late (response 565 us, deadline 500 us): the previous cycle 2076 ran 308 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 2097,
+   "release_ms": 2396.4573507885316,
+   "response_ns": 6308562.0,
+   "late_ns": 5808562.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 2097 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 2103,
+   "release_ms": 2402.4572706381864,
+   "response_ns": 564212.0,
+   "late_ns": 64212.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 2103 finished 64 us late (response 564 us, deadline 500 us): the previous cycle 2097 ran 309 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 2118,
+   "release_ms": 2417.4573009582186,
+   "response_ns": 6308433.0,
+   "late_ns": 5808433.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 2118 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 2124,
+   "release_ms": 2423.4572703745343,
+   "response_ns": 564534.0,
+   "late_ns": 64534.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 2124 finished 65 us late (response 565 us, deadline 500 us): the previous cycle 2118 ran 309 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 2139,
+   "release_ms": 2438.4573613346297,
+   "response_ns": 6310759.0,
+   "late_ns": 5810759.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 2139 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 2145,
+   "release_ms": 2444.4572603557403,
+   "response_ns": 566419.0,
+   "late_ns": 66419.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 2145 finished 66 us late (response 566 us, deadline 500 us): the previous cycle 2139 ran 311 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 2160,
+   "release_ms": 2459.457351052184,
+   "response_ns": 6306964.0,
+   "late_ns": 5806964.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 2160 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 2166,
+   "release_ms": 2465.4572711654914,
+   "response_ns": 562924.0,
+   "late_ns": 62924.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 2166 finished 63 us late (response 563 us, deadline 500 us): the previous cycle 2160 ran 307 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 2181,
+   "release_ms": 2480.4573705624657,
+   "response_ns": 6344486.0,
+   "late_ns": 5844486.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 2181 finished 5.84 ms late (response 6.34 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.19 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.04 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 2187,
+   "release_ms": 2486.4572506006,
+   "response_ns": 599735.0,
+   "late_ns": 99735.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 2187 finished 100 us late (response 600 us, deadline 500 us): the previous cycle 2181 ran 345 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 2202,
+   "release_ms": 2501.4573705624657,
+   "response_ns": 6308931.0,
+   "late_ns": 5808931.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 2202 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.16 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 2208,
+   "release_ms": 2507.457261146698,
+   "response_ns": 565061.0,
+   "late_ns": 65061.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 2208 finished 65 us late (response 565 us, deadline 500 us): the previous cycle 2202 ran 309 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 2223,
+   "release_ms": 2522.4573713534232,
+   "response_ns": 6324812.0,
+   "late_ns": 5824812.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 2223 finished 5.82 ms late (response 6.32 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.17 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.02 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 2229,
+   "release_ms": 2528.457260883046,
+   "response_ns": 579510.0,
+   "late_ns": 79510.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 2229 finished 80 us late (response 580 us, deadline 500 us): the previous cycle 2223 ran 325 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 2244,
+   "release_ms": 2543.4573705624657,
+   "response_ns": 6307351.0,
+   "late_ns": 5807351.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 2244 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 2250,
+   "release_ms": 2549.4572706381864,
+   "response_ns": 562860.0,
+   "late_ns": 62860.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 2250 finished 63 us late (response 563 us, deadline 500 us): the previous cycle 2244 ran 307 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 2265,
+   "release_ms": 2564.4573811085634,
+   "response_ns": 6308815.0,
+   "late_ns": 5808815.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 2265 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 2271,
+   "release_ms": 2570.4572603557403,
+   "response_ns": 564595.0,
+   "late_ns": 64595.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 2271 finished 65 us late (response 565 us, deadline 500 us): the previous cycle 2265 ran 309 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 2286,
+   "release_ms": 2585.4573805812583,
+   "response_ns": 6309438.0,
+   "late_ns": 5809438.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 2286 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 2292,
+   "release_ms": 2591.4572603557403,
+   "response_ns": 565238.0,
+   "late_ns": 65238.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 2292 finished 65 us late (response 565 us, deadline 500 us): the previous cycle 2286 ran 309 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 2307,
+   "release_ms": 2606.4572811842845,
+   "response_ns": 6307957.0,
+   "late_ns": 5807957.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 2307 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 2313,
+   "release_ms": 2612.4572606193933,
+   "response_ns": 564037.0,
+   "late_ns": 64037.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 2313 finished 64 us late (response 564 us, deadline 500 us): the previous cycle 2307 ran 308 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 2328,
+   "release_ms": 2627.4573505248795,
+   "response_ns": 6372600.0,
+   "late_ns": 5872600.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 2328 finished 5.87 ms late (response 6.37 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.22 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.07 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.06 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 2334,
+   "release_ms": 2633.457280393328,
+   "response_ns": 630954.0,
+   "late_ns": 130954.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 2334 finished 131 us late (response 631 us, deadline 500 us): the previous cycle 2328 ran 373 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 2349,
+   "release_ms": 2648.4573608073247,
+   "response_ns": 6309623.0,
+   "late_ns": 5809623.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 2349 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.16 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 2355,
+   "release_ms": 2654.4572711654914,
+   "response_ns": 565974.0,
+   "late_ns": 65974.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 2355 finished 66 us late (response 566 us, deadline 500 us): the previous cycle 2349 ran 310 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 2370,
+   "release_ms": 2669.4573805812583,
+   "response_ns": 6313031.0,
+   "late_ns": 5813031.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 2370 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.16 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 2376,
+   "release_ms": 2675.4572603557403,
+   "response_ns": 568951.0,
+   "late_ns": 68951.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 2376 finished 69 us late (response 569 us, deadline 500 us): the previous cycle 2370 ran 313 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 2391,
+   "release_ms": 2690.4573908637044,
+   "response_ns": 6310097.0,
+   "late_ns": 5810097.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 2391 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.16 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 2397,
+   "release_ms": 2696.4572603557403,
+   "response_ns": 565386.0,
+   "late_ns": 65386.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 2397 finished 65 us late (response 565 us, deadline 500 us): the previous cycle 2391 ran 310 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 2412,
+   "release_ms": 2711.4573808449113,
+   "response_ns": 6360814.0,
+   "late_ns": 5860814.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 2412 finished 5.86 ms late (response 6.36 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.21 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.05 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.05 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 2418,
+   "release_ms": 2717.4573605436726,
+   "response_ns": 618337.0,
+   "late_ns": 118337.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 2418 finished 118 us late (response 618 us, deadline 500 us): the previous cycle 2412 ran 361 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 2433,
+   "release_ms": 2732.4573713534232,
+   "response_ns": 6308247.0,
+   "late_ns": 5808247.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 2433 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 2439,
+   "release_ms": 2738.459564678165,
+   "response_ns": 589254.0,
+   "late_ns": 89254.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 2439 finished 89 us late (response 589 us, deadline 500 us): the previous cycle 2433 ran 306 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 2454,
+   "release_ms": 2753.4573412970435,
+   "response_ns": 6309310.0,
+   "late_ns": 5809310.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 2454 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.16 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 2460,
+   "release_ms": 2759.457250864253,
+   "response_ns": 565210.0,
+   "late_ns": 65210.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 2460 finished 65 us late (response 565 us, deadline 500 us): the previous cycle 2454 ran 309 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 2475,
+   "release_ms": 2774.4574214473887,
+   "response_ns": 6311185.0,
+   "late_ns": 5811185.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 2475 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.16 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 2481,
+   "release_ms": 2780.4572606193933,
+   "response_ns": 566294.0,
+   "late_ns": 66294.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 2481 finished 66 us late (response 566 us, deadline 500 us): the previous cycle 2475 ran 311 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 2496,
+   "release_ms": 2795.4573811085634,
+   "response_ns": 6308702.0,
+   "late_ns": 5808702.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 2496 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.16 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 2502,
+   "release_ms": 2801.4572603557403,
+   "response_ns": 564592.0,
+   "late_ns": 64592.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 2502 finished 65 us late (response 565 us, deadline 500 us): the previous cycle 2496 ran 309 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 2517,
+   "release_ms": 2816.4573605436726,
+   "response_ns": 6306740.0,
+   "late_ns": 5806740.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 2517 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 2523,
+   "release_ms": 2822.4572603557403,
+   "response_ns": 562370.0,
+   "late_ns": 62370.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 2523 finished 62 us late (response 562 us, deadline 500 us): the previous cycle 2517 ran 307 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 2538,
+   "release_ms": 2837.4573908637044,
+   "response_ns": 6311421.0,
+   "late_ns": 5811421.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 2538 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 2544,
+   "release_ms": 2843.457261146698,
+   "response_ns": 567160.0,
+   "late_ns": 67160.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 2544 finished 67 us late (response 567 us, deadline 500 us): the previous cycle 2538 ran 311 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 2559,
+   "release_ms": 2858.4573908637044,
+   "response_ns": 6307014.0,
+   "late_ns": 5807014.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 2559 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 2565,
+   "release_ms": 2864.4572603557403,
+   "response_ns": 562453.0,
+   "late_ns": 62453.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 2565 finished 62 us late (response 562 us, deadline 500 us): the previous cycle 2559 ran 307 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 2580,
+   "release_ms": 2879.4573708261178,
+   "response_ns": 6309029.0,
+   "late_ns": 5809029.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 2580 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 2586,
+   "release_ms": 2885.4573207321523,
+   "response_ns": 564458.0,
+   "late_ns": 64458.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 2586 finished 64 us late (response 564 us, deadline 500 us): the previous cycle 2580 ran 309 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 2601,
+   "release_ms": 2900.4573505248795,
+   "response_ns": 6332936.0,
+   "late_ns": 5832936.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 2601 finished 5.83 ms late (response 6.33 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.18 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.03 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.02 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 2607,
+   "release_ms": 2906.457270901839,
+   "response_ns": 590429.0,
+   "late_ns": 90429.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 2607 finished 90 us late (response 590 us, deadline 500 us): the previous cycle 2601 ran 333 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 2622,
+   "release_ms": 2921.4573713534232,
+   "response_ns": 6306898.0,
+   "late_ns": 5806898.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 2622 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 2628,
+   "release_ms": 2927.4572606193933,
+   "response_ns": 562348.0,
+   "late_ns": 62348.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 2628 finished 62 us late (response 562 us, deadline 500 us): the previous cycle 2622 ran 307 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 2643,
+   "release_ms": 2942.4573808449113,
+   "response_ns": 6307661.0,
+   "late_ns": 5807661.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 2643 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 2649,
+   "release_ms": 2948.4572503369477,
+   "response_ns": 563131.0,
+   "late_ns": 63131.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 2649 finished 63 us late (response 563 us, deadline 500 us): the previous cycle 2643 ran 308 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 2664,
+   "release_ms": 2963.457361070977,
+   "response_ns": 6308364.0,
+   "late_ns": 5808364.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 2664 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 2670,
+   "release_ms": 2969.4572606193933,
+   "response_ns": 563964.0,
+   "late_ns": 63964.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 2670 finished 64 us late (response 564 us, deadline 500 us): the previous cycle 2664 ran 309 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 2685,
+   "release_ms": 2984.4572809206325,
+   "response_ns": 6321020.0,
+   "late_ns": 5821020.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 2685 finished 5.82 ms late (response 6.32 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.17 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.02 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 2691,
+   "release_ms": 2990.457261146698,
+   "response_ns": 576319.0,
+   "late_ns": 76319.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 2691 finished 76 us late (response 576 us, deadline 500 us): the previous cycle 2685 ran 321 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 2706,
+   "release_ms": 3005.4573805812583,
+   "response_ns": 6308698.0,
+   "late_ns": 5808698.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 2706 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.16 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 2712,
+   "release_ms": 3011.457270901839,
+   "response_ns": 564949.0,
+   "late_ns": 64949.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 2712 finished 65 us late (response 565 us, deadline 500 us): the previous cycle 2706 ran 309 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 2727,
+   "release_ms": 3026.4573811085634,
+   "response_ns": 6307818.0,
+   "late_ns": 5807818.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 2727 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 2733,
+   "release_ms": 3032.4572511279052,
+   "response_ns": 563468.0,
+   "late_ns": 63468.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 2733 finished 63 us late (response 563 us, deadline 500 us): the previous cycle 2727 ran 308 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 2748,
+   "release_ms": 3047.4573705624657,
+   "response_ns": 6310966.0,
+   "late_ns": 5810966.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 2748 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.16 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 2754,
+   "release_ms": 3053.4572603557403,
+   "response_ns": 566695.0,
+   "late_ns": 66695.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 2754 finished 67 us late (response 567 us, deadline 500 us): the previous cycle 2748 ran 311 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 2769,
+   "release_ms": 3068.4572904121205,
+   "response_ns": 6310025.0,
+   "late_ns": 5810025.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 2769 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.16 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 2775,
+   "release_ms": 3074.4572711654914,
+   "response_ns": 565775.0,
+   "late_ns": 65775.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 2775 finished 66 us late (response 566 us, deadline 500 us): the previous cycle 2769 ran 310 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 2790,
+   "release_ms": 3089.4573412970435,
+   "response_ns": 6309496.0,
+   "late_ns": 5809496.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 2790 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 2796,
+   "release_ms": 3095.457260883046,
+   "response_ns": 565206.0,
+   "late_ns": 65206.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 2796 finished 65 us late (response 565 us, deadline 500 us): the previous cycle 2790 ran 310 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 2811,
+   "release_ms": 3110.457351315837,
+   "response_ns": 6309958.0,
+   "late_ns": 5809958.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 2811 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.16 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 2817,
+   "release_ms": 3116.4572706381864,
+   "response_ns": 565878.0,
+   "late_ns": 65878.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 2817 finished 66 us late (response 566 us, deadline 500 us): the previous cycle 2811 ran 310 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 2832,
+   "release_ms": 3131.4573407697385,
+   "response_ns": 6307726.0,
+   "late_ns": 5807726.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 2832 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 2838,
+   "release_ms": 3137.457261146698,
+   "response_ns": 563255.0,
+   "late_ns": 63255.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 2838 finished 63 us late (response 563 us, deadline 500 us): the previous cycle 2832 ran 308 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 2853,
+   "release_ms": 3152.457390600052,
+   "response_ns": 6309491.0,
+   "late_ns": 5809491.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 2853 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 2859,
+   "release_ms": 3158.4572603557403,
+   "response_ns": 565311.0,
+   "late_ns": 65311.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 2859 finished 65 us late (response 565 us, deadline 500 us): the previous cycle 2853 ran 310 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 2874,
+   "release_ms": 3173.4573608073247,
+   "response_ns": 6325562.0,
+   "late_ns": 5825562.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 2874 finished 5.83 ms late (response 6.33 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.17 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.02 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 2880,
+   "release_ms": 3179.457311240664,
+   "response_ns": 580180.0,
+   "late_ns": 80180.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 2880 finished 80 us late (response 580 us, deadline 500 us): the previous cycle 2874 ran 326 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 2895,
+   "release_ms": 3194.4573811085634,
+   "response_ns": 6308101.0,
+   "late_ns": 5808101.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 2895 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 2901,
+   "release_ms": 3200.457260883046,
+   "response_ns": 563621.0,
+   "late_ns": 63621.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 2901 finished 64 us late (response 564 us, deadline 500 us): the previous cycle 2895 ran 308 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 2916,
+   "release_ms": 3215.4574006188454,
+   "response_ns": 6310567.0,
+   "late_ns": 5810567.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 2916 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.16 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 2922,
+   "release_ms": 3221.4572706381864,
+   "response_ns": 565816.0,
+   "late_ns": 65816.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 2922 finished 66 us late (response 566 us, deadline 500 us): the previous cycle 2916 ran 311 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 2937,
+   "release_ms": 3236.457351052184,
+   "response_ns": 6307273.0,
+   "late_ns": 5807273.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 2937 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 2943,
+   "release_ms": 3242.457261146698,
+   "response_ns": 563143.0,
+   "late_ns": 63143.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 2943 finished 63 us late (response 563 us, deadline 500 us): the previous cycle 2937 ran 307 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 2958,
+   "release_ms": 3257.4573407697385,
+   "response_ns": 6311392.0,
+   "late_ns": 5811392.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 2958 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.16 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 2964,
+   "release_ms": 3263.4572906757726,
+   "response_ns": 567953.0,
+   "late_ns": 67953.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 2964 finished 68 us late (response 568 us, deadline 500 us): the previous cycle 2958 ran 311 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  },
+  {
+   "cycle": 2979,
+   "release_ms": 3278.457351052184,
+   "response_ns": 6306955.0,
+   "late_ns": 5806955.0,
+   "category": "server-no-inheritance",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 2979 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was REPLY-blocked for 6.15 ms in MsgSend to jsc-demo/server (tid 1) of pid 1339416 (jsc-demo), which handled the message at prio 10, not the client's 50 (no inheritance: channel created with _NTO_CHF_FIXED_PRIORITY?), and sat READY for 6.00 ms while jsc-demo/hog (tid 2, prio 30) RAN for 6.00 ms.",
+   "fix": "drop _NTO_CHF_FIXED_PRIORITY from the server's ChannelCreate() so the receiving thread inherits the client's priority, or raise the server's priority"
+  },
+  {
+   "cycle": 2985,
+   "release_ms": 3284.4572603557403,
+   "response_ns": 562605.0,
+   "late_ns": 62605.0,
+   "category": "previous-overrun",
+   "culprit": null,
+   "text": "cycle 2985 finished 63 us late (response 563 us, deadline 500 us): the previous cycle 2979 ran 307 us past this cycle's release (message-passing server ran without the client's priority).",
+   "fix": "fix the cause of the previous cycle's overrun"
+  }
+ ]
+}

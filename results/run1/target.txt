@@ -1,0 +1,4 @@
+QNX jsc-qnx 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+CPU:X86_64 Release:8.0.0  FreeMem:1872MB/2047MB BootTime:Dec 13 01:50:57 UTC 2026
+Processes: 22, Threads: 126
+Processor1: 8848946 AMD-Zen2-Ryzen-3xxx Stepping 0 3792MHz FPU 

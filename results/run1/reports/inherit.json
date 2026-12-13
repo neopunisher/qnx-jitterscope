@@ -1,0 +1,97 @@
+{
+ "scenario": "inherit",
+ "rt_thread": "jsc-demo/rt-control",
+ "rt_key": [
+  1044503,
+  1
+ ],
+ "cycles": 2994,
+ "misses": 4,
+ "miss_pct": 0.13360053440213762,
+ "worst_late_ns": 606968.0,
+ "worst_resp_ns": 1106968.0,
+ "p50_resp_ns": 151644.5,
+ "p99_resp_ns": 343137.0,
+ "period_ns": 1000000.0,
+ "deadline_ns": 500000.0,
+ "typical_run_ns": 102932.9489632131,
+ "groups": [
+  {
+   "category": "late-clock-interrupt",
+   "title": "Clock interrupt arrived late (host / hardware)",
+   "culprit": null,
+   "count": 3,
+   "worst_late_ns": 606968.0,
+   "worst_cycle": 2626,
+   "fix": "nothing in the guest: on a VM pin and isolate the vCPU on the host (cpu-pm, dedicated core); on hardware look for SMIs or deep C-states",
+   "example": "cycle 2626 finished 607 us late (response 1.11 ms, deadline 500 us): its timer expired 858 us after the ideal release (cpu0 was 0% idle until then), so the release pulse was late; no interrupt reached cpu0 for 2.81 ms before it (the clock ticks every 1000 us): the clock interrupt itself came late, which on a VM usually means the host delayed the vCPU."
+  },
+  {
+   "category": "late-release",
+   "title": "Release arrived late (timer / pulse delivery)",
+   "culprit": null,
+   "count": 1,
+   "worst_late_ns": 77226.0,
+   "worst_cycle": 2521,
+   "fix": "check the timer: TIMER_PRECISE, tick alignment, or a higher pulse priority",
+   "example": "cycle 2521 finished 77 us late (response 577 us, deadline 500 us): its timer expired 274 us after the ideal release (cpu0 was 0% idle until then), so the release pulse was late."
+  }
+ ],
+ "near_misses": 343,
+ "evidence": {
+  "mutex_waits": 1218,
+  "mutex_inherited": 1218,
+  "mutex_wait_max_ns": 199514.24672385465,
+  "mutex_owner": "jsc-demo/logger",
+  "mutex_boost": "10->50",
+  "msg_waits": 0,
+  "msg_inherited": 0,
+  "msg_wait_max_ns": 0.0,
+  "msg_server": null,
+  "msg_server_prio": null,
+  "preempted_cycles": 0,
+  "preempt_max_ns": 0.0
+ },
+ "misses_detail": [
+  {
+   "cycle": 1726,
+   "release_ms": 2025.1966615272017,
+   "response_ns": 971503.0,
+   "late_ns": 471503.0,
+   "category": "late-clock-interrupt",
+   "culprit": null,
+   "text": "cycle 1726 finished 472 us late (response 972 us, deadline 500 us): its timer expired 861 us after the ideal release (cpu0 was -0% idle until then), so the release pulse was late; no interrupt reached cpu0 for 3.81 ms before it (the clock ticks every 1000 us): the clock interrupt itself came late, which on a VM usually means the host delayed the vCPU.",
+   "fix": "nothing in the guest: on a VM pin and isolate the vCPU on the host (cpu-pm, dedicated core); on hardware look for SMIs or deep C-states"
+  },
+  {
+   "cycle": 2206,
+   "release_ms": 2505.197382616656,
+   "response_ns": 1060459.0,
+   "late_ns": 560459.0,
+   "category": "late-clock-interrupt",
+   "culprit": null,
+   "text": "cycle 2206 finished 560 us late (response 1.06 ms, deadline 500 us): its timer expired 865 us after the ideal release (cpu0 was 0% idle until then), so the release pulse was late; no interrupt reached cpu0 for 3.81 ms before it (the clock ticks every 1000 us): the clock interrupt itself came late, which on a VM usually means the host delayed the vCPU.",
+   "fix": "nothing in the guest: on a VM pin and isolate the vCPU on the host (cpu-pm, dedicated core); on hardware look for SMIs or deep C-states"
+  },
+  {
+   "cycle": 2521,
+   "release_ms": 2820.1964909440658,
+   "response_ns": 577226.0,
+   "late_ns": 77226.0,
+   "category": "late-release",
+   "culprit": null,
+   "text": "cycle 2521 finished 77 us late (response 577 us, deadline 500 us): its timer expired 274 us after the ideal release (cpu0 was 0% idle until then), so the release pulse was late.",
+   "fix": "check the timer: TIMER_PRECISE, tick alignment, or a higher pulse priority"
+  },
+  {
+   "cycle": 2626,
+   "release_ms": 2925.196491735023,
+   "response_ns": 1106968.0,
+   "late_ns": 606968.0,
+   "category": "late-clock-interrupt",
+   "culprit": null,
+   "text": "cycle 2626 finished 607 us late (response 1.11 ms, deadline 500 us): its timer expired 858 us after the ideal release (cpu0 was 0% idle until then), so the release pulse was late; no interrupt reached cpu0 for 2.81 ms before it (the clock ticks every 1000 us): the clock interrupt itself came late, which on a VM usually means the host delayed the vCPU.",
+   "fix": "nothing in the guest: on a VM pin and isolate the vCPU on the host (cpu-pm, dedicated core); on hardware look for SMIs or deep C-states"
+  }
+ ]
+}

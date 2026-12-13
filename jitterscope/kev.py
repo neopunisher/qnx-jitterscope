@@ -143,8 +143,13 @@ def parse_header(data: bytes) -> tuple[dict, int]:
 
 
 def read_kev(path: str) -> Trace:
-    with open(path, "rb") as f:
-        data = f.read()
+    if str(path).endswith(".gz"):
+        import gzip
+        with gzip.open(path, "rb") as f:
+            data = f.read()
+    else:
+        with open(path, "rb") as f:
+            data = f.read()
     hdr, off = parse_header(data)
     if hdr.get("LITTLE_ENDIAN") != "TRUE":
         raise ValueError("only little-endian traces are supported (x86_64, aarch64le)")

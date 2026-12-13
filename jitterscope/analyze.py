@@ -23,6 +23,8 @@ WAKE = "late-release"
 STALL = "hidden-stall"
 MIGRATE = "cpu-migration"
 CASCADE = "previous-overrun"
+IRQ_LATE = "late-clock-interrupt"
+SRV_NOT_READY = "server-not-receiving"
 OTHER = "blocked-other"
 
 TITLES = {
@@ -37,6 +39,8 @@ TITLES = {
     STALL: "CPU time lost below the OS (hypervisor or SMI)",
     MIGRATE: "Migrated between CPUs",
     CASCADE: "Previous cycle overran into this release",
+    IRQ_LATE: "Clock interrupt arrived late (host / hardware)",
+    SRV_NOT_READY: "Server had not reached MsgReceive (no inheritance yet)",
     OTHER: "Blocked",
 }
 
@@ -55,6 +59,10 @@ FIXES = {
     STALL: "on a VM, pin and isolate the vCPU on the host; on hardware, check SMIs/power states",
     MIGRATE: "pin the task with a runmask (ThreadCtl _NTO_TCTL_RUNMASK)",
     CASCADE: "fix the cause of the previous cycle's overrun",
+    IRQ_LATE: "nothing in the guest: on a VM pin and isolate the vCPU on the host (cpu-pm, dedicated core); "
+              "on hardware look for SMIs or deep C-states",
+    SRV_NOT_READY: "start the server and let it block in MsgReceive before the control loop starts, or run the "
+                   "server above the priority of competing work",
     OTHER: "",
 }
 
@@ -132,6 +140,8 @@ def find_cycles(m: Model, thread: str | None, period_us: float | None, deadline_
         raise SystemExit("no jsc-demo markers in this trace: pass --thread NAME --period-us P [--deadline-us D]")
     cands = [th for th in m.threads.values() if th.name == thread or f"{th.pid}/{th.tid}" == thread
              or m.label(th.key) == thread]
+    if not cands:  # a process name: take its busiest thread
+        cands = [th for th in m.threads.values() if m.pnames.get(th.pid, "").rsplit("/", 1)[-1] == thread]
     if not cands:
         raise SystemExit(f"no thread named {thread!r} in the trace")
     th = max(cands, key=lambda x: len(x.t))
@@ -156,7 +166,7 @@ def find_cycles(m: Model, thread: str | None, period_us: float | None, deadline_
             n += 1
             i = j
         i += 1
-    return rt, period_ns, deadline_ns, scenario or "generic", cycles
+    return rt, period_ns, deadline_ns, f"generic ({thread})", cycles
 
 
 # ----------------------------------------------------------------------
@@ -296,11 +306,11 @@ def classify(m: Model, an: Analysis, cyc: Cycle, prev: Cycle | None = None) -> d
             owner = b.get("owner")
             if owner is None:
                 parts.append((b["ns"], MUTEX_WAIT, f"{who} was MUTEX-blocked for {fmt_ns(b['ns'])} on mutex "
-                              f"{b['sync']:#x} (owner unknown)", None))
+                              f"{b['sync'] or 0:#x} (owner unknown)", None))
                 continue
             op_min = ch["prio_min"] if ch else None
             op_max = ch["prio_max"] if ch else None
-            s = (f"{who} was MUTEX-blocked for {fmt_ns(b['ns'])} on mutex {b['sync']:#x} owned by "
+            s = (f"{who} was MUTEX-blocked for {fmt_ns(b['ns'])} on mutex {b['sync'] or 0:#x} owned by "
                  f"{tname(m, owner, op_min)}")
             if ch:
                 inherited = op_max is not None and op_max >= b["waiter_prio"]
@@ -340,6 +350,16 @@ def classify(m: Model, an: Analysis, cyc: Cycle, prev: Cycle | None = None) -> d
                               f"RAN for {fmt_ns(hog[1])}")
                     parts.append((b["ns"], MSG_NO_INHERIT, s, hog[0] if hog else srv))
                     continue
+                base = ch["base_prio"]
+                hog = top_preemptor(m, ch, above_prio=min(sp_min or 0, base) , below_prio=b["waiter_prio"],
+                                    exclude=(rt,))
+                if b["state"] == "SEND" and hog and ch["ready_ns"] > 0.3 * b["ns"]:
+                    s += (f", which had not received the message yet: it sat READY at its own prio {sp_min} for "
+                          f"{fmt_ns(ch['ready_ns'])} while {tname(m, hog[0], hog[2])} RAN for {fmt_ns(hog[1])}; "
+                          f"it ran at the client's prio {sp_max} only once it received (priority inheritance "
+                          f"starts at MsgReceive)")
+                    parts.append((b["ns"], SRV_NOT_READY, s, hog[0]))
+                    continue
                 s += (f", which ran at prio {sp_max} (inherited from the client) for "
                       f"{fmt_ns(ch['running_ns'])}")
                 hog = top_preemptor(m, ch, above_prio=(sp_max or 0) - 1, exclude=(rt,))
@@ -375,14 +395,22 @@ def classify(m: Model, an: Analysis, cyc: Cycle, prev: Cycle | None = None) -> d
                           f"this cycle's release ({pc})", None))
             unexplained -= min(carry, unexplained)
         if unexplained > 0:
-            fire = m.timer_fire(rt[0], cyc.release - tr.cyc(an.period_ns), cyc.start)
+            fire = m.timer_fire_before(rt[0], cyc.release - tr.cyc(0.2 * an.period_ns), cyc.start)
             cpu = node["cpus"][0] if node["cpus"] else 0
             if fire is not None and fire > cyc.release:
                 busy = sum(tr.ns(e - s) for s, e, k, p in m.running_on(cpu, cyc.release, fire) if not m.is_idle(k))
                 idle_pct = 100.0 * (1 - busy / max(tr.ns(fire - cyc.release), 1))
-                parts.append((unexplained, WAKE, f"its timer expired {fmt_ns(tr.ns(fire - cyc.release))} after the "
-                              f"ideal release (cpu{cpu} was {idle_pct:.0f}% idle until the clock interrupt), so the "
-                              f"release pulse was late", None))
+                txt = (f"its timer expired {fmt_ns(tr.ns(fire - cyc.release))} after the ideal release "
+                       f"(cpu{cpu} was {idle_pct:.0f}% idle until then), so the release pulse was late")
+                gap = m.int_gap(cpu, fire)
+                tick = m.int_period(cpu)
+                cat = WAKE
+                if gap and tick and gap > 1.5 * tick:
+                    txt += (f"; no interrupt reached cpu{cpu} for {fmt_ns(tr.ns(gap))} before it (the clock "
+                            f"ticks every {fmt_ns(tr.ns(tick))}): the clock interrupt itself came late, which on "
+                            f"a VM usually means the host delayed the vCPU")
+                    cat = IRQ_LATE
+                parts.append((unexplained, cat, txt, None))
             else:
                 parts.append((unexplained, WAKE, f"the release pulse woke it {fmt_ns(wake_ns)} after the "
                               f"ideal release time", None))

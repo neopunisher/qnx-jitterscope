@@ -1,0 +1,7 @@
+JITTERSCOPE  clean.kev.gz  ·  QNX 8.0.0 on jsc-qnx  ·  2 CPUs  ·  4000.06 ms traced  ·  71,635 events
+task  jsc-demo/rt-control (pid 757783 tid 1, prio 50)  period 1.00 ms  deadline 500 us  scenario clean
+cycles 2,999   0 misses (0.00%)   worst late 0 us   response p50 144 us  p99 149 us  max 441 us
+
+No deadline misses.
+
+HTML report: /home/carter/hackathons/qnx/jitterscope/results/run1/reports/clean.html

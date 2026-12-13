@@ -1,0 +1,28 @@
+JITTERSCOPE  preempt.kev.gz  ·  QNX 8.0.0 on jsc-qnx  ·  2 CPUs  ·  4000.54 ms traced  ·  74,569 events
+task  jsc-demo/rt-control (pid 1482775 tid 1, prio 50)  period 1.00 ms  deadline 500 us  scenario preempt
+cycles 2,942   59 misses (2.01%)   worst late 174 us   response p50 150 us  p99 654 us  max 674 us
+
+WHY THE DEADLINES WERE MISSED
+    58x  Preempted by a higher-priority thread  culprit jsc-demo/watchdog  worst +160 us
+     1x  Release arrived late (timer / pulse delivery)  worst +174 us
+
+MISS #1  cycle 324 at t=624.471 ms  Release arrived late (timer / pulse delivery)
+  cycle 324 finished 174 us late (response 674 us, deadline 500 us): its timer expired 560 us after
+  the ideal release (cpu0 was 98% idle until then), so the release pulse was late.
+  blame chain:
+    jsc-demo/rt-control prio 50  RUNNING 110 us, READY 2 us
+  fix: check the timer: TIMER_PRECISE, tick alignment, or a higher pulse priority
+
+MISS #2  cycle 148 at t=448.470 ms  Preempted by a higher-priority thread
+  cycle 148 finished 160 us late (response 660 us, deadline 500 us): jsc-demo/rt-control (tid 1,
+  prio 50) was READY while jsc-demo/watchdog (tid 2, prio 60) RAN for 556 us on cpu0.
+  blame chain:
+    jsc-demo/rt-control prio 50  RUNNING 104 us, READY 556 us
+       preempted by jsc-demo/watchdog prio 60 ran 556 us
+  fix: lower that thread below the real-time task, or move it to another CPU (runmask / scheduling
+  cluster)
+
+WHAT THE TASK WAITED ON (all cycles)
+  • preempted (>20 us READY) in 59 cycles, longest 556 us
+
+HTML report: /home/carter/hackathons/qnx/jitterscope/results/run1/reports/preempt.html

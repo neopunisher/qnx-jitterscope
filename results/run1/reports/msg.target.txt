@@ -1,0 +1,3 @@
+jsc-demo scenario=msg period_ns=1000000 deadline_ns=500000 prio=50 cpu=0
+jsc-demo msg: 2991 cycles run, 4 deadline misses (0.13%), worst response 4872.6 us, 9 releases skipped (overruns)
+-rw-r--r--  1 root root 4772412 2026-12-13 01:51 /data/msg.kev

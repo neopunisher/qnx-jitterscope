@@ -1,0 +1,32 @@
+[1mJITTERSCOPE[0m[2m  inherit.kev.gz  ·  QNX 8.0.0 on jsc-qnx  ·  2 CPUs  ·  4000.27 ms traced  ·  86,108 events[0m
+task  [1mjsc-demo/rt-control[0m [2m(pid 1044503 tid 1, prio 50)[0m  period 1.00 ms  deadline 500 us  scenario [36minherit[0m
+cycles 2,994   [1;31m4 misses (0.13%)[0m   worst late 607 us   response p50 152 us  p99 343 us  max 1.11 ms
+
+[1mWHY THE DEADLINES WERE MISSED[0m
+  [1;31m   3x[0m  Clock interrupt arrived late (host / hardware)  [2mworst +607 us[0m
+  [1;31m   1x[0m  Release arrived late (timer / pulse delivery)  [2mworst +77 us[0m
+
+[1mMISS #1[0m[2m  cycle 2626 at t=2925.196 ms[0m  [1;31mClock interrupt arrived late (host / hardware)[0m
+  cycle 2626 finished 607 us late (response 1.11 ms, deadline 500 us): its timer expired 858 us
+  after the ideal release (cpu0 was 0% idle until then), so the release pulse was late; no interrupt
+  reached cpu0 for 2.81 ms before it (the clock ticks every 1000 us): the clock interrupt itself
+  came late, which on a VM usually means the host delayed the vCPU.
+[2m  blame chain:[0m
+    [1mjsc-demo/rt-control[0m [2mprio 50[0m  RUNNING 107 us, [1;33mREADY 2 us[0m
+       [35mMUTEX-blocked[0m 139 us on 0x3d3724c280 owned by [1mjsc-demo/logger[0m
+       └─ [1mjsc-demo/logger[0m [2mprio 10->50[0m  RUNNING 133 us, [1;33mREADY 6 us[0m
+  [1;32mfix: [0mnothing in the guest: on a VM pin and isolate the vCPU on the host (cpu-pm, dedicated core);
+  on hardware look for SMIs or deep C-states
+
+[1mMISS #2[0m[2m  cycle 2521 at t=2820.196 ms[0m  [1;31mRelease arrived late (timer / pulse delivery)[0m
+  cycle 2521 finished 77 us late (response 577 us, deadline 500 us): its timer expired 274 us after
+  the ideal release (cpu0 was 0% idle until then), so the release pulse was late.
+[2m  blame chain:[0m
+    [1mjsc-demo/rt-control[0m [2mprio 50[0m  RUNNING 106 us, [1;33mREADY 2 us[0m
+       [35mMUTEX-blocked[0m 194 us on 0x3d3724c280 owned by [1mjsc-demo/logger[0m
+       └─ [1mjsc-demo/logger[0m [2mprio 10->50[0m  RUNNING 193 us
+  [1;32mfix: [0mcheck the timer: TIMER_PRECISE, tick alignment, or a higher pulse priority
+
+[1mWHAT THE TASK WAITED ON (all cycles)[0m
+  • blocked on a mutex in 1218 cycles (owner jsc-demo/logger); [1;32mpriority inheritance boosted
+    the owner 10->50 in 1218[0m; longest wait 200 us

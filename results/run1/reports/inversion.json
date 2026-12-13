@@ -1,0 +1,667 @@
+{
+ "scenario": "inversion",
+ "rt_thread": "jsc-demo/rt-control",
+ "rt_key": [
+  901143,
+  1
+ ],
+ "cycles": 2704,
+ "misses": 61,
+ "miss_pct": 2.2559171597633134,
+ "worst_late_ns": 6536199.0,
+ "worst_resp_ns": 7036199.0,
+ "p50_resp_ns": 148687.5,
+ "p99_resp_ns": 6297184.0,
+ "period_ns": 1000000.0,
+ "deadline_ns": 500000.0,
+ "typical_run_ns": 102923.06199629199,
+ "groups": [
+  {
+   "category": "priority-inversion",
+   "title": "Unbounded priority inversion (mutex)",
+   "culprit": "jsc-demo/hog",
+   "count": 59,
+   "worst_late_ns": 6536199.0,
+   "worst_cycle": 1004,
+   "fix": "create the mutex with PTHREAD_PRIO_INHERIT (the QNX default) or PTHREAD_PRIO_PROTECT, or keep the medium-priority thread off this CPU",
+   "example": "cycle 1004 finished 6.54 ms late (response 7.04 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was MUTEX-blocked for 6.82 ms on mutex 0x2f8b124280 owned by jsc-demo/logger (tid 2, prio 10), which stayed at prio 10 (no priority inheritance) and sat READY for 6.68 ms while jsc-demo/hog (tid 3, prio 30) RAN for 6.53 ms on cpu0 -> unbounded priority inversion: a medium-priority thread delayed a prio-50 thread through a prio-10 lock holder."
+  },
+  {
+   "category": "late-clock-interrupt",
+   "title": "Clock interrupt arrived late (host / hardware)",
+   "culprit": null,
+   "count": 2,
+   "worst_late_ns": 759867.0,
+   "worst_cycle": 1540,
+   "fix": "nothing in the guest: on a VM pin and isolate the vCPU on the host (cpu-pm, dedicated core); on hardware look for SMIs or deep C-states",
+   "example": "cycle 1540 finished 760 us late (response 1.26 ms, deadline 500 us): its timer expired 964 us after the ideal release (cpu0 was 0% idle until then), so the release pulse was late; no interrupt reached cpu0 for 2.92 ms before it (the clock ticks every 1000 us): the clock interrupt itself came late, which on a VM usually means the host delayed the vCPU."
+  }
+ ],
+ "near_misses": 283,
+ "evidence": {
+  "mutex_waits": 1292,
+  "mutex_inherited": 0,
+  "mutex_wait_max_ns": 6824902.079479613,
+  "mutex_owner": "jsc-demo/logger",
+  "mutex_boost": null,
+  "msg_waits": 0,
+  "msg_inherited": 0,
+  "msg_wait_max_ns": 0.0,
+  "msg_server": null,
+  "msg_server_prio": null,
+  "preempted_cycles": 0,
+  "preempt_max_ns": 0.0
+ },
+ "misses_detail": [
+  {
+   "cycle": 0,
+   "release_ms": 299.5331727514137,
+   "response_ns": 3019913.0,
+   "late_ns": 2519913.0,
+   "category": "priority-inversion",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 0 finished 2.52 ms late (response 3.02 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was MUTEX-blocked for 2.87 ms on mutex 0x2f8b124280 owned by jsc-demo/logger (tid 2, prio 10), which stayed at prio 10 (no priority inheritance) and sat READY for 2.70 ms while jsc-demo/hog (tid 3, prio 30) RAN for 2.69 ms on cpu0 -> unbounded priority inversion: a medium-priority thread delayed a prio-50 thread through a prio-10 lock holder.",
+   "fix": "create the mutex with PTHREAD_PRIO_INHERIT (the QNX default) or PTHREAD_PRIO_PROTECT, or keep the medium-priority thread off this CPU"
+  },
+  {
+   "cycle": 17,
+   "release_ms": 316.53304277075523,
+   "response_ns": 6306176.0,
+   "late_ns": 5806176.0,
+   "category": "priority-inversion",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 17 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was MUTEX-blocked for 6.16 ms on mutex 0x2f8b124280 owned by jsc-demo/logger (tid 2, prio 10), which stayed at prio 10 (no priority inheritance) and sat READY for 6.00 ms while jsc-demo/hog (tid 3, prio 30) RAN for 6.00 ms on cpu0 -> unbounded priority inversion: a medium-priority thread delayed a prio-50 thread through a prio-10 lock holder.",
+   "fix": "create the mutex with PTHREAD_PRIO_INHERIT (the QNX default) or PTHREAD_PRIO_PROTECT, or keep the medium-priority thread off this CPU"
+  },
+  {
+   "cycle": 38,
+   "release_ms": 337.5330725634822,
+   "response_ns": 6182415.0,
+   "late_ns": 5682415.0,
+   "category": "priority-inversion",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 38 finished 5.68 ms late (response 6.18 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was MUTEX-blocked for 6.04 ms on mutex 0x2f8b124280 owned by jsc-demo/logger (tid 2, prio 10), which stayed at prio 10 (no priority inheritance) and sat READY for 6.00 ms while jsc-demo/hog (tid 3, prio 30) RAN for 6.00 ms on cpu0 -> unbounded priority inversion: a medium-priority thread delayed a prio-50 thread through a prio-10 lock holder.",
+   "fix": "create the mutex with PTHREAD_PRIO_INHERIT (the QNX default) or PTHREAD_PRIO_PROTECT, or keep the medium-priority thread off this CPU"
+  },
+  {
+   "cycle": 122,
+   "release_ms": 421.5330525258959,
+   "response_ns": 6304310.0,
+   "late_ns": 5804310.0,
+   "category": "priority-inversion",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 122 finished 5.80 ms late (response 6.30 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was MUTEX-blocked for 6.16 ms on mutex 0x2f8b124280 owned by jsc-demo/logger (tid 2, prio 10), which stayed at prio 10 (no priority inheritance) and sat READY for 6.00 ms while jsc-demo/hog (tid 3, prio 30) RAN for 6.00 ms on cpu0 -> unbounded priority inversion: a medium-priority thread delayed a prio-50 thread through a prio-10 lock holder.",
+   "fix": "create the mutex with PTHREAD_PRIO_INHERIT (the QNX default) or PTHREAD_PRIO_PROTECT, or keep the medium-priority thread off this CPU"
+  },
+  {
+   "cycle": 143,
+   "release_ms": 442.5331229211004,
+   "response_ns": 6185779.0,
+   "late_ns": 5685779.0,
+   "category": "priority-inversion",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 143 finished 5.69 ms late (response 6.19 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was MUTEX-blocked for 6.04 ms on mutex 0x2f8b124280 owned by jsc-demo/logger (tid 2, prio 10), which stayed at prio 10 (no priority inheritance) and sat READY for 6.00 ms while jsc-demo/hog (tid 3, prio 30) RAN for 6.00 ms on cpu0 -> unbounded priority inversion: a medium-priority thread delayed a prio-50 thread through a prio-10 lock holder.",
+   "fix": "create the mutex with PTHREAD_PRIO_INHERIT (the QNX default) or PTHREAD_PRIO_PROTECT, or keep the medium-priority thread off this CPU"
+  },
+  {
+   "cycle": 227,
+   "release_ms": 526.5330427707553,
+   "response_ns": 6303066.0,
+   "late_ns": 5803066.0,
+   "category": "priority-inversion",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 227 finished 5.80 ms late (response 6.30 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was MUTEX-blocked for 6.16 ms on mutex 0x2f8b124280 owned by jsc-demo/logger (tid 2, prio 10), which stayed at prio 10 (no priority inheritance) and sat READY for 6.00 ms while jsc-demo/hog (tid 3, prio 30) RAN for 6.00 ms on cpu0 -> unbounded priority inversion: a medium-priority thread delayed a prio-50 thread through a prio-10 lock holder.",
+   "fix": "create the mutex with PTHREAD_PRIO_INHERIT (the QNX default) or PTHREAD_PRIO_PROTECT, or keep the medium-priority thread off this CPU"
+  },
+  {
+   "cycle": 248,
+   "release_ms": 547.5330628083415,
+   "response_ns": 6176019.0,
+   "late_ns": 5676019.0,
+   "category": "priority-inversion",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 248 finished 5.68 ms late (response 6.18 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was MUTEX-blocked for 6.03 ms on mutex 0x2f8b124280 owned by jsc-demo/logger (tid 2, prio 10), which stayed at prio 10 (no priority inheritance) and sat READY for 6.00 ms while jsc-demo/hog (tid 3, prio 30) RAN for 6.00 ms on cpu0 -> unbounded priority inversion: a medium-priority thread delayed a prio-50 thread through a prio-10 lock holder.",
+   "fix": "create the mutex with PTHREAD_PRIO_INHERIT (the QNX default) or PTHREAD_PRIO_PROTECT, or keep the medium-priority thread off this CPU"
+  },
+  {
+   "cycle": 332,
+   "release_ms": 631.5330522622435,
+   "response_ns": 6319524.0,
+   "late_ns": 5819524.0,
+   "category": "priority-inversion",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 332 finished 5.82 ms late (response 6.32 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was MUTEX-blocked for 6.17 ms on mutex 0x2f8b124280 owned by jsc-demo/logger (tid 2, prio 10), which stayed at prio 10 (no priority inheritance) and sat READY for 6.00 ms while jsc-demo/hog (tid 3, prio 30) RAN for 6.00 ms on cpu0 -> unbounded priority inversion: a medium-priority thread delayed a prio-50 thread through a prio-10 lock holder.",
+   "fix": "create the mutex with PTHREAD_PRIO_INHERIT (the QNX default) or PTHREAD_PRIO_PROTECT, or keep the medium-priority thread off this CPU"
+  },
+  {
+   "cycle": 353,
+   "release_ms": 652.5331532411323,
+   "response_ns": 6178922.0,
+   "late_ns": 5678922.0,
+   "category": "priority-inversion",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 353 finished 5.68 ms late (response 6.18 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was MUTEX-blocked for 6.03 ms on mutex 0x2f8b124280 owned by jsc-demo/logger (tid 2, prio 10), which stayed at prio 10 (no priority inheritance) and sat READY for 6.00 ms while jsc-demo/hog (tid 3, prio 30) RAN for 6.00 ms on cpu0 -> unbounded priority inversion: a medium-priority thread delayed a prio-50 thread through a prio-10 lock holder.",
+   "fix": "create the mutex with PTHREAD_PRIO_INHERIT (the QNX default) or PTHREAD_PRIO_PROTECT, or keep the medium-priority thread off this CPU"
+  },
+  {
+   "cycle": 437,
+   "release_ms": 736.533092864721,
+   "response_ns": 6302370.0,
+   "late_ns": 5802370.0,
+   "category": "priority-inversion",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 437 finished 5.80 ms late (response 6.30 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was MUTEX-blocked for 6.16 ms on mutex 0x2f8b124280 owned by jsc-demo/logger (tid 2, prio 10), which stayed at prio 10 (no priority inheritance) and sat READY for 6.00 ms while jsc-demo/hog (tid 3, prio 30) RAN for 6.00 ms on cpu0 -> unbounded priority inversion: a medium-priority thread delayed a prio-50 thread through a prio-10 lock holder.",
+   "fix": "create the mutex with PTHREAD_PRIO_INHERIT (the QNX default) or PTHREAD_PRIO_PROTECT, or keep the medium-priority thread off this CPU"
+  },
+  {
+   "cycle": 458,
+   "release_ms": 757.5330425071029,
+   "response_ns": 6197144.0,
+   "late_ns": 5697144.0,
+   "category": "priority-inversion",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 458 finished 5.70 ms late (response 6.20 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was MUTEX-blocked for 6.05 ms on mutex 0x2f8b124280 owned by jsc-demo/logger (tid 2, prio 10), which stayed at prio 10 (no priority inheritance) and sat READY for 6.00 ms while jsc-demo/hog (tid 3, prio 30) RAN for 6.00 ms on cpu0 -> unbounded priority inversion: a medium-priority thread delayed a prio-50 thread through a prio-10 lock holder.",
+   "fix": "create the mutex with PTHREAD_PRIO_INHERIT (the QNX default) or PTHREAD_PRIO_PROTECT, or keep the medium-priority thread off this CPU"
+  },
+  {
+   "cycle": 542,
+   "release_ms": 841.5330527895484,
+   "response_ns": 6307949.0,
+   "late_ns": 5807949.0,
+   "category": "priority-inversion",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 542 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was MUTEX-blocked for 6.16 ms on mutex 0x2f8b124280 owned by jsc-demo/logger (tid 2, prio 10), which stayed at prio 10 (no priority inheritance) and sat READY for 6.00 ms while jsc-demo/hog (tid 3, prio 30) RAN for 6.00 ms on cpu0 -> unbounded priority inversion: a medium-priority thread delayed a prio-50 thread through a prio-10 lock holder.",
+   "fix": "create the mutex with PTHREAD_PRIO_INHERIT (the QNX default) or PTHREAD_PRIO_PROTECT, or keep the medium-priority thread off this CPU"
+  },
+  {
+   "cycle": 563,
+   "release_ms": 862.5331123750024,
+   "response_ns": 6177095.0,
+   "late_ns": 5677095.0,
+   "category": "priority-inversion",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 563 finished 5.68 ms late (response 6.18 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was MUTEX-blocked for 6.03 ms on mutex 0x2f8b124280 owned by jsc-demo/logger (tid 2, prio 10), which stayed at prio 10 (no priority inheritance) and sat READY for 6.00 ms while jsc-demo/hog (tid 3, prio 30) RAN for 6.00 ms on cpu0 -> unbounded priority inversion: a medium-priority thread delayed a prio-50 thread through a prio-10 lock holder.",
+   "fix": "create the mutex with PTHREAD_PRIO_INHERIT (the QNX default) or PTHREAD_PRIO_PROTECT, or keep the medium-priority thread off this CPU"
+  },
+  {
+   "cycle": 647,
+   "release_ms": 946.5330522622435,
+   "response_ns": 6303548.0,
+   "late_ns": 5803548.0,
+   "category": "priority-inversion",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 647 finished 5.80 ms late (response 6.30 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was MUTEX-blocked for 6.16 ms on mutex 0x2f8b124280 owned by jsc-demo/logger (tid 2, prio 10), which stayed at prio 10 (no priority inheritance) and sat READY for 6.00 ms while jsc-demo/hog (tid 3, prio 30) RAN for 6.00 ms on cpu0 -> unbounded priority inversion: a medium-priority thread delayed a prio-50 thread through a prio-10 lock holder.",
+   "fix": "create the mutex with PTHREAD_PRIO_INHERIT (the QNX default) or PTHREAD_PRIO_PROTECT, or keep the medium-priority thread off this CPU"
+  },
+  {
+   "cycle": 668,
+   "release_ms": 967.533052525896,
+   "response_ns": 6183224.0,
+   "late_ns": 5683224.0,
+   "category": "priority-inversion",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 668 finished 5.68 ms late (response 6.18 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was MUTEX-blocked for 6.04 ms on mutex 0x2f8b124280 owned by jsc-demo/logger (tid 2, prio 10), which stayed at prio 10 (no priority inheritance) and sat READY for 6.00 ms while jsc-demo/hog (tid 3, prio 30) RAN for 6.00 ms on cpu0 -> unbounded priority inversion: a medium-priority thread delayed a prio-50 thread through a prio-10 lock holder.",
+   "fix": "create the mutex with PTHREAD_PRIO_INHERIT (the QNX default) or PTHREAD_PRIO_PROTECT, or keep the medium-priority thread off this CPU"
+  },
+  {
+   "cycle": 752,
+   "release_ms": 1051.533052525896,
+   "response_ns": 6304348.0,
+   "late_ns": 5804348.0,
+   "category": "priority-inversion",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 752 finished 5.80 ms late (response 6.30 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was MUTEX-blocked for 6.16 ms on mutex 0x2f8b124280 owned by jsc-demo/logger (tid 2, prio 10), which stayed at prio 10 (no priority inheritance) and sat READY for 6.00 ms while jsc-demo/hog (tid 3, prio 30) RAN for 6.00 ms on cpu0 -> unbounded priority inversion: a medium-priority thread delayed a prio-50 thread through a prio-10 lock holder.",
+   "fix": "create the mutex with PTHREAD_PRIO_INHERIT (the QNX default) or PTHREAD_PRIO_PROTECT, or keep the medium-priority thread off this CPU"
+  },
+  {
+   "cycle": 773,
+   "release_ms": 1072.5331023562094,
+   "response_ns": 6178734.0,
+   "late_ns": 5678734.0,
+   "category": "priority-inversion",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 773 finished 5.68 ms late (response 6.18 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was MUTEX-blocked for 6.03 ms on mutex 0x2f8b124280 owned by jsc-demo/logger (tid 2, prio 10), which stayed at prio 10 (no priority inheritance) and sat READY for 6.00 ms while jsc-demo/hog (tid 3, prio 30) RAN for 6.00 ms on cpu0 -> unbounded priority inversion: a medium-priority thread delayed a prio-50 thread through a prio-10 lock holder.",
+   "fix": "create the mutex with PTHREAD_PRIO_INHERIT (the QNX default) or PTHREAD_PRIO_PROTECT, or keep the medium-priority thread off this CPU"
+  },
+  {
+   "cycle": 857,
+   "release_ms": 1156.533283485443,
+   "response_ns": 6333560.0,
+   "late_ns": 5833560.0,
+   "category": "priority-inversion",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 857 finished 5.83 ms late (response 6.33 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was MUTEX-blocked for 6.17 ms on mutex 0x2f8b124280 owned by jsc-demo/logger (tid 2, prio 10), which stayed at prio 10 (no priority inheritance) and sat READY for 6.03 ms while jsc-demo/hog (tid 3, prio 30) RAN for 6.02 ms on cpu0 -> unbounded priority inversion: a medium-priority thread delayed a prio-50 thread through a prio-10 lock holder.",
+   "fix": "create the mutex with PTHREAD_PRIO_INHERIT (the QNX default) or PTHREAD_PRIO_PROTECT, or keep the medium-priority thread off this CPU"
+  },
+  {
+   "cycle": 878,
+   "release_ms": 1177.5331223937956,
+   "response_ns": 6157482.0,
+   "late_ns": 5657482.0,
+   "category": "priority-inversion",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 878 finished 5.66 ms late (response 6.16 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was MUTEX-blocked for 6.01 ms on mutex 0x2f8b124280 owned by jsc-demo/logger (tid 2, prio 10), which stayed at prio 10 (no priority inheritance) and sat READY for 6.00 ms while jsc-demo/hog (tid 3, prio 30) RAN for 6.00 ms on cpu0 -> unbounded priority inversion: a medium-priority thread delayed a prio-50 thread through a prio-10 lock holder.",
+   "fix": "create the mutex with PTHREAD_PRIO_INHERIT (the QNX default) or PTHREAD_PRIO_PROTECT, or keep the medium-priority thread off this CPU"
+  },
+  {
+   "cycle": 941,
+   "release_ms": 1240.533053053201,
+   "response_ns": 6337644.0,
+   "late_ns": 5837644.0,
+   "category": "priority-inversion",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 941 finished 5.84 ms late (response 6.34 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was MUTEX-blocked for 6.19 ms on mutex 0x2f8b124280 owned by jsc-demo/logger (tid 2, prio 10), which stayed at prio 10 (no priority inheritance) and sat READY for 6.00 ms while jsc-demo/hog (tid 3, prio 30) RAN for 6.00 ms on cpu0 -> unbounded priority inversion: a medium-priority thread delayed a prio-50 thread through a prio-10 lock holder.",
+   "fix": "create the mutex with PTHREAD_PRIO_INHERIT (the QNX default) or PTHREAD_PRIO_PROTECT, or keep the medium-priority thread off this CPU"
+  },
+  {
+   "cycle": 962,
+   "release_ms": 1261.5330725634824,
+   "response_ns": 6190440.0,
+   "late_ns": 5690440.0,
+   "category": "priority-inversion",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 962 finished 5.69 ms late (response 6.19 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was MUTEX-blocked for 6.04 ms on mutex 0x2f8b124280 owned by jsc-demo/logger (tid 2, prio 10), which stayed at prio 10 (no priority inheritance) and sat READY for 6.00 ms while jsc-demo/hog (tid 3, prio 30) RAN for 6.00 ms on cpu0 -> unbounded priority inversion: a medium-priority thread delayed a prio-50 thread through a prio-10 lock holder.",
+   "fix": "create the mutex with PTHREAD_PRIO_INHERIT (the QNX default) or PTHREAD_PRIO_PROTECT, or keep the medium-priority thread off this CPU"
+  },
+  {
+   "cycle": 1004,
+   "release_ms": 1303.533352826038,
+   "response_ns": 7036199.0,
+   "late_ns": 6536199.0,
+   "category": "priority-inversion",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 1004 finished 6.54 ms late (response 7.04 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was MUTEX-blocked for 6.82 ms on mutex 0x2f8b124280 owned by jsc-demo/logger (tid 2, prio 10), which stayed at prio 10 (no priority inheritance) and sat READY for 6.68 ms while jsc-demo/hog (tid 3, prio 30) RAN for 6.53 ms on cpu0 -> unbounded priority inversion: a medium-priority thread delayed a prio-50 thread through a prio-10 lock holder.",
+   "fix": "create the mutex with PTHREAD_PRIO_INHERIT (the QNX default) or PTHREAD_PRIO_PROTECT, or keep the medium-priority thread off this CPU"
+  },
+  {
+   "cycle": 1035,
+   "release_ms": 1334.5333230333108,
+   "response_ns": 1067543.0,
+   "late_ns": 567543.0,
+   "category": "late-clock-interrupt",
+   "culprit": null,
+   "text": "cycle 1035 finished 568 us late (response 1.07 ms, deadline 500 us): its timer expired 884 us after the ideal release (cpu0 was 0% idle until then), so the release pulse was late; no interrupt reached cpu0 for 3.84 ms before it (the clock ticks every 1000 us): the clock interrupt itself came late, which on a VM usually means the host delayed the vCPU.",
+   "fix": "nothing in the guest: on a VM pin and isolate the vCPU on the host (cpu-pm, dedicated core); on hardware look for SMIs or deep C-states"
+  },
+  {
+   "cycle": 1047,
+   "release_ms": 1346.5331424313817,
+   "response_ns": 6324814.0,
+   "late_ns": 5824814.0,
+   "category": "priority-inversion",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 1047 finished 5.82 ms late (response 6.32 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was MUTEX-blocked for 6.18 ms on mutex 0x2f8b124280 owned by jsc-demo/logger (tid 2, prio 10), which stayed at prio 10 (no priority inheritance) and sat READY for 6.00 ms while jsc-demo/hog (tid 3, prio 30) RAN for 6.00 ms on cpu0 -> unbounded priority inversion: a medium-priority thread delayed a prio-50 thread through a prio-10 lock holder.",
+   "fix": "create the mutex with PTHREAD_PRIO_INHERIT (the QNX default) or PTHREAD_PRIO_PROTECT, or keep the medium-priority thread off this CPU"
+  },
+  {
+   "cycle": 1131,
+   "release_ms": 1430.5330622810366,
+   "response_ns": 6314811.0,
+   "late_ns": 5814811.0,
+   "category": "priority-inversion",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 1131 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was MUTEX-blocked for 6.17 ms on mutex 0x2f8b124280 owned by jsc-demo/logger (tid 2, prio 10), which stayed at prio 10 (no priority inheritance) and sat READY for 6.01 ms while jsc-demo/hog (tid 3, prio 30) RAN for 6.00 ms on cpu0 -> unbounded priority inversion: a medium-priority thread delayed a prio-50 thread through a prio-10 lock holder.",
+   "fix": "create the mutex with PTHREAD_PRIO_INHERIT (the QNX default) or PTHREAD_PRIO_PROTECT, or keep the medium-priority thread off this CPU"
+  },
+  {
+   "cycle": 1152,
+   "release_ms": 1451.5332434102706,
+   "response_ns": 6177445.0,
+   "late_ns": 5677445.0,
+   "category": "priority-inversion",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 1152 finished 5.68 ms late (response 6.18 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was MUTEX-blocked for 6.03 ms on mutex 0x2f8b124280 owned by jsc-demo/logger (tid 2, prio 10), which stayed at prio 10 (no priority inheritance) and sat READY for 6.00 ms while jsc-demo/hog (tid 3, prio 30) RAN for 6.00 ms on cpu0 -> unbounded priority inversion: a medium-priority thread delayed a prio-50 thread through a prio-10 lock holder.",
+   "fix": "create the mutex with PTHREAD_PRIO_INHERIT (the QNX default) or PTHREAD_PRIO_PROTECT, or keep the medium-priority thread off this CPU"
+  },
+  {
+   "cycle": 1236,
+   "release_ms": 1535.533063071994,
+   "response_ns": 6310672.0,
+   "late_ns": 5810672.0,
+   "category": "priority-inversion",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 1236 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was MUTEX-blocked for 6.16 ms on mutex 0x2f8b124280 owned by jsc-demo/logger (tid 2, prio 10), which stayed at prio 10 (no priority inheritance) and sat READY for 6.00 ms while jsc-demo/hog (tid 3, prio 30) RAN for 6.00 ms on cpu0 -> unbounded priority inversion: a medium-priority thread delayed a prio-50 thread through a prio-10 lock holder.",
+   "fix": "create the mutex with PTHREAD_PRIO_INHERIT (the QNX default) or PTHREAD_PRIO_PROTECT, or keep the medium-priority thread off this CPU"
+  },
+  {
+   "cycle": 1257,
+   "release_ms": 1556.5330628083418,
+   "response_ns": 6180880.0,
+   "late_ns": 5680880.0,
+   "category": "priority-inversion",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 1257 finished 5.68 ms late (response 6.18 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was MUTEX-blocked for 6.03 ms on mutex 0x2f8b124280 owned by jsc-demo/logger (tid 2, prio 10), which stayed at prio 10 (no priority inheritance) and sat READY for 6.00 ms while jsc-demo/hog (tid 3, prio 30) RAN for 6.00 ms on cpu0 -> unbounded priority inversion: a medium-priority thread delayed a prio-50 thread through a prio-10 lock holder.",
+   "fix": "create the mutex with PTHREAD_PRIO_INHERIT (the QNX default) or PTHREAD_PRIO_PROTECT, or keep the medium-priority thread off this CPU"
+  },
+  {
+   "cycle": 1341,
+   "release_ms": 1640.5330527895483,
+   "response_ns": 6321440.0,
+   "late_ns": 5821440.0,
+   "category": "priority-inversion",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 1341 finished 5.82 ms late (response 6.32 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was MUTEX-blocked for 6.17 ms on mutex 0x2f8b124280 owned by jsc-demo/logger (tid 2, prio 10), which stayed at prio 10 (no priority inheritance) and sat READY for 6.01 ms while jsc-demo/hog (tid 3, prio 30) RAN for 6.00 ms on cpu0 -> unbounded priority inversion: a medium-priority thread delayed a prio-50 thread through a prio-10 lock holder.",
+   "fix": "create the mutex with PTHREAD_PRIO_INHERIT (the QNX default) or PTHREAD_PRIO_PROTECT, or keep the medium-priority thread off this CPU"
+  },
+  {
+   "cycle": 1362,
+   "release_ms": 1661.5330628083418,
+   "response_ns": 6177271.0,
+   "late_ns": 5677271.0,
+   "category": "priority-inversion",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 1362 finished 5.68 ms late (response 6.18 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was MUTEX-blocked for 6.03 ms on mutex 0x2f8b124280 owned by jsc-demo/logger (tid 2, prio 10), which stayed at prio 10 (no priority inheritance) and sat READY for 6.00 ms while jsc-demo/hog (tid 3, prio 30) RAN for 6.00 ms on cpu0 -> unbounded priority inversion: a medium-priority thread delayed a prio-50 thread through a prio-10 lock holder.",
+   "fix": "create the mutex with PTHREAD_PRIO_INHERIT (the QNX default) or PTHREAD_PRIO_PROTECT, or keep the medium-priority thread off this CPU"
+  },
+  {
+   "cycle": 1446,
+   "release_ms": 1745.5330430344077,
+   "response_ns": 6312531.0,
+   "late_ns": 5812531.0,
+   "category": "priority-inversion",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 1446 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was MUTEX-blocked for 6.16 ms on mutex 0x2f8b124280 owned by jsc-demo/logger (tid 2, prio 10), which stayed at prio 10 (no priority inheritance) and sat READY for 6.00 ms while jsc-demo/hog (tid 3, prio 30) RAN for 6.00 ms on cpu0 -> unbounded priority inversion: a medium-priority thread delayed a prio-50 thread through a prio-10 lock holder.",
+   "fix": "create the mutex with PTHREAD_PRIO_INHERIT (the QNX default) or PTHREAD_PRIO_PROTECT, or keep the medium-priority thread off this CPU"
+  },
+  {
+   "cycle": 1467,
+   "release_ms": 1766.5330628083418,
+   "response_ns": 6174263.0,
+   "late_ns": 5674263.0,
+   "category": "priority-inversion",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 1467 finished 5.67 ms late (response 6.17 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was MUTEX-blocked for 6.03 ms on mutex 0x2f8b124280 owned by jsc-demo/logger (tid 2, prio 10), which stayed at prio 10 (no priority inheritance) and sat READY for 6.00 ms while jsc-demo/hog (tid 3, prio 30) RAN for 6.00 ms on cpu0 -> unbounded priority inversion: a medium-priority thread delayed a prio-50 thread through a prio-10 lock holder.",
+   "fix": "create the mutex with PTHREAD_PRIO_INHERIT (the QNX default) or PTHREAD_PRIO_PROTECT, or keep the medium-priority thread off this CPU"
+  },
+  {
+   "cycle": 1540,
+   "release_ms": 1839.5335434467602,
+   "response_ns": 1259867.0,
+   "late_ns": 759867.0,
+   "category": "late-clock-interrupt",
+   "culprit": null,
+   "text": "cycle 1540 finished 760 us late (response 1.26 ms, deadline 500 us): its timer expired 964 us after the ideal release (cpu0 was 0% idle until then), so the release pulse was late; no interrupt reached cpu0 for 2.92 ms before it (the clock ticks every 1000 us): the clock interrupt itself came late, which on a VM usually means the host delayed the vCPU.",
+   "fix": "nothing in the guest: on a VM pin and isolate the vCPU on the host (cpu-pm, dedicated core); on hardware look for SMIs or deep C-states"
+  },
+  {
+   "cycle": 1551,
+   "release_ms": 1850.533133203546,
+   "response_ns": 6189728.0,
+   "late_ns": 5689728.0,
+   "category": "priority-inversion",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 1551 finished 5.69 ms late (response 6.19 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was MUTEX-blocked for 6.04 ms on mutex 0x2f8b124280 owned by jsc-demo/logger (tid 2, prio 10), which stayed at prio 10 (no priority inheritance) and sat READY for 6.00 ms while jsc-demo/hog (tid 3, prio 30) RAN for 6.00 ms on cpu0 -> unbounded priority inversion: a medium-priority thread delayed a prio-50 thread through a prio-10 lock holder.",
+   "fix": "create the mutex with PTHREAD_PRIO_INHERIT (the QNX default) or PTHREAD_PRIO_PROTECT, or keep the medium-priority thread off this CPU"
+  },
+  {
+   "cycle": 1635,
+   "release_ms": 1934.5331231847529,
+   "response_ns": 6309820.0,
+   "late_ns": 5809820.0,
+   "category": "priority-inversion",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 1635 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was MUTEX-blocked for 6.16 ms on mutex 0x2f8b124280 owned by jsc-demo/logger (tid 2, prio 10), which stayed at prio 10 (no priority inheritance) and sat READY for 6.00 ms while jsc-demo/hog (tid 3, prio 30) RAN for 6.00 ms on cpu0 -> unbounded priority inversion: a medium-priority thread delayed a prio-50 thread through a prio-10 lock holder.",
+   "fix": "create the mutex with PTHREAD_PRIO_INHERIT (the QNX default) or PTHREAD_PRIO_PROTECT, or keep the medium-priority thread off this CPU"
+  },
+  {
+   "cycle": 1656,
+   "release_ms": 1955.5330427707554,
+   "response_ns": 6184867.0,
+   "late_ns": 5684867.0,
+   "category": "priority-inversion",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 1656 finished 5.68 ms late (response 6.18 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was MUTEX-blocked for 6.04 ms on mutex 0x2f8b124280 owned by jsc-demo/logger (tid 2, prio 10), which stayed at prio 10 (no priority inheritance) and sat READY for 6.00 ms while jsc-demo/hog (tid 3, prio 30) RAN for 6.00 ms on cpu0 -> unbounded priority inversion: a medium-priority thread delayed a prio-50 thread through a prio-10 lock holder.",
+   "fix": "create the mutex with PTHREAD_PRIO_INHERIT (the QNX default) or PTHREAD_PRIO_PROTECT, or keep the medium-priority thread off this CPU"
+  },
+  {
+   "cycle": 1740,
+   "release_ms": 2039.5330622810366,
+   "response_ns": 6308225.0,
+   "late_ns": 5808225.0,
+   "category": "priority-inversion",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 1740 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was MUTEX-blocked for 6.16 ms on mutex 0x2f8b124280 owned by jsc-demo/logger (tid 2, prio 10), which stayed at prio 10 (no priority inheritance) and sat READY for 6.00 ms while jsc-demo/hog (tid 3, prio 30) RAN for 6.00 ms on cpu0 -> unbounded priority inversion: a medium-priority thread delayed a prio-50 thread through a prio-10 lock holder.",
+   "fix": "create the mutex with PTHREAD_PRIO_INHERIT (the QNX default) or PTHREAD_PRIO_PROTECT, or keep the medium-priority thread off this CPU"
+  },
+  {
+   "cycle": 1761,
+   "release_ms": 2060.533042507103,
+   "response_ns": 6295092.0,
+   "late_ns": 5795092.0,
+   "category": "priority-inversion",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 1761 finished 5.80 ms late (response 6.30 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was MUTEX-blocked for 6.15 ms on mutex 0x2f8b124280 owned by jsc-demo/logger (tid 2, prio 10), which stayed at prio 10 (no priority inheritance) and sat READY for 6.05 ms while jsc-demo/hog (tid 3, prio 30) RAN for 6.05 ms on cpu0 -> unbounded priority inversion: a medium-priority thread delayed a prio-50 thread through a prio-10 lock holder.",
+   "fix": "create the mutex with PTHREAD_PRIO_INHERIT (the QNX default) or PTHREAD_PRIO_PROTECT, or keep the medium-priority thread off this CPU"
+  },
+  {
+   "cycle": 1782,
+   "release_ms": 2081.533053053201,
+   "response_ns": 6248606.0,
+   "late_ns": 5748606.0,
+   "category": "priority-inversion",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 1782 finished 5.75 ms late (response 6.25 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was MUTEX-blocked for 6.10 ms on mutex 0x2f8b124280 owned by jsc-demo/logger (tid 2, prio 10), which stayed at prio 10 (no priority inheritance) and sat READY for 6.00 ms while jsc-demo/hog (tid 3, prio 30) RAN for 6.00 ms on cpu0 -> unbounded priority inversion: a medium-priority thread delayed a prio-50 thread through a prio-10 lock holder.",
+   "fix": "create the mutex with PTHREAD_PRIO_INHERIT (the QNX default) or PTHREAD_PRIO_PROTECT, or keep the medium-priority thread off this CPU"
+  },
+  {
+   "cycle": 1845,
+   "release_ms": 2144.5330427707554,
+   "response_ns": 6302061.0,
+   "late_ns": 5802061.0,
+   "category": "priority-inversion",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 1845 finished 5.80 ms late (response 6.30 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was MUTEX-blocked for 6.15 ms on mutex 0x2f8b124280 owned by jsc-demo/logger (tid 2, prio 10), which stayed at prio 10 (no priority inheritance) and sat READY for 6.00 ms while jsc-demo/hog (tid 3, prio 30) RAN for 6.00 ms on cpu0 -> unbounded priority inversion: a medium-priority thread delayed a prio-50 thread through a prio-10 lock holder.",
+   "fix": "create the mutex with PTHREAD_PRIO_INHERIT (the QNX default) or PTHREAD_PRIO_PROTECT, or keep the medium-priority thread off this CPU"
+  },
+  {
+   "cycle": 1866,
+   "release_ms": 2165.5330422434504,
+   "response_ns": 6181226.0,
+   "late_ns": 5681226.0,
+   "category": "priority-inversion",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 1866 finished 5.68 ms late (response 6.18 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was MUTEX-blocked for 6.03 ms on mutex 0x2f8b124280 owned by jsc-demo/logger (tid 2, prio 10), which stayed at prio 10 (no priority inheritance) and sat READY for 6.00 ms while jsc-demo/hog (tid 3, prio 30) RAN for 6.00 ms on cpu0 -> unbounded priority inversion: a medium-priority thread delayed a prio-50 thread through a prio-10 lock holder.",
+   "fix": "create the mutex with PTHREAD_PRIO_INHERIT (the QNX default) or PTHREAD_PRIO_PROTECT, or keep the medium-priority thread off this CPU"
+  },
+  {
+   "cycle": 1950,
+   "release_ms": 2249.533093128374,
+   "response_ns": 6308621.0,
+   "late_ns": 5808621.0,
+   "category": "priority-inversion",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 1950 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was MUTEX-blocked for 6.16 ms on mutex 0x2f8b124280 owned by jsc-demo/logger (tid 2, prio 10), which stayed at prio 10 (no priority inheritance) and sat READY for 6.00 ms while jsc-demo/hog (tid 3, prio 30) RAN for 6.00 ms on cpu0 -> unbounded priority inversion: a medium-priority thread delayed a prio-50 thread through a prio-10 lock holder.",
+   "fix": "create the mutex with PTHREAD_PRIO_INHERIT (the QNX default) or PTHREAD_PRIO_PROTECT, or keep the medium-priority thread off this CPU"
+  },
+  {
+   "cycle": 1971,
+   "release_ms": 2270.5331028835144,
+   "response_ns": 6181965.0,
+   "late_ns": 5681965.0,
+   "category": "priority-inversion",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 1971 finished 5.68 ms late (response 6.18 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was MUTEX-blocked for 6.03 ms on mutex 0x2f8b124280 owned by jsc-demo/logger (tid 2, prio 10), which stayed at prio 10 (no priority inheritance) and sat READY for 6.00 ms while jsc-demo/hog (tid 3, prio 30) RAN for 6.00 ms on cpu0 -> unbounded priority inversion: a medium-priority thread delayed a prio-50 thread through a prio-10 lock holder.",
+   "fix": "create the mutex with PTHREAD_PRIO_INHERIT (the QNX default) or PTHREAD_PRIO_PROTECT, or keep the medium-priority thread off this CPU"
+  },
+  {
+   "cycle": 2055,
+   "release_ms": 2354.533042507103,
+   "response_ns": 6302478.0,
+   "late_ns": 5802478.0,
+   "category": "priority-inversion",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 2055 finished 5.80 ms late (response 6.30 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was MUTEX-blocked for 6.16 ms on mutex 0x2f8b124280 owned by jsc-demo/logger (tid 2, prio 10), which stayed at prio 10 (no priority inheritance) and sat READY for 6.00 ms while jsc-demo/hog (tid 3, prio 30) RAN for 6.00 ms on cpu0 -> unbounded priority inversion: a medium-priority thread delayed a prio-50 thread through a prio-10 lock holder.",
+   "fix": "create the mutex with PTHREAD_PRIO_INHERIT (the QNX default) or PTHREAD_PRIO_PROTECT, or keep the medium-priority thread off this CPU"
+  },
+  {
+   "cycle": 2076,
+   "release_ms": 2375.5330430344075,
+   "response_ns": 6178867.0,
+   "late_ns": 5678867.0,
+   "category": "priority-inversion",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 2076 finished 5.68 ms late (response 6.18 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was MUTEX-blocked for 6.03 ms on mutex 0x2f8b124280 owned by jsc-demo/logger (tid 2, prio 10), which stayed at prio 10 (no priority inheritance) and sat READY for 6.00 ms while jsc-demo/hog (tid 3, prio 30) RAN for 6.00 ms on cpu0 -> unbounded priority inversion: a medium-priority thread delayed a prio-50 thread through a prio-10 lock holder.",
+   "fix": "create the mutex with PTHREAD_PRIO_INHERIT (the QNX default) or PTHREAD_PRIO_PROTECT, or keep the medium-priority thread off this CPU"
+  },
+  {
+   "cycle": 2160,
+   "release_ms": 2459.533052525896,
+   "response_ns": 6302075.0,
+   "late_ns": 5802075.0,
+   "category": "priority-inversion",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 2160 finished 5.80 ms late (response 6.30 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was MUTEX-blocked for 6.15 ms on mutex 0x2f8b124280 owned by jsc-demo/logger (tid 2, prio 10), which stayed at prio 10 (no priority inheritance) and sat READY for 6.00 ms while jsc-demo/hog (tid 3, prio 30) RAN for 6.00 ms on cpu0 -> unbounded priority inversion: a medium-priority thread delayed a prio-50 thread through a prio-10 lock holder.",
+   "fix": "create the mutex with PTHREAD_PRIO_INHERIT (the QNX default) or PTHREAD_PRIO_PROTECT, or keep the medium-priority thread off this CPU"
+  },
+  {
+   "cycle": 2181,
+   "release_ms": 2480.5330427707554,
+   "response_ns": 6180789.0,
+   "late_ns": 5680789.0,
+   "category": "priority-inversion",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 2181 finished 5.68 ms late (response 6.18 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was MUTEX-blocked for 6.03 ms on mutex 0x2f8b124280 owned by jsc-demo/logger (tid 2, prio 10), which stayed at prio 10 (no priority inheritance) and sat READY for 6.00 ms while jsc-demo/hog (tid 3, prio 30) RAN for 6.00 ms on cpu0 -> unbounded priority inversion: a medium-priority thread delayed a prio-50 thread through a prio-10 lock holder.",
+   "fix": "create the mutex with PTHREAD_PRIO_INHERIT (the QNX default) or PTHREAD_PRIO_PROTECT, or keep the medium-priority thread off this CPU"
+  },
+  {
+   "cycle": 2265,
+   "release_ms": 2564.5330327519623,
+   "response_ns": 6297184.0,
+   "late_ns": 5797184.0,
+   "category": "priority-inversion",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 2265 finished 5.80 ms late (response 6.30 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was MUTEX-blocked for 6.15 ms on mutex 0x2f8b124280 owned by jsc-demo/logger (tid 2, prio 10), which stayed at prio 10 (no priority inheritance) and sat READY for 6.00 ms while jsc-demo/hog (tid 3, prio 30) RAN for 6.00 ms on cpu0 -> unbounded priority inversion: a medium-priority thread delayed a prio-50 thread through a prio-10 lock holder.",
+   "fix": "create the mutex with PTHREAD_PRIO_INHERIT (the QNX default) or PTHREAD_PRIO_PROTECT, or keep the medium-priority thread off this CPU"
+  },
+  {
+   "cycle": 2286,
+   "release_ms": 2585.5330425071024,
+   "response_ns": 6178242.0,
+   "late_ns": 5678242.0,
+   "category": "priority-inversion",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 2286 finished 5.68 ms late (response 6.18 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was MUTEX-blocked for 6.03 ms on mutex 0x2f8b124280 owned by jsc-demo/logger (tid 2, prio 10), which stayed at prio 10 (no priority inheritance) and sat READY for 6.00 ms while jsc-demo/hog (tid 3, prio 30) RAN for 6.00 ms on cpu0 -> unbounded priority inversion: a medium-priority thread delayed a prio-50 thread through a prio-10 lock holder.",
+   "fix": "create the mutex with PTHREAD_PRIO_INHERIT (the QNX default) or PTHREAD_PRIO_PROTECT, or keep the medium-priority thread off this CPU"
+  },
+  {
+   "cycle": 2370,
+   "release_ms": 2669.5330425071024,
+   "response_ns": 6306689.0,
+   "late_ns": 5806689.0,
+   "category": "priority-inversion",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 2370 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was MUTEX-blocked for 6.16 ms on mutex 0x2f8b124280 owned by jsc-demo/logger (tid 2, prio 10), which stayed at prio 10 (no priority inheritance) and sat READY for 6.00 ms while jsc-demo/hog (tid 3, prio 30) RAN for 6.00 ms on cpu0 -> unbounded priority inversion: a medium-priority thread delayed a prio-50 thread through a prio-10 lock holder.",
+   "fix": "create the mutex with PTHREAD_PRIO_INHERIT (the QNX default) or PTHREAD_PRIO_PROTECT, or keep the medium-priority thread off this CPU"
+  },
+  {
+   "cycle": 2391,
+   "release_ms": 2690.5330628083416,
+   "response_ns": 6177318.0,
+   "late_ns": 5677318.0,
+   "category": "priority-inversion",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 2391 finished 5.68 ms late (response 6.18 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was MUTEX-blocked for 6.03 ms on mutex 0x2f8b124280 owned by jsc-demo/logger (tid 2, prio 10), which stayed at prio 10 (no priority inheritance) and sat READY for 6.00 ms while jsc-demo/hog (tid 3, prio 30) RAN for 6.00 ms on cpu0 -> unbounded priority inversion: a medium-priority thread delayed a prio-50 thread through a prio-10 lock holder.",
+   "fix": "create the mutex with PTHREAD_PRIO_INHERIT (the QNX default) or PTHREAD_PRIO_PROTECT, or keep the medium-priority thread off this CPU"
+  },
+  {
+   "cycle": 2475,
+   "release_ms": 2774.5330630719936,
+   "response_ns": 6325943.0,
+   "late_ns": 5825943.0,
+   "category": "priority-inversion",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 2475 finished 5.83 ms late (response 6.33 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was MUTEX-blocked for 6.18 ms on mutex 0x2f8b124280 owned by jsc-demo/logger (tid 2, prio 10), which stayed at prio 10 (no priority inheritance) and sat READY for 6.00 ms while jsc-demo/hog (tid 3, prio 30) RAN for 6.00 ms on cpu0 -> unbounded priority inversion: a medium-priority thread delayed a prio-50 thread through a prio-10 lock holder.",
+   "fix": "create the mutex with PTHREAD_PRIO_INHERIT (the QNX default) or PTHREAD_PRIO_PROTECT, or keep the medium-priority thread off this CPU"
+  },
+  {
+   "cycle": 2496,
+   "release_ms": 2795.533052262244,
+   "response_ns": 6187876.0,
+   "late_ns": 5687876.0,
+   "category": "priority-inversion",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 2496 finished 5.69 ms late (response 6.19 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was MUTEX-blocked for 6.04 ms on mutex 0x2f8b124280 owned by jsc-demo/logger (tid 2, prio 10), which stayed at prio 10 (no priority inheritance) and sat READY for 6.00 ms while jsc-demo/hog (tid 3, prio 30) RAN for 6.00 ms on cpu0 -> unbounded priority inversion: a medium-priority thread delayed a prio-50 thread through a prio-10 lock holder.",
+   "fix": "create the mutex with PTHREAD_PRIO_INHERIT (the QNX default) or PTHREAD_PRIO_PROTECT, or keep the medium-priority thread off this CPU"
+  },
+  {
+   "cycle": 2580,
+   "release_ms": 2879.533062544689,
+   "response_ns": 6305042.0,
+   "late_ns": 5805042.0,
+   "category": "priority-inversion",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 2580 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was MUTEX-blocked for 6.16 ms on mutex 0x2f8b124280 owned by jsc-demo/logger (tid 2, prio 10), which stayed at prio 10 (no priority inheritance) and sat READY for 6.00 ms while jsc-demo/hog (tid 3, prio 30) RAN for 6.00 ms on cpu0 -> unbounded priority inversion: a medium-priority thread delayed a prio-50 thread through a prio-10 lock holder.",
+   "fix": "create the mutex with PTHREAD_PRIO_INHERIT (the QNX default) or PTHREAD_PRIO_PROTECT, or keep the medium-priority thread off this CPU"
+  },
+  {
+   "cycle": 2601,
+   "release_ms": 2900.533123184753,
+   "response_ns": 6178897.0,
+   "late_ns": 5678897.0,
+   "category": "priority-inversion",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 2601 finished 5.68 ms late (response 6.18 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was MUTEX-blocked for 6.03 ms on mutex 0x2f8b124280 owned by jsc-demo/logger (tid 2, prio 10), which stayed at prio 10 (no priority inheritance) and sat READY for 6.00 ms while jsc-demo/hog (tid 3, prio 30) RAN for 6.00 ms on cpu0 -> unbounded priority inversion: a medium-priority thread delayed a prio-50 thread through a prio-10 lock holder.",
+   "fix": "create the mutex with PTHREAD_PRIO_INHERIT (the QNX default) or PTHREAD_PRIO_PROTECT, or keep the medium-priority thread off this CPU"
+  },
+  {
+   "cycle": 2685,
+   "release_ms": 2984.5331229211006,
+   "response_ns": 6304329.0,
+   "late_ns": 5804329.0,
+   "category": "priority-inversion",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 2685 finished 5.80 ms late (response 6.30 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was MUTEX-blocked for 6.16 ms on mutex 0x2f8b124280 owned by jsc-demo/logger (tid 2, prio 10), which stayed at prio 10 (no priority inheritance) and sat READY for 6.00 ms while jsc-demo/hog (tid 3, prio 30) RAN for 6.00 ms on cpu0 -> unbounded priority inversion: a medium-priority thread delayed a prio-50 thread through a prio-10 lock holder.",
+   "fix": "create the mutex with PTHREAD_PRIO_INHERIT (the QNX default) or PTHREAD_PRIO_PROTECT, or keep the medium-priority thread off this CPU"
+  },
+  {
+   "cycle": 2706,
+   "release_ms": 3005.5330427707554,
+   "response_ns": 6188252.0,
+   "late_ns": 5688252.0,
+   "category": "priority-inversion",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 2706 finished 5.69 ms late (response 6.19 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was MUTEX-blocked for 6.04 ms on mutex 0x2f8b124280 owned by jsc-demo/logger (tid 2, prio 10), which stayed at prio 10 (no priority inheritance) and sat READY for 6.00 ms while jsc-demo/hog (tid 3, prio 30) RAN for 6.00 ms on cpu0 -> unbounded priority inversion: a medium-priority thread delayed a prio-50 thread through a prio-10 lock holder.",
+   "fix": "create the mutex with PTHREAD_PRIO_INHERIT (the QNX default) or PTHREAD_PRIO_PROTECT, or keep the medium-priority thread off this CPU"
+  },
+  {
+   "cycle": 2790,
+   "release_ms": 3089.5331126386545,
+   "response_ns": 6306721.0,
+   "late_ns": 5806721.0,
+   "category": "priority-inversion",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 2790 finished 5.81 ms late (response 6.31 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was MUTEX-blocked for 6.16 ms on mutex 0x2f8b124280 owned by jsc-demo/logger (tid 2, prio 10), which stayed at prio 10 (no priority inheritance) and sat READY for 6.00 ms while jsc-demo/hog (tid 3, prio 30) RAN for 6.00 ms on cpu0 -> unbounded priority inversion: a medium-priority thread delayed a prio-50 thread through a prio-10 lock holder.",
+   "fix": "create the mutex with PTHREAD_PRIO_INHERIT (the QNX default) or PTHREAD_PRIO_PROTECT, or keep the medium-priority thread off this CPU"
+  },
+  {
+   "cycle": 2811,
+   "release_ms": 3110.5330322246577,
+   "response_ns": 6197277.0,
+   "late_ns": 5697277.0,
+   "category": "priority-inversion",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 2811 finished 5.70 ms late (response 6.20 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was MUTEX-blocked for 6.05 ms on mutex 0x2f8b124280 owned by jsc-demo/logger (tid 2, prio 10), which stayed at prio 10 (no priority inheritance) and sat READY for 6.02 ms while jsc-demo/hog (tid 3, prio 30) RAN for 6.00 ms on cpu0 -> unbounded priority inversion: a medium-priority thread delayed a prio-50 thread through a prio-10 lock holder.",
+   "fix": "create the mutex with PTHREAD_PRIO_INHERIT (the QNX default) or PTHREAD_PRIO_PROTECT, or keep the medium-priority thread off this CPU"
+  },
+  {
+   "cycle": 2895,
+   "release_ms": 3194.533052262244,
+   "response_ns": 6304374.0,
+   "late_ns": 5804374.0,
+   "category": "priority-inversion",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 2895 finished 5.80 ms late (response 6.30 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was MUTEX-blocked for 6.16 ms on mutex 0x2f8b124280 owned by jsc-demo/logger (tid 2, prio 10), which stayed at prio 10 (no priority inheritance) and sat READY for 6.00 ms while jsc-demo/hog (tid 3, prio 30) RAN for 6.00 ms on cpu0 -> unbounded priority inversion: a medium-priority thread delayed a prio-50 thread through a prio-10 lock holder.",
+   "fix": "create the mutex with PTHREAD_PRIO_INHERIT (the QNX default) or PTHREAD_PRIO_PROTECT, or keep the medium-priority thread off this CPU"
+  },
+  {
+   "cycle": 2916,
+   "release_ms": 3215.5331023562094,
+   "response_ns": 6252539.0,
+   "late_ns": 5752539.0,
+   "category": "priority-inversion",
+   "culprit": "jsc-demo/hog",
+   "text": "cycle 2916 finished 5.75 ms late (response 6.25 ms, deadline 500 us): jsc-demo/rt-control (tid 1, prio 50) was MUTEX-blocked for 6.10 ms on mutex 0x2f8b124280 owned by jsc-demo/logger (tid 2, prio 10), which stayed at prio 10 (no priority inheritance) and sat READY for 6.05 ms while jsc-demo/hog (tid 3, prio 30) RAN for 6.05 ms on cpu0 -> unbounded priority inversion: a medium-priority thread delayed a prio-50 thread through a prio-10 lock holder.",
+   "fix": "create the mutex with PTHREAD_PRIO_INHERIT (the QNX default) or PTHREAD_PRIO_PROTECT, or keep the medium-priority thread off this CPU"
+  }
+ ]
+}

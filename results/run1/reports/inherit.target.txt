@@ -1,0 +1,3 @@
+jsc-demo scenario=inherit period_ns=1000000 deadline_ns=500000 prio=50 cpu=0
+jsc-demo inherit: 2994 cycles run, 4 deadline misses (0.13%), worst response 1107.0 us, 6 releases skipped (overruns)
+-rw-r--r--  1 root root 3089684 2026-12-13 01:51 /data/inherit.kev
