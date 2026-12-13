@@ -175,6 +175,10 @@ that remain in the "fixed" scenarios to late clock interrupts and lost vCPU time
   (buildfile lines for `/system`), `docker/run-qemu.sh` (boots the IFS and disk that mkqnximage writes).
 - **Results from QNX 8.0:** `results/run1/` (traces recorded on the target, `target.txt` with `uname -a`) and `samples/`.
 
+## Demo video
+
+`video/out/jitterscope-demo.mp4` (2:51, with captions in `.srt`). `video/SCRIPT.md` has the shot list, the narration, and the steps to rebuild it from the recorded footage.
+
 ## Limitations
 
 - Tested on x86_64 QNX 8.0 traces in wide mode (`tracelogger -w`). Fast-mode traces parse, but they carry no priorities or
