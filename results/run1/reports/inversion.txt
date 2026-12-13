@@ -38,4 +38,4 @@ WHAT THE TASK WAITED ON (all cycles)
   • blocked on a mutex in 1292 cycles (owner jsc-demo/logger); the owner was never boosted (no
     priority inheritance); longest wait 6.82 ms
 
-HTML report: /home/carter/hackathons/qnx/jitterscope/results/run1/reports/inversion.html
+HTML report: results/run1/reports/inversion.html

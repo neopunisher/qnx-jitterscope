@@ -33,4 +33,4 @@ WHAT THE TASK WAITED ON (all cycles)
   • blocked on a mutex in 1218 cycles (owner jsc-demo/logger); priority inheritance boosted the
     owner 10->50 in 1218; longest wait 200 us
 
-HTML report: /home/carter/hackathons/qnx/jitterscope/results/run1/reports/inherit.html
+HTML report: results/run1/reports/inherit.html

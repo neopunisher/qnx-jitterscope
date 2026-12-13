@@ -49,4 +49,4 @@ WHAT THE TASK WAITED ON (all cycles)
   • MsgSend to jsc-demo/server in 2283 cycles; server ran at its own prio 10 (no inheritance) in
     2283; longest wait 7.24 ms
 
-HTML report: /home/carter/hackathons/qnx/jitterscope/results/run1/reports/msgfixed.html
+HTML report: results/run1/reports/msgfixed.html

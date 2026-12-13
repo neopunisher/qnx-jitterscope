@@ -18,4 +18,4 @@ WHAT THE TASK WAITED ON (all cycles)
   • MsgSend to pipe tid 2 in 1 cycles; server ran at the client's priority in 1; longest wait 92 us
   • preempted (>20 us READY) in 59 cycles, longest 1.54 ms
 
-HTML report: /home/carter/hackathons/qnx/jitterscope/results/run1/reports/rt_servo.html
+HTML report: results/run1/reports/rt_servo.html

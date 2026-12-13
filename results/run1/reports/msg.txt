@@ -44,4 +44,4 @@ WHAT THE TASK WAITED ON (all cycles)
   • MsgSend to jsc-demo/server in 2991 cycles; server ran at the client's priority in 2991; longest
     wait 237 us
 
-HTML report: /home/carter/hackathons/qnx/jitterscope/results/run1/reports/msg.html
+HTML report: results/run1/reports/msg.html

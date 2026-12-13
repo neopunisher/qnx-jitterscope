@@ -4,4 +4,4 @@ cycles 2,999   0 misses (0.00%)   worst late 0 us   response p50 144 us  p99 149
 
 No deadline misses.
 
-HTML report: /home/carter/hackathons/qnx/jitterscope/results/run1/reports/clean.html
+HTML report: results/run1/reports/clean.html

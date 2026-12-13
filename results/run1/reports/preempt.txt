@@ -26,4 +26,4 @@ MISS #2  cycle 148 at t=448.470 ms  Preempted by a higher-priority thread
 WHAT THE TASK WAITED ON (all cycles)
   • preempted (>20 us READY) in 59 cycles, longest 556 us
 
-HTML report: /home/carter/hackathons/qnx/jitterscope/results/run1/reports/preempt.html
+HTML report: results/run1/reports/preempt.html
