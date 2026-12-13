@@ -1,7 +1,7 @@
 # Devpost entry text: Jitterscope
 
 Paste-ready text for the Devpost form. Numbers come from the **QNX 8.0** run in `results/run1/` (Dec 13, 2026).
-Only `[[REPO URL]]` and `[[YOUTUBE URL]]` are left to fill.
+Only `[[YOUTUBE URL]]` is left to fill.
 
 ---
 
@@ -139,7 +139,7 @@ priority-60 thread running beside it.
 
 ## Links
 
-- Code (public, MIT): [[REPO URL]]
+- Code (public, MIT): https://github.com/neopunisher/qnx-jitterscope
 - Demo video (YouTube, public, under 3 minutes): [[YOUTUBE URL]]
 
 ## QNX evidence (where reviewers can verify the QNX connection)
@@ -158,8 +158,8 @@ priority-60 thread running beside it.
 
 ## Carter must confirm
 
-- [ ] Create a **new** public repo under CarterCole, push this directory, and check that the MIT license shows in the About section.
-- [ ] Fill `[[REPO URL]]` and `[[YOUTUBE URL]]`; search for `[[` before submitting.
+- [x] Public repo created and pushed: https://github.com/neopunisher/qnx-jitterscope (MIT license detected by GitHub).
+- [ ] Fill `[[YOUTUBE URL]]`; search for `[[` before submitting.
 - [ ] Video (`video/out/jitterscope-demo.mp4`) uploaded **public** on YouTube; it is under 3:00 and shows QNX 8.0 running (`uname -a`).
 - [ ] Category: Developer Tooling & Host Tools.
 - [ ] This entry is distinct from the /dev/llm entry (different category, different code). Only the `rt_servo` binary is reused, as a sample trace.
