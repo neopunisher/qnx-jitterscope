@@ -1,0 +1,4 @@
+# mkqnx6fsimg buildfile lines appended to the QNX system partition (/system).
+# @ROOT@ is substituted by image-cfg/make-image.sh.
+[uid=0 gid=0 perms=0755] bin/jsc-demo=@ROOT@/target/build/x86_64/jsc-demo
+[uid=0 gid=0 perms=0755] bin/jsc-capture=@ROOT@/target/jsc-capture.sh

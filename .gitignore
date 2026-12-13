@@ -1,0 +1,6 @@
+image/
+target/build/
+__pycache__/
+*.pyc
+video/work/
+work/
