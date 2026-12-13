@@ -1,0 +1,4 @@
+#!/bin/sh
+# run jitterscope from a checkout without installing it
+HERE=$(cd "$(dirname "$0")" && pwd)
+PYTHONPATH="$HERE${PYTHONPATH:+:$PYTHONPATH}" exec python3 -m jitterscope "$@"
