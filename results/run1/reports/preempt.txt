@@ -8,7 +8,8 @@ WHY THE DEADLINES WERE MISSED
 
 MISS #1  cycle 324 at t=624.471 ms  Release arrived late (timer / pulse delivery)
   cycle 324 finished 174 us late (response 674 us, deadline 500 us): its timer expired 560 us after
-  the ideal release (cpu0 was 98% idle until then), so the release pulse was late.
+  the ideal release (cpu0 was 98% idle until then), so the release pulse was late; the interrupt
+  before the expiry arrived 1.41 ms after the previous one on cpu0.
   blame chain:
     jsc-demo/rt-control prio 50  RUNNING 110 us, READY 2 us
   fix: check the timer: TIMER_PRECISE, tick alignment, or a higher pulse priority

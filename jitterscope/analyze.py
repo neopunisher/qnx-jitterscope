@@ -405,10 +405,12 @@ def classify(m: Model, an: Analysis, cyc: Cycle, prev: Cycle | None = None) -> d
                 gap = m.int_gap(cpu, fire)
                 tick = m.int_period(cpu)
                 cat = WAKE
+                if gap is not None:
+                    txt += (f"; the interrupt before the expiry arrived {fmt_ns(tr.ns(gap))} after the "
+                            f"previous one on cpu{cpu}")
                 if gap and tick and gap > 1.5 * tick:
-                    txt += (f"; no interrupt reached cpu{cpu} for {fmt_ns(tr.ns(gap))} before it (the clock "
-                            f"ticks every {fmt_ns(tr.ns(tick))}): the clock interrupt itself came late, which on "
-                            f"a VM usually means the host delayed the vCPU")
+                    txt += (f" (the clock ticks every {fmt_ns(tr.ns(tick))}): the clock interrupt itself came "
+                            f"late, which on a VM usually means the host delayed the vCPU")
                     cat = IRQ_LATE
                 parts.append((unexplained, cat, txt, None))
             else:

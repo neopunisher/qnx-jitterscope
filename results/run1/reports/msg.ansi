@@ -30,9 +30,9 @@ cycles 2,991   [1;31m4 misses (0.13%)[0m   worst late 4.37 ms   response p50 3
 
 [1mMISS #3[0m[2m  cycle 580 at t=879.407 ms[0m  [1;31mClock interrupt arrived late (host / hardware)[0m
   cycle 580 finished 612 us late (response 1.11 ms, deadline 500 us): its timer expired 843 us after
-  the ideal release (cpu0 was 0% idle until then), so the release pulse was late; no interrupt
-  reached cpu0 for 5.79 ms before it (the clock ticks every 1000 us): the clock interrupt itself
-  came late, which on a VM usually means the host delayed the vCPU.
+  the ideal release (cpu0 was 0% idle until then), so the release pulse was late; the interrupt
+  before the expiry arrived 5.79 ms after the previous one on cpu0 (the clock ticks every 1000 us):
+  the clock interrupt itself came late, which on a VM usually means the host delayed the vCPU.
 [2m  blame chain:[0m
     [1mjsc-demo/rt-control[0m [2mprio 50[0m  RUNNING 111 us, [1;33mREADY 2 us[0m
        [35mREPLY-blocked[0m 154 us in MsgSend to [1mjsc-demo/server[0m

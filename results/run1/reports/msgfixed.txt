@@ -24,9 +24,9 @@ MISS #1  cycle 962 at t=1261.457 ms  Message-passing server ran without the clie
 
 MISS #2  cycle 202 at t=501.458 ms  Clock interrupt arrived late (host / hardware)
   cycle 202 finished 588 us late (response 1.09 ms, deadline 500 us): its timer expired 822 us after
-  the ideal release (cpu0 was 100% idle until then), so the release pulse was late; no interrupt
-  reached cpu0 for 3.77 ms before it (the clock ticks every 1.00 ms): the clock interrupt itself
-  came late, which on a VM usually means the host delayed the vCPU.
+  the ideal release (cpu0 was 100% idle until then), so the release pulse was late; the interrupt
+  before the expiry arrived 3.77 ms after the previous one on cpu0 (the clock ticks every 1.00 ms):
+  the clock interrupt itself came late, which on a VM usually means the host delayed the vCPU.
   blame chain:
     jsc-demo/rt-control prio 50  RUNNING 104 us, READY 8 us
        preempted by clock_cpu_0 prio 254 ran 5 us

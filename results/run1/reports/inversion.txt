@@ -23,9 +23,10 @@ MISS #1  cycle 1004 at t=1303.533 ms  Unbounded priority inversion (mutex)
 
 MISS #2  cycle 1540 at t=1839.534 ms  Clock interrupt arrived late (host / hardware)
   cycle 1540 finished 760 us late (response 1.26 ms, deadline 500 us): its timer expired 964 us
-  after the ideal release (cpu0 was 0% idle until then), so the release pulse was late; no interrupt
-  reached cpu0 for 2.92 ms before it (the clock ticks every 1000 us): the clock interrupt itself
-  came late, which on a VM usually means the host delayed the vCPU.
+  after the ideal release (cpu0 was 0% idle until then), so the release pulse was late; the
+  interrupt before the expiry arrived 2.92 ms after the previous one on cpu0 (the clock ticks every
+  1000 us): the clock interrupt itself came late, which on a VM usually means the host delayed the
+  vCPU.
   blame chain:
     jsc-demo/rt-control prio 50  RUNNING 108 us, READY 2 us
        MUTEX-blocked 184 us on 0x2f8b124280 owned by jsc-demo/logger

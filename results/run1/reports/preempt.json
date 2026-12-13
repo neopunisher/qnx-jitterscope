@@ -34,7 +34,7 @@
    "worst_late_ns": 173798.0,
    "worst_cycle": 324,
    "fix": "check the timer: TIMER_PRECISE, tick alignment, or a higher pulse priority",
-   "example": "cycle 324 finished 174 us late (response 674 us, deadline 500 us): its timer expired 560 us after the ideal release (cpu0 was 98% idle until then), so the release pulse was late."
+   "example": "cycle 324 finished 174 us late (response 674 us, deadline 500 us): its timer expired 560 us after the ideal release (cpu0 was 98% idle until then), so the release pulse was late; the interrupt before the expiry arrived 1.41 ms after the previous one on cpu0."
   }
  ],
  "near_misses": 0,
@@ -120,7 +120,7 @@
    "late_ns": 173798.0,
    "category": "late-release",
    "culprit": null,
-   "text": "cycle 324 finished 174 us late (response 674 us, deadline 500 us): its timer expired 560 us after the ideal release (cpu0 was 98% idle until then), so the release pulse was late.",
+   "text": "cycle 324 finished 174 us late (response 674 us, deadline 500 us): its timer expired 560 us after the ideal release (cpu0 was 98% idle until then), so the release pulse was late; the interrupt before the expiry arrived 1.41 ms after the previous one on cpu0.",
    "fix": "check the timer: TIMER_PRECISE, tick alignment, or a higher pulse priority"
   },
   {

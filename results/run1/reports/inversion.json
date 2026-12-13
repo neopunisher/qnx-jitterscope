@@ -34,7 +34,7 @@
    "worst_late_ns": 759867.0,
    "worst_cycle": 1540,
    "fix": "nothing in the guest: on a VM pin and isolate the vCPU on the host (cpu-pm, dedicated core); on hardware look for SMIs or deep C-states",
-   "example": "cycle 1540 finished 760 us late (response 1.26 ms, deadline 500 us): its timer expired 964 us after the ideal release (cpu0 was 0% idle until then), so the release pulse was late; no interrupt reached cpu0 for 2.92 ms before it (the clock ticks every 1000 us): the clock interrupt itself came late, which on a VM usually means the host delayed the vCPU."
+   "example": "cycle 1540 finished 760 us late (response 1.26 ms, deadline 500 us): its timer expired 964 us after the ideal release (cpu0 was 0% idle until then), so the release pulse was late; the interrupt before the expiry arrived 2.92 ms after the previous one on cpu0 (the clock ticks every 1000 us): the clock interrupt itself came late, which on a VM usually means the host delayed the vCPU."
   }
  ],
  "near_misses": 283,
@@ -280,7 +280,7 @@
    "late_ns": 567543.0,
    "category": "late-clock-interrupt",
    "culprit": null,
-   "text": "cycle 1035 finished 568 us late (response 1.07 ms, deadline 500 us): its timer expired 884 us after the ideal release (cpu0 was 0% idle until then), so the release pulse was late; no interrupt reached cpu0 for 3.84 ms before it (the clock ticks every 1000 us): the clock interrupt itself came late, which on a VM usually means the host delayed the vCPU.",
+   "text": "cycle 1035 finished 568 us late (response 1.07 ms, deadline 500 us): its timer expired 884 us after the ideal release (cpu0 was 0% idle until then), so the release pulse was late; the interrupt before the expiry arrived 3.84 ms after the previous one on cpu0 (the clock ticks every 1000 us): the clock interrupt itself came late, which on a VM usually means the host delayed the vCPU.",
    "fix": "nothing in the guest: on a VM pin and isolate the vCPU on the host (cpu-pm, dedicated core); on hardware look for SMIs or deep C-states"
   },
   {
@@ -380,7 +380,7 @@
    "late_ns": 759867.0,
    "category": "late-clock-interrupt",
    "culprit": null,
-   "text": "cycle 1540 finished 760 us late (response 1.26 ms, deadline 500 us): its timer expired 964 us after the ideal release (cpu0 was 0% idle until then), so the release pulse was late; no interrupt reached cpu0 for 2.92 ms before it (the clock ticks every 1000 us): the clock interrupt itself came late, which on a VM usually means the host delayed the vCPU.",
+   "text": "cycle 1540 finished 760 us late (response 1.26 ms, deadline 500 us): its timer expired 964 us after the ideal release (cpu0 was 0% idle until then), so the release pulse was late; the interrupt before the expiry arrived 2.92 ms after the previous one on cpu0 (the clock ticks every 1000 us): the clock interrupt itself came late, which on a VM usually means the host delayed the vCPU.",
    "fix": "nothing in the guest: on a VM pin and isolate the vCPU on the host (cpu-pm, dedicated core); on hardware look for SMIs or deep C-states"
   },
   {

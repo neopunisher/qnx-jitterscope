@@ -8,9 +8,10 @@ cycles 2,994   [1;31m4 misses (0.13%)[0m   worst late 607 us   response p50 15
 
 [1mMISS #1[0m[2m  cycle 2626 at t=2925.196 ms[0m  [1;31mClock interrupt arrived late (host / hardware)[0m
   cycle 2626 finished 607 us late (response 1.11 ms, deadline 500 us): its timer expired 858 us
-  after the ideal release (cpu0 was 0% idle until then), so the release pulse was late; no interrupt
-  reached cpu0 for 2.81 ms before it (the clock ticks every 1000 us): the clock interrupt itself
-  came late, which on a VM usually means the host delayed the vCPU.
+  after the ideal release (cpu0 was 0% idle until then), so the release pulse was late; the
+  interrupt before the expiry arrived 2.81 ms after the previous one on cpu0 (the clock ticks every
+  1000 us): the clock interrupt itself came late, which on a VM usually means the host delayed the
+  vCPU.
 [2m  blame chain:[0m
     [1mjsc-demo/rt-control[0m [2mprio 50[0m  RUNNING 107 us, [1;33mREADY 2 us[0m
        [35mMUTEX-blocked[0m 139 us on 0x3d3724c280 owned by [1mjsc-demo/logger[0m
@@ -20,7 +21,8 @@ cycles 2,994   [1;31m4 misses (0.13%)[0m   worst late 607 us   response p50 15
 
 [1mMISS #2[0m[2m  cycle 2521 at t=2820.196 ms[0m  [1;31mRelease arrived late (timer / pulse delivery)[0m
   cycle 2521 finished 77 us late (response 577 us, deadline 500 us): its timer expired 274 us after
-  the ideal release (cpu0 was 0% idle until then), so the release pulse was late.
+  the ideal release (cpu0 was 0% idle until then), so the release pulse was late; the interrupt
+  before the expiry arrived 1.22 ms after the previous one on cpu0.
 [2m  blame chain:[0m
     [1mjsc-demo/rt-control[0m [2mprio 50[0m  RUNNING 106 us, [1;33mREADY 2 us[0m
        [35mMUTEX-blocked[0m 194 us on 0x3d3724c280 owned by [1mjsc-demo/logger[0m

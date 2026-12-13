@@ -30,9 +30,9 @@ MISS #2  cycle 566 at t=865.406 ms  Previous cycle overran into this release
 
 MISS #3  cycle 580 at t=879.407 ms  Clock interrupt arrived late (host / hardware)
   cycle 580 finished 612 us late (response 1.11 ms, deadline 500 us): its timer expired 843 us after
-  the ideal release (cpu0 was 0% idle until then), so the release pulse was late; no interrupt
-  reached cpu0 for 5.79 ms before it (the clock ticks every 1000 us): the clock interrupt itself
-  came late, which on a VM usually means the host delayed the vCPU.
+  the ideal release (cpu0 was 0% idle until then), so the release pulse was late; the interrupt
+  before the expiry arrived 5.79 ms after the previous one on cpu0 (the clock ticks every 1000 us):
+  the clock interrupt itself came late, which on a VM usually means the host delayed the vCPU.
   blame chain:
     jsc-demo/rt-control prio 50  RUNNING 111 us, READY 2 us
        REPLY-blocked 154 us in MsgSend to jsc-demo/server

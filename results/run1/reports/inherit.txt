@@ -8,9 +8,10 @@ WHY THE DEADLINES WERE MISSED
 
 MISS #1  cycle 2626 at t=2925.196 ms  Clock interrupt arrived late (host / hardware)
   cycle 2626 finished 607 us late (response 1.11 ms, deadline 500 us): its timer expired 858 us
-  after the ideal release (cpu0 was 0% idle until then), so the release pulse was late; no interrupt
-  reached cpu0 for 2.81 ms before it (the clock ticks every 1000 us): the clock interrupt itself
-  came late, which on a VM usually means the host delayed the vCPU.
+  after the ideal release (cpu0 was 0% idle until then), so the release pulse was late; the
+  interrupt before the expiry arrived 2.81 ms after the previous one on cpu0 (the clock ticks every
+  1000 us): the clock interrupt itself came late, which on a VM usually means the host delayed the
+  vCPU.
   blame chain:
     jsc-demo/rt-control prio 50  RUNNING 107 us, READY 2 us
        MUTEX-blocked 139 us on 0x3d3724c280 owned by jsc-demo/logger
@@ -20,7 +21,8 @@ MISS #1  cycle 2626 at t=2925.196 ms  Clock interrupt arrived late (host / hardw
 
 MISS #2  cycle 2521 at t=2820.196 ms  Release arrived late (timer / pulse delivery)
   cycle 2521 finished 77 us late (response 577 us, deadline 500 us): its timer expired 274 us after
-  the ideal release (cpu0 was 0% idle until then), so the release pulse was late.
+  the ideal release (cpu0 was 0% idle until then), so the release pulse was late; the interrupt
+  before the expiry arrived 1.22 ms after the previous one on cpu0.
   blame chain:
     jsc-demo/rt-control prio 50  RUNNING 106 us, READY 2 us
        MUTEX-blocked 194 us on 0x3d3724c280 owned by jsc-demo/logger

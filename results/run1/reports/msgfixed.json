@@ -44,7 +44,7 @@
    "worst_late_ns": 587888.0,
    "worst_cycle": 202,
    "fix": "nothing in the guest: on a VM pin and isolate the vCPU on the host (cpu-pm, dedicated core); on hardware look for SMIs or deep C-states",
-   "example": "cycle 202 finished 588 us late (response 1.09 ms, deadline 500 us): its timer expired 822 us after the ideal release (cpu0 was 100% idle until then), so the release pulse was late; no interrupt reached cpu0 for 3.77 ms before it (the clock ticks every 1.00 ms): the clock interrupt itself came late, which on a VM usually means the host delayed the vCPU."
+   "example": "cycle 202 finished 588 us late (response 1.09 ms, deadline 500 us): its timer expired 822 us after the ideal release (cpu0 was 100% idle until then), so the release pulse was late; the interrupt before the expiry arrived 3.77 ms after the previous one on cpu0 (the clock ticks every 1.00 ms): the clock interrupt itself came late, which on a VM usually means the host delayed the vCPU."
   }
  ],
  "near_misses": 1996,
@@ -120,7 +120,7 @@
    "late_ns": 583138.0,
    "category": "late-clock-interrupt",
    "culprit": null,
-   "text": "cycle 48 finished 583 us late (response 1.08 ms, deadline 500 us): its timer expired 821 us after the ideal release (cpu0 was 100% idle until then), so the release pulse was late; no interrupt reached cpu0 for 1.77 ms before it (the clock ticks every 1.00 ms): the clock interrupt itself came late, which on a VM usually means the host delayed the vCPU.",
+   "text": "cycle 48 finished 583 us late (response 1.08 ms, deadline 500 us): its timer expired 821 us after the ideal release (cpu0 was 100% idle until then), so the release pulse was late; the interrupt before the expiry arrived 1.77 ms after the previous one on cpu0 (the clock ticks every 1.00 ms): the clock interrupt itself came late, which on a VM usually means the host delayed the vCPU.",
    "fix": "nothing in the guest: on a VM pin and isolate the vCPU on the host (cpu-pm, dedicated core); on hardware look for SMIs or deep C-states"
   },
   {
@@ -270,7 +270,7 @@
    "late_ns": 587888.0,
    "category": "late-clock-interrupt",
    "culprit": null,
-   "text": "cycle 202 finished 588 us late (response 1.09 ms, deadline 500 us): its timer expired 822 us after the ideal release (cpu0 was 100% idle until then), so the release pulse was late; no interrupt reached cpu0 for 3.77 ms before it (the clock ticks every 1.00 ms): the clock interrupt itself came late, which on a VM usually means the host delayed the vCPU.",
+   "text": "cycle 202 finished 588 us late (response 1.09 ms, deadline 500 us): its timer expired 822 us after the ideal release (cpu0 was 100% idle until then), so the release pulse was late; the interrupt before the expiry arrived 3.77 ms after the previous one on cpu0 (the clock ticks every 1.00 ms): the clock interrupt itself came late, which on a VM usually means the host delayed the vCPU.",
    "fix": "nothing in the guest: on a VM pin and isolate the vCPU on the host (cpu-pm, dedicated core); on hardware look for SMIs or deep C-states"
   },
   {
@@ -600,7 +600,7 @@
    "late_ns": 417111.0,
    "category": "late-clock-interrupt",
    "culprit": null,
-   "text": "cycle 536 finished 417 us late (response 917 us, deadline 500 us): its timer expired 653 us after the ideal release (cpu0 was 100% idle until then), so the release pulse was late; no interrupt reached cpu0 for 2.60 ms before it (the clock ticks every 1.00 ms): the clock interrupt itself came late, which on a VM usually means the host delayed the vCPU.",
+   "text": "cycle 536 finished 417 us late (response 917 us, deadline 500 us): its timer expired 653 us after the ideal release (cpu0 was 100% idle until then), so the release pulse was late; the interrupt before the expiry arrived 2.60 ms after the previous one on cpu0 (the clock ticks every 1.00 ms): the clock interrupt itself came late, which on a VM usually means the host delayed the vCPU.",
    "fix": "nothing in the guest: on a VM pin and isolate the vCPU on the host (cpu-pm, dedicated core); on hardware look for SMIs or deep C-states"
   },
   {
