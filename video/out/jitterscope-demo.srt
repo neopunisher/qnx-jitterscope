@@ -1,0 +1,171 @@
+1
+00:00:03,500 --> 00:00:04,505
+This is QNX 8.0.
+
+2
+00:00:04,555 --> 00:00:10,305
+A 1 kHz control task at priority fifty, a priority-ten logger that shares its mutex, and
+
+3
+00:00:10,355 --> 00:00:11,756
+a priority-thirty hog.
+
+4
+00:00:11,806 --> 00:00:14,986
+tracelogger records a kernel trace while it runs.
+
+5
+00:00:15,036 --> 00:00:20,918
+Sixty-three cycles missed the five-hundred microsecond deadline, some by six milliseconds.
+
+6
+00:00:20,968 --> 00:00:21,445
+But why?
+
+7
+00:00:22,595 --> 00:00:27,402
+The answer is in the trace, somewhere among seventy-seven thousand events from four seconds.
+
+8
+00:00:27,452 --> 00:00:32,206
+Finding it by hand means scrolling a timeline and keeping the chain of causes in your head.
+
+9
+00:00:32,256 --> 00:00:34,318
+Jitterscope does that reasoning for you.
+
+10
+00:00:35,468 --> 00:00:39,467
+It reads the .kev file directly on the host and explains each miss.
+
+11
+00:00:39,517 --> 00:00:43,154
+The control task was blocked on a mutex for six milliseconds.
+
+12
+00:00:43,204 --> 00:00:48,836
+The owner, the logger, stayed at priority ten, never boosted, and sat ready while the hog ran.
+
+13
+00:00:48,886 --> 00:00:53,913
+That is unbounded priority inversion, and Jitterscope names the culprit and the fix.
+
+14
+00:00:55,063 --> 00:01:01,084
+The HTML report puts every CPU and every thread in the chain on one zoomable timeline.
+
+15
+00:01:01,134 --> 00:01:01,437
+Pink:
+
+16
+00:01:01,487 --> 00:01:04,120
+the control task waiting on the mutex.
+
+17
+00:01:04,170 --> 00:01:04,614
+Yellow:
+
+18
+00:01:04,664 --> 00:01:06,308
+the logger, stuck ready.
+
+19
+00:01:06,358 --> 00:01:06,591
+Red:
+
+20
+00:01:06,641 --> 00:01:07,155
+the hog.
+
+21
+00:01:07,205 --> 00:01:10,756
+Every miss is one click away, with its blame chain.
+
+22
+00:01:15,263 --> 00:01:16,492
+Back on QNX, the fix:
+
+23
+00:01:16,542 --> 00:01:20,574
+the same threads, with the mutex created with PTHREAD_PRIO_INHERIT.
+
+24
+00:01:20,624 --> 00:01:21,305
+Zero misses.
+
+25
+00:01:21,355 --> 00:01:22,402
+Then a second bug:
+
+26
+00:01:22,452 --> 00:01:28,738
+the task calls a server with MsgSend, but the server's channel was created with _NTO_CHF_FIXED_PRIORITY.
+
+27
+00:01:38,063 --> 00:01:41,387
+Jitterscope compares the runs, and shows why the fix works:
+
+28
+00:01:41,437 --> 00:01:47,449
+the lock owner was boosted 10→50 in all 1,185 waits, and no wait was longer than two hundred microseconds.
+
+29
+00:01:47,499 --> 00:01:50,194
+For the server it finds the missing inheritance:
+
+30
+00:01:50,244 --> 00:01:53,454
+it handled the message at priority ten while the hog ran.
+
+31
+00:02:02,329 --> 00:02:03,256
+Under the hood:
+
+32
+00:02:03,306 --> 00:02:09,961
+a from-scratch reader for the QNX trace format, checked event for event against the SDP's traceprinter.
+
+33
+00:02:10,011 --> 00:02:13,736
+A model of every thread's state and priority on every CPU.
+
+34
+00:02:13,786 --> 00:02:15,299
+And rules that know QNX:
+
+35
+00:02:15,349 --> 00:02:20,832
+mutex protocols, priority inheritance through message passing, and interrupt threads.
+
+36
+00:02:21,982 --> 00:02:23,977
+Six scenarios recorded on QNX 8.0.
+
+37
+00:02:24,027 --> 00:02:29,150
+Every miss the application caused was blamed on the right thread, and the trace's miss
+
+38
+00:02:29,200 --> 00:02:32,098
+count matched the program's own count every time.
+
+39
+00:02:32,148 --> 00:02:38,534
+The few misses left in the fixed runs it traces to late clock interrupts from the host VM, not to the code.
+
+40
+00:02:39,684 --> 00:02:46,155
+It needs nothing but Python, ships with real QNX traces, and even works on binaries with no markers.
+
+41
+00:02:46,205 --> 00:02:46,938
+Jitterscope.
+
+42
+00:02:46,988 --> 00:02:49,220
+Built for the QNX Global Hackathon.
+
+43
+00:02:49,270 --> 00:02:50,525
+Thanks for watching.

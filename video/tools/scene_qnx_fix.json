@@ -1,0 +1,7 @@
+[
+ {"comment": "same threads, mutex created with PTHREAD_PRIO_INHERIT"},
+ {"run": "jsc-capture /data/inh.kev 4 -- jsc-demo --scenario inherit --duration-s 3", "timeout": 60},
+ {"comment": "MsgSend to a prio-10 server whose channel is _NTO_CHF_FIXED_PRIORITY"},
+ {"run": "jsc-capture /data/mfx.kev 4 -- jsc-demo --scenario msgfixed --duration-s 3", "timeout": 60},
+ {"pause": 1.5}
+]

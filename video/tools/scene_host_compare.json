@@ -1,0 +1,9 @@
+[
+ {"hidden": "qssh cat /data/inh.kev > inh.kev; qssh cat /data/mfx.kev > mfx.kev"},
+ {"run": "jitterscope compare inv.kev inh.kev mfx.kev", "timeout": 60},
+ {"pause": 2},
+ {"run": "jitterscope inh.kev | tail -3", "timeout": 60},
+ {"pause": 2},
+ {"run": "jitterscope mfx.kev --html mfx.html | sed -n '9,13p'", "timeout": 60},
+ {"pause": 3}
+]

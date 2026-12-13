@@ -1,0 +1,7 @@
+[
+ {"hidden": "rm -f /data/*.kev"},
+ {"run": "uname -a"},
+ {"comment": "rt-control: 1 kHz, prio 50. logger: prio 10, shares its mutex. hog: prio 30"},
+ {"run": "jsc-capture /data/inv.kev 4 -- jsc-demo --scenario inversion --duration-s 3", "timeout": 60},
+ {"pause": 1.5}
+]

@@ -1,0 +1,5 @@
+[
+ {"run": "qssh cat /data/inv.kev > inv.kev; ls -l inv.kev"},
+ {"run": "jitterscope inv.kev --top 1", "timeout": 60},
+ {"pause": 4}
+]
